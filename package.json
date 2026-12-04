@@ -1,0 +1,17 @@
+{
+  "name": "pq-recover-reference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference checker and test vectors for quantum recovery of ERC-5564 stealth addresses (scheme 1 and ERC-8441 scheme 3). Not a prover.",
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "vectors": "tsx src/vectors.ts > vectors.json"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0"
+  },
+  "devDependencies": { "tsx": "^4.19.0", "@types/node": "^24.0.0" }
+}

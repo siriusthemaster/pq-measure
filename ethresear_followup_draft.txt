@@ -1,0 +1,26 @@
+Following up on my offer above with the statement and vectors, before any guest exists.
+
+Why stealth addresses need this more than plain EOAs: the meta-address publishes the spend and view public keys, and every announcement publishes the ephemeral key. With a discrete log oracle an attacker gets the one-time key of every classical ERC-5564 address, spent or not. "Unspent" gives no cover here, so recovery has to rest on a hash preimage the wallet kept, not on any key.
+
+Statement R1 (scheme 1). Public: chainId, stealth address A, ephemeral key P_e from the announcement, destination D, claim nonce, optional commitment C. Witness: r_spend, p_view.
+
+1. p_spend = SHA-256(DS || r_spend) mod n
+2. s_h = keccak256(compress(p_view * P_e)), as in ERC-5564
+3. address((p_spend + s_h) * G) == A
+4. msg = keccak256(DS || chainId || A || D || nonce), and optionally C == SHA-256(DS || r_spend)
+
+That is 2 or 3 SHA-256 blocks, one ECDH, one fixed-base multiplication and three keccak calls, all on fixed-size inputs. It should fit the no_std, no allocator, panic = abort shape you described.
+
+The catch: this only works if the wallet derived p_spend from a preimage in the first place. Wallets with random scheme 1 keys, including the SDK I maintain up to today, have no witness and can only sweep before the break. I plan to switch its default derivation for that reason.
+
+Statement R3 (ERC-8441 scheme 3). The witness is the 32-byte master, which goes through HKDF to the spending seed, the viewing seed and the ML-KEM seed, then decapsulation, the hybrid combiner and the address check. I made the master the witness on purpose: a scanning service holds the tracking key, and with a quantum computer it also gets the spending key. Only the preimage separates the owner from the scanner. R3 is much bigger because of ML-KEM keygen and decaps, so I would start with R1.
+
+Vectors. Three accepting cases and seven rejecting ones. Each rejecting vector names the first check that must fail: a witness built from p_spend and p_view exactly as a discrete log oracle would give them, a redirected destination, a wrong commitment, the right seed with another payment's ephemeral key, and for R3 a non-master witness, a wrong keygen index and a wrong meta-address. Your point that vacuity only shows up on inputs the statement rejects is why the rejecting set is the larger one. If they are useful as concrete rejecting states for your interpreter search, they are yours.
+
+A reference checker in TypeScript, the vectors and a short spec are ready. I can post them as a gist or a repo if that helps. Not a prover, not audited.
+
+Two questions back:
+1. Would you rather the claim bind only the destination, so all funds at A go to D, or also the token list and amounts? The first keeps the statement fixed size.
+2. For a batch claim over many addresses, one proof links them as one owner. Is there a pattern from ZIP 2005 for this you would reuse, or do you keep one proof per note?
+
+Sirius
