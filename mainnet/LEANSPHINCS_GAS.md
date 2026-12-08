@@ -1,6 +1,6 @@
 # LeanSPHINCS spend gas estimates
 
-Estimates only. Nothing in this file is a reason to use the pq-measure keystore or to send a transaction.
+Estimates only. Nothing in this file has been measured on a PQ devnet.
 
 ## Source
 
@@ -12,7 +12,7 @@ The comment also gives EIP-8288 aggregation timings. Those are not used here.
 
 ## What the quote is not
 
-Sirius's first summary was "signature about 5.7 kB, 144-bit, calldata about 322k gas". The source differs, and this tree follows the source:
+A common paraphrase is "signature about 5.7 kB, 144-bit, calldata about 322k gas". The source differs, and this file follows the source:
 
 - 322k belongs to the **4,660 B** set, not to 5.7 kB.
 - 5,684 B (about 5.7 kB) is a different one-tree leanSPHINCS set. qu0b does not cite it.

@@ -1,0 +1,79 @@
+**ERC-8441 gas measurement scripts**
+
+These scripts reproduce the gas figures in the ethresear.ch post "Post-quantum stealth payments after Glamsterdam: measured ERC-8441 costs and a one-slot registry commitment", by Sirius.
+
+They never sign or send a transaction on a public network. All writes go to a local anvil process.
+
+The TypeScript stealth implementation is MIT (Kohaku). The measurement scripts and the commitment sketch are CC0.
+
+**What you need**
+
+- Foundry (anvil, cast, forge)
+- Node 22 or newer
+- A public mainnet RPC for the fork. The default is https://ethereum-rpc.publicnode.com. Set the MAINNET_RPC environment variable if you use another. Do not put an API key in a committed file.
+
+**Setup (from this directory, measure/)**
+
+```
+# the tree is already laid out in this directory; start at npm install
+npm install
+(cd contracts && forge build)
+./scripts/run-forks.sh
+```
+
+Compare the new files in runs/ with the samples/ recorded on 4 December 2026.
+
+**What each script measures**
+
+**scripts/run-forks.sh** starts two local anvil nodes and runs measure.ts against both.
+
+1. A fork of Ethereum mainnet (today's rules: no EIP-8037).
+2. A fresh chain with chain id 11155111 and the canonical Sepolia runtime bytecode of the ERC-5564 announcer (0x5564...5564) and the ERC-6538 registry (0x6538...6538). This is the Glamsterdam schedule, including EIP-8037.
+
+It writes runs/fork-mainnet.json and runs/local-sepolia-rules.json.
+
+**scripts/measure.ts** is the measurement itself. It refuses any RPC that is not localhost. It creates throwaway keys with anvil_setBalance and never prints a key. For each chain it records gasUsed of:
+
+- registerKeys for scheme 3 (1250-byte meta-address) and scheme 1 (66-byte, no zero bytes in the key material)
+- a 32-byte value written through the existing registerKeys path
+- deploy of the ERC6538Commitments sketch, commitKeys (hash in one slot, bytes in the log, then a round-trip check), commitHash (hash only), and storing the meta-address as contract code
+- announce with a 1-byte view tag and with 57-byte native transfer metadata, for both schemes
+- a payment to a fresh stealth address, a second payment to the same address, a scan that recovers the one-time key, and a sweep to an existing account
+
+**scripts/delegation.sh** measures a self-sponsored EIP-7702 delegation by a freshly funded address. Local anvil only. Sample output is in sample-delegation.jsonl: 36,800 gas on the mainnet fork, 58,006 under Glamsterdam.
+
+**scripts/estimate-live.ts** is a read-only cross-check on live mainnet: eth_estimateGas for registerKeys, announce, and a transfer to a fresh address. Nothing is signed or sent. The estimate is slightly above gasUsed because of the estimator's search margin.
+
+**ERC6538Commitments.sol** is the hash-commitment sketch from the post. Research code with no independent review.
+
+**Gas formulas used in the post** (under Glamsterdam, unless noted)
+
+- CPSB = 1530 (EIP-8037)
+- New storage slot: 64 x CPSB = 97,920 state gas. A 1250-byte ERC-6538 bytes value uses 41 slots, so 4,014,720
+- New account: 120 x CPSB = 183,600 state gas. Plus 21,000 = 204,600 for the first payment to a fresh address
+- Announce, as measured: every announce sat at 15,000 + 64 x calldata bytes (EIP-2780 base plus cold access, and the EIP-7976 calldata floor)
+- The scheme 3 per-payment premium is the 1088-byte ML-KEM ciphertext at that floor: 64 x 1088 = 69,632 gas
+- On mainnet today, scheme 3 announce sits on the older EIP-7623 floor: 21,000 + 10 x (zero bytes + 4 x nonzero bytes). Scheme 1 announce pays the standard rate
+- Scheme 1 registerKeys of 66 bytes is 461,090 gas under Glamsterdam when the 64 bytes of key material contain no zeros, and 12 gas less per accidental zero byte at the 4/16 calldata rate. On a mainnet fork it is 115,310, matching the ERC-8441 Cost section
+
+**Sample outputs** were recorded on 4 December 2026, from a fork of mainnet block 26,557,484 and from the Sepolia-rules chain. Scheme 3 figures can move by up to a few hundred gas between runs, with the number of zero bytes in the random key and ciphertext.
+
+
+**Live Sepolia deployment (4 December 2026)**
+
+The commitment sketch is also verified on Sepolia at [0x0201A0e95407A48c76825Ec0DB7626037553F954](https://sepolia.etherscan.io/address/0x0201A0e95407A48c76825Ec0DB7626037553F954), deployed through the Arachnid CREATE2 factory. These are live transactions, not anvil writes.
+
+| Tx | gasUsed | Link |
+| --- | ---: | --- |
+| Deploy via CREATE2 | 1,284,961 | [0xa1004814...9fac](https://sepolia.etherscan.io/tx/0xa100481492d7a6e59e5688a8ac348ce5cecaf58e10fb92330c47773cb5469fac) |
+| commitKeys(3, 1250 B) | 159,719 | [0x1b9e6f56...2805](https://sepolia.etherscan.io/tx/0x1b9e6f56414ed7b457ff2044eea602ff99994c5b71c6d6938cc0b1c3eaf92805) |
+| commitHash(3, h) | 128,581 | [0x47e1df76...8ac5](https://sepolia.etherscan.io/tx/0x47e1df76693dcdec3df29e480ddf6faadfdffa18bbf9d6e1820e72fae6178ac5) |
+
+commitHash matches the local prediction exactly. commitKeys is 72 gas above it, from a different calldata byte pattern: the 1250 bytes are the real scheme 3 meta-address from the mainnet register in tx 0x7ef94d32ecfad7f082bd962896627b41fbd5b9407c99ab895e50bb7659bb29b2.
+
+**Limits**
+
+Research code with no independent review. These scripts do not send mainnet transactions.
+
+Sirius
+

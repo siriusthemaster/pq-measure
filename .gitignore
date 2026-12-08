@@ -1,1 +1,7 @@
 node_modules
+node_modules
+measure/node_modules
+measure/contracts/artifacts
+measure/contracts/out
+measure/contracts/cache
+measure/runs/*.json

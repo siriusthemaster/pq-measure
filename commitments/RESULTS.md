@@ -9,11 +9,11 @@ Date: 4 Dec 2026. Chain id 11155111. Contract is verified on Sepolia Etherscan (
 | ERC6538Commitments (CREATE2) | [0x0201A0e95407A48c76825Ec0DB7626037553F954](https://sepolia.etherscan.io/address/0x0201A0e95407A48c76825Ec0DB7626037553F954#code) |
 | CREATE2 factory (Arachnid) | 0x4e59b44847b379578588920cA78FbF26c0B4956C |
 | CREATE2 salt | keccak256("ERC6538Commitments.v1") = 0x7669cdfffc0025c5d266cdf8aea87b73a56202445ac898b3e1bc4e3f1163d422 |
-| Deployer / funder (existing Sepolia test key, not treasury) | 0xaB3CccB8708A2b6360BAE6106619545d06f7c32A |
+| Deployer / funder (Sepolia test key) | 0xaB3CccB8708A2b6360BAE6106619545d06f7c32A |
 | Registrant A (fresh, commitKeys) | 0xb891E1B5299A578b2d3C2157f53E30A3658721D4 |
 | Registrant B (fresh, commitHash) | 0x6be246E05Fe0340E084BCa352B0B2492598b9782 |
 
-Registrant keys are in ~/.secrets/sepolia-commitments-registrants.json (mode 600, not in git). Each registrant was funded with 0.002 Sepolia ETH and its first transaction (nonce 0) is the measured one.
+Registrant keys are not published. Each registrant was funded with 0.002 Sepolia ETH and its first transaction (nonce 0) is the measured one.
 
 ## Transactions and gas
 

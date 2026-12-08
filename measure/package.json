@@ -1,0 +1,12 @@
+{
+  "name": "erc8441-gas-measure",
+  "private": true,
+  "type": "module",
+  "description": "Reproduce the ERC-8441 gas measurements from the ethresear post by Sirius",
+  "dependencies": {
+    "viem": "2.58.10",
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "^0.5.4"
+  }
+}

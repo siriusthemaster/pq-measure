@@ -12,6 +12,6 @@ The 1250 bytes in the `commitKeys` call are the real scheme 3 meta-address from 
 
 The sender check passes on the live log: keccak256 of the 1250 bytes in the event data equals both `commitmentOf(registrant, 3)` and the indexed commitment topic. Foundry tests cover commit, overwrite, read and the event round-trip.
 
-The contract has the same logic as the sketch in the post (now implementing the interface), research code and not audited. The verified source is on Etherscan at the link above, and the earlier sketch is in the [measurement gist](https://gist.github.com/siriusthemaster/832b39f8d582d12e127fc776ff47efaa).
+The contract has the same logic as the sketch in the post (now implementing the interface), research code with no independent review. The verified source is on Etherscan at the link above, and the earlier sketch is in the [measurement gist](https://gist.github.com/siriusthemaster/832b39f8d582d12e127fc776ff47efaa).
 
 Sirius

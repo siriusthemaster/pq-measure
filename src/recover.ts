@@ -13,14 +13,14 @@ import { keccak_256 } from "@noble/hashes/sha3";
 import { bytesToHex, concatBytes, hexToBytes, utf8ToBytes } from "@noble/hashes/utils";
 
 // scheme 1 primitives from @ephmoney/stealth-receive 0.3.0 (same derivation the wallet uses)
-import { encodeMetaAddress, deriveStealthAddress } from "../../tacit_stealth_spec/sdk/src/index.ts";
-import { hashSharedSecret, pointFromHex, sharedSecretCompressed, publicKeyToAddress } from "../../tacit_stealth_spec/sdk/src/meta.ts";
+import { encodeMetaAddress, deriveStealthAddress } from "../vendor/stealth-receive/index.ts";
+import { hashSharedSecret, pointFromHex, sharedSecretCompressed, publicKeyToAddress } from "../vendor/stealth-receive/meta.ts";
 // scheme 3 primitives from the ERC-8441 Kohaku package
-import { deriveKeygenSeed, SCHEME_NAME } from "../../t864/kohaku/packages/stealth/src/derive.ts";
-import { generateKeys } from "../../t864/kohaku/packages/stealth/src/keys.ts";
-import { createScanner, sharedSecretOf } from "../../t864/kohaku/packages/stealth/src/scanner.ts";
-import { deriveStealthKey } from "../../t864/kohaku/packages/stealth/src/stealth.ts";
-import { decodeMetaAddress } from "../../t864/kohaku/packages/stealth/src/meta.ts";
+import { deriveKeygenSeed, SCHEME_NAME } from "../vendor/kohaku-stealth/derive.ts";
+import { generateKeys } from "../vendor/kohaku-stealth/keys.ts";
+import { createScanner, sharedSecretOf } from "../vendor/kohaku-stealth/scanner.ts";
+import { deriveStealthKey } from "../vendor/kohaku-stealth/stealth.ts";
+import { decodeMetaAddress } from "../vendor/kohaku-stealth/meta.ts";
 
 export const DS = {
   spendPreimage: "ephemeral/pq-recover/v1/spend-preimage",

@@ -1,6 +1,6 @@
 # Quantum recovery for ERC-5564 stealth addresses (draft v1)
 
-Status: draft, local only. Reference checker in `src/recover.ts`, vectors in `vectors.json`, tests in `test/`. Not audited. Not a prover.
+Status: draft, local only. Reference checker in `src/recover.ts`, vectors in `vectors.json`, tests in `test/`. No independent review. Not a prover.
 
 ## 1. Goal
 

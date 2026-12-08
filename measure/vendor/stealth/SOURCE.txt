@@ -1,0 +1,1 @@
+ERC-8441 TypeScript implementation (MIT). Taken from the Kohaku stealth package, branch feat/stealth-scheme3, commit 31e2b2e. Checked against the official ERC-8441 test vectors.

@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { randomBytes } from "@noble/hashes/utils";
 import { checkR1, checkR3, claim1, claimMessage, recoveryReadyKeys, senderDerive1, keysFromMaster } from "../src/recover.ts";
 import { buildVectors } from "../src/vectors.ts";
-import { generateStealthKeys, scanAnnouncement } from "../../tacit_stealth_spec/sdk/src/index.ts";
-import { generateStealthAddress } from "../../t864/kohaku/packages/stealth/src/sender.ts";
+import { generateStealthKeys, scanAnnouncement } from "../vendor/stealth-receive/index.ts";
+import { generateStealthAddress } from "../vendor/kohaku-stealth/sender.ts";
 
 const V = JSON.parse(readFileSync(new URL("../vectors.json", import.meta.url), "utf8"));
 const big = (p: any) => ({ ...p, chainId: BigInt(p.chainId), claimNonce: BigInt(p.claimNonce) });

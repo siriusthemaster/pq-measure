@@ -2,7 +2,7 @@
 import { sha256 } from "@noble/hashes/sha256";
 import { utf8ToBytes } from "@noble/hashes/utils";
 import { claim1, claim3, hex, keysFromMaster, recoveryReadyKeys, senderDerive1 } from "./recover.ts";
-import { generateStealthAddress } from "../../t864/kohaku/packages/stealth/src/sender.ts";
+import { generateStealthAddress } from "../vendor/kohaku-stealth/sender.ts";
 import { concatBytes } from "@noble/hashes/utils";
 
 const tv = (s: string) => sha256(utf8ToBytes("pq_recover test vector / " + s));

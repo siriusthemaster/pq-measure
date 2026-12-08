@@ -1,0 +1,109 @@
+{
+  "chainId": 11155111,
+  "block": 0,
+  "blockHasAccessList": false,
+  "announcerCodeBytes": 709,
+  "registryCodeBytes": 3147,
+  "register": {
+    "scheme3_1250B": {
+      "gas": 4563509,
+      "calldata": {
+        "bytes": 1380,
+        "zero": 132,
+        "nonzero": 1248
+      }
+    },
+    "scheme1_66B": {
+      "gas": 461090,
+      "calldata": {
+        "bytes": 196,
+        "zero": 123,
+        "nonzero": 73
+      }
+    },
+    "bytes32_via_registerKeys": {
+      "gas": 239735,
+      "calldata": {
+        "bytes": 132,
+        "zero": 93,
+        "nonzero": 39
+      }
+    },
+    "commitments_deploy_once": {
+      "gas": 1281103,
+      "runtimeBytes": 694
+    },
+    "commitKeys_scheme3_bytes_in_log": {
+      "gas": 159647,
+      "calldata": {
+        "bytes": 1380,
+        "zero": 132,
+        "nonzero": 1248
+      }
+    },
+    "commitKeys_roundtrip_ok": true,
+    "commitHash_only": {
+      "gas": 128581,
+      "calldata": {
+        "bytes": 68,
+        "zero": 31,
+        "nonzero": 37
+      }
+    },
+    "meta_as_code_1251B": {
+      "gas": 2142263,
+      "calldata": {
+        "bytes": 1263,
+        "zero": 13,
+        "nonzero": 1250
+      },
+      "codeOk": true
+    }
+  },
+  "announce": {
+    "scheme3_tag_only": {
+      "gas": 103320,
+      "calldata": {
+        "bytes": 1380,
+        "zero": 232,
+        "nonzero": 1148
+      },
+      "payload": 1122
+    },
+    "scheme3_native_metadata": {
+      "gas": 105368,
+      "calldata": {
+        "bytes": 1412,
+        "zero": 234,
+        "nonzero": 1178
+      },
+      "payload": 1178
+    },
+    "scheme1_tag_only": {
+      "gas": 33688,
+      "calldata": {
+        "bytes": 292,
+        "zero": 229,
+        "nonzero": 63
+      },
+      "payload": 34
+    },
+    "scheme1_native_metadata": {
+      "gas": 35736,
+      "calldata": {
+        "bytes": 324,
+        "zero": 231,
+        "nonzero": 93
+      },
+      "payload": 90
+    }
+  },
+  "payment": {
+    "pay_fresh_stealth_eoa": 204600,
+    "pay_same_address_again": 21000,
+    "recovered_key_controls_address": true,
+    "sweep_to_existing": 21000,
+    "plain_transfer_existing_to_existing": 21000
+  },
+  "announcementsScanned": 4
+}
