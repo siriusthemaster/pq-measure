@@ -1,5 +1,7 @@
 pq-measure
 
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Gas measurement notes and reference code for ERC-8441 scheme 3 (hybrid ML-KEM-768 and secp256k1 stealth addresses), by Sirius.
 
 Research code with no independent review. Nothing here signs or sends a transaction on a public network.
