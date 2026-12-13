@@ -34,6 +34,10 @@ export const DS = {
 const N = secp256k1.CURVE.n;
 export const hex = (b: Uint8Array) => "0x" + bytesToHex(b);
 export const unhex = (h: string) => hexToBytes(h.replace(/^0x/, ""));
+/** unhex for untrusted checker inputs: null instead of a throw on malformed hex. */
+const tryUnhex = (h: string): Uint8Array | null => {
+  try { return unhex(h); } catch { return null; }
+};
 const u256 = (v: bigint) => unhex(v.toString(16).padStart(64, "0"));
 const addr20 = (a: string) => {
   const b = unhex(a);
@@ -101,12 +105,22 @@ export type Verdict = { ok: true } | { ok: false; reason: string };
 
 /** R1. Every step is fixed size: 2 SHA-256, 1 keccak (ECDH hash), 1 ECDH, 1 scalar mult, 1 keccak (address), 1 keccak (message). */
 export function checkR1(pub: Public1, w: Witness1): Verdict {
-  const r = unhex(w.rSpend);
-  if (r.length !== 32) return { ok: false, reason: "r_spend length" };
+  const r = tryUnhex(w.rSpend);
+  if (r === null || r.length !== 32) return { ok: false, reason: "r_spend length" };
   if (pub.commitment !== undefined && hex(sha256(concatBytes(utf8ToBytes(DS.commit), r))) !== lower(pub.commitment)) return { ok: false, reason: "commitment" };
   let pSpend: bigint;
   try { pSpend = hashToScalar(DS.spendKey, r); } catch { return { ok: false, reason: "p_spend range" }; }
-  const sh = hashSharedSecret(sharedSecretCompressed(unhex(w.pView), pointFromHex(pub.ephemeralPublicKey)));
+  // Malformed inputs get a verdict, not a throw (as R3 does): p_view must be a scalar in 1..n-1,
+  // P_e a valid 33-byte compressed point (SPEC.md section 4).
+  const pv = tryUnhex(w.pView);
+  if (pv === null || pv.length !== 32) return { ok: false, reason: "p_view range" };
+  const pViewInt = BigInt(hex(pv));
+  if (pViewInt === 0n || pViewInt >= N) return { ok: false, reason: "p_view range" };
+  const pe = tryUnhex(pub.ephemeralPublicKey);
+  if (pe === null || pe.length !== 33) return { ok: false, reason: "ephemeral key" };
+  let Pe: ReturnType<typeof pointFromHex>;
+  try { Pe = pointFromHex(hex(pe)); } catch { return { ok: false, reason: "ephemeral key" }; }
+  const sh = hashSharedSecret(sharedSecretCompressed(pv, Pe));
   const k = (pSpend + BigInt(hex(sh))) % N;
   if (k === 0n) return { ok: false, reason: "k = 0" };
   const A = publicKeyToAddress(secp256k1.ProjectivePoint.BASE.multiply(k));
@@ -154,8 +168,8 @@ export function keysFromMaster(master: Uint8Array, keygenIndex: number) {
  * Cost: HKDF-SHA256 (5 blocks), ML-KEM-768 KeyGen + Decaps, 1 ECDH, SHA3-256 over 2.4 KB, 1 scalar mult, keccak.
  */
 export function checkR3(pub: Public3, w: Witness3): Verdict {
-  const master = unhex(w.master);
-  if (master.length !== 32) return { ok: false, reason: "master length" };
+  const master = tryUnhex(w.master);
+  if (master === null || master.length !== 32) return { ok: false, reason: "master length" };
   let k;
   try {
     k = keysFromMaster(master, w.keygenIndex);
@@ -164,7 +178,9 @@ export function checkR3(pub: Public3, w: Witness3): Verdict {
   }
   if (pub.metaAddressHash !== undefined && hex(sha256(k.metaAddress)) !== lower(pub.metaAddressHash)) return { ok: false, reason: "meta-address" };
   const meta = decodeMetaAddress(k.metaAddress);
-  const ss = sharedSecretOf(createScanner(k.trackingKey, meta.spendingPublicKey), unhex(pub.ephemeralPubKey));
+  const epk = tryUnhex(pub.ephemeralPubKey);
+  if (epk === null) return { ok: false, reason: "ephemeral key" };
+  const ss = sharedSecretOf(createScanner(k.trackingKey, meta.spendingPublicKey), epk);
   if (ss === null) return { ok: false, reason: "ephemeral key" };
   const sk = deriveStealthKey(k.masterKey, ss);
   if (sk === null) return { ok: false, reason: "offset" };
