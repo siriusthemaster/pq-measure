@@ -92,3 +92,23 @@ test("reject vectors fail at exactly the expected check", () => {
     assert.deepEqual(r, { ok: false, reason: v.expect }, v.name);
   }
 });
+
+test("R1/R3: malformed inputs get a verdict, not a throw", () => {
+  const v1 = V.vectors.find((x: any) => x.name === "R1-1");
+  const p1 = big(v1.public);
+  const offCurve = "0x02" + "00".repeat(32); // x = 0 has no point on secp256k1
+  const uncompressed = "0x04" + "11".repeat(64);
+  for (const ephemeralPublicKey of [offCurve, "0x", "0xabc", uncompressed, p1.ephemeralPublicKey + "00"]) {
+    assert.deepEqual(checkR1({ ...p1, ephemeralPublicKey }, v1.witness), { ok: false, reason: "ephemeral key" }, ephemeralPublicKey);
+  }
+  for (const pView of ["0x" + "00".repeat(32), "0x" + "ff".repeat(32), "0xabc", "0x" + "01".repeat(31)]) {
+    assert.deepEqual(checkR1(p1, { ...v1.witness, pView }), { ok: false, reason: "p_view range" }, pView);
+  }
+  assert.deepEqual(checkR1(p1, { ...v1.witness, rSpend: "0xabc" }), { ok: false, reason: "r_spend length" });
+
+  const v3 = V.vectors.find((x: any) => x.name === "R3-1");
+  const p3 = big(v3.public);
+  assert.deepEqual(checkR3(p3, { ...v3.witness, master: "0xabc" }), { ok: false, reason: "master length" });
+  assert.deepEqual(checkR3({ ...p3, ephemeralPubKey: "0xabc" }, v3.witness), { ok: false, reason: "ephemeral key" });
+  assert.deepEqual(checkR3({ ...p3, ephemeralPubKey: "0x" + p3.ephemeralPubKey.slice(4) }, v3.witness), { ok: false, reason: "ephemeral key" });
+});
