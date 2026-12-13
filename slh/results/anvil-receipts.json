@@ -1,0 +1,44 @@
+{
+ "chainId": 31337,
+ "block": 5,
+ "verifier": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+ "runtimeBytes": 2058,
+ "receipts": [
+  {
+   "id": "ours-ctx32-bound",
+   "expected": true,
+   "eth_call": true,
+   "status": "0x1",
+   "gasUsed": 961224,
+   "calldataBytes": 8228,
+   "zeroBytes": 297
+  },
+  {
+   "id": "ours-ctx32-flip-last",
+   "expected": false,
+   "eth_call": false,
+   "status": "0x1",
+   "gasUsed": 971164,
+   "calldataBytes": 8228,
+   "zeroBytes": 297
+  },
+  {
+   "id": "ours-ctx255-extended-00",
+   "expected": false,
+   "eth_call": false,
+   "status": "0x1",
+   "gasUsed": 350380,
+   "calldataBytes": 8452,
+   "zeroBytes": 290
+  },
+  {
+   "id": "context-255-bound",
+   "expected": true,
+   "eth_call": true,
+   "status": "0x1",
+   "gasUsed": 999313,
+   "calldataBytes": 8452,
+   "zeroBytes": 290
+  }
+ ]
+}

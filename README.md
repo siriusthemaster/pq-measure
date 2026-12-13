@@ -12,6 +12,7 @@ Contents
 - `commitments/`: the ERC6538Commitments sketch (hash in one slot, bytes in the log), its tests, and live Sepolia receipts.
 - `measure/`: the ERC-8441 gas measurement scripts (same files as the public gist), runnable against a local anvil only. See `measure/README.md`.
 - `vendor/`: vendored MIT sources (Kohaku stealth package and @ephmoney/stealth-receive 0.3.0) so `npm install && npm test` works on a fresh clone. See `vendor/README.md`.
+- `slh/`: an independent local run of the standalone glaux SLH-DSA-SHA2-128s verifier (glaux-eth/slh-dsa-verifier, unaudited) over the pinned fips205-evm-bench corpus plus our own 34-row context-negative corpus signed with @noble/post-quantum. 140 of 140 verdicts as expected; valid checks 762,209 to 884,098 execution gas; anvil receipts in `slh/results/`. See `slh/README.md`.
 - `src/`, `test/`, `vectors.json`, `SPEC.md`: the pq-recover v1 reference checker and test vectors for quantum recovery of ERC-5564 and ERC-8441 stealth addresses. The vectors use throwaway keys and are already public in a gist by Sirius.
 
 Related
