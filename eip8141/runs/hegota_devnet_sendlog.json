@@ -1,0 +1,4207 @@
+{
+ "control_send": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": "0x0d223bb8d85d6e058ab0cfbe92ef7aabb95631d114ad2b1956b51ad71155d744"
+ },
+ "control_receipt": {
+  "transactionHash": "0x0d223bb8d85d6e058ab0cfbe92ef7aabb95631d114ad2b1956b51ad71155d744",
+  "transactionIndex": "0x58",
+  "blockHash": "0xb7252e15b42bad19b4fd279ca8fc2293e1d32a8fda31630e8fc1a90064bf3e98",
+  "blockNumber": "0x27e",
+  "from": "0x39d0e9a36d6f871b602dd47411950541913a9f4c",
+  "to": null,
+  "cumulativeGasUsed": "0xa8c78e",
+  "effectiveGasPrice": "0x3b9aca08",
+  "gasUsed": "0x61e0",
+  "contractAddress": null,
+  "logs": [],
+  "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "type": "0x6",
+  "status": "0x0",
+  "payer": "0x39d0e9a36d6f871b602dd47411950541913a9f4c",
+  "frameReceipts": [
+   {
+    "status": "0x1",
+    "gasUsed": "0xc1c",
+    "stateGasUsed": "0x0",
+    "logs": []
+   },
+   {
+    "status": "0x1",
+    "gasUsed": "0x64",
+    "stateGasUsed": "0x0",
+    "logs": []
+   },
+   {
+    "status": "0x1",
+    "gasUsed": "0xbb8",
+    "stateGasUsed": "0x0",
+    "logs": []
+   }
+  ]
+ },
+ "slh100000": {
+  "limit": "56900",
+  "hash": "0xf86c511c1c26641a97ec277853ea7b97ba2c114f96323063227865cd9e383cb9",
+  "resps": [
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xf86c511c1c26641a97ec277853ea7b97ba2c114f96323063227865cd9e383cb9"
+   }
+  ],
+  "resps_retry": [
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32000,
+     "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+     "data": {
+      "code": "ErrUpstreamRequest",
+      "message": "failed to make request to upstream",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": {
+       "code": "ErrEndpointClientSideException",
+       "message": "client-side error when sending request to remote endpoint",
+       "details": {
+        "retryableTowardNetwork": false
+       },
+       "cause": {
+        "code": "ErrJsonRpcExceptionInternal",
+        "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+        "details": {
+         "statusCode": 200,
+         "headers": {
+          "content-type": "application/json",
+          "server": "nginx/1.31.11",
+          "content-length": "137",
+          "date": "Mon, 14 Dec 2026 13:31:39 GMT"
+         },
+         "data": null,
+         "originalCode": -32000,
+         "normalizedCode": -32000
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32000,
+     "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+     "data": {
+      "code": "ErrUpstreamRequest",
+      "message": "failed to make request to upstream",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": {
+       "code": "ErrEndpointClientSideException",
+       "message": "client-side error when sending request to remote endpoint",
+       "details": {
+        "retryableTowardNetwork": false
+       },
+       "cause": {
+        "code": "ErrJsonRpcExceptionInternal",
+        "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+        "details": {
+         "originalCode": -32000,
+         "normalizedCode": -32000,
+         "statusCode": 200,
+         "headers": {
+          "server": "nginx/1.31.11",
+          "date": "Mon, 14 Dec 2026 13:31:42 GMT",
+          "content-type": "application/json",
+          "content-length": "137"
+         },
+         "data": null
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32000,
+     "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+     "data": {
+      "code": "ErrUpstreamRequest",
+      "message": "failed to make request to upstream",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": {
+       "code": "ErrEndpointClientSideException",
+       "message": "client-side error when sending request to remote endpoint",
+       "details": {
+        "retryableTowardNetwork": false
+       },
+       "cause": {
+        "code": "ErrJsonRpcExceptionInternal",
+        "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+        "details": {
+         "originalCode": -32000,
+         "normalizedCode": -32000,
+         "statusCode": 200,
+         "headers": {
+          "content-type": "application/json",
+          "content-length": "137",
+          "server": "nginx/1.31.11",
+          "date": "Mon, 14 Dec 2026 13:31:45 GMT"
+         },
+         "data": null
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32000,
+     "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+     "data": {
+      "code": "ErrUpstreamRequest",
+      "message": "failed to make request to upstream",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": {
+       "code": "ErrEndpointClientSideException",
+       "message": "client-side error when sending request to remote endpoint",
+       "details": {
+        "retryableTowardNetwork": false
+       },
+       "cause": {
+        "code": "ErrJsonRpcExceptionInternal",
+        "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+        "details": {
+         "headers": {
+          "server": "nginx/1.31.11",
+          "date": "Mon, 14 Dec 2026 13:31:48 GMT",
+          "content-type": "application/json",
+          "content-length": "137"
+         },
+         "data": null,
+         "originalCode": -32000,
+         "normalizedCode": -32000,
+         "statusCode": 200
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+     "data": {
+      "code": "ErrUpstreamRequest",
+      "message": "failed to make request to upstream",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": {
+       "code": "ErrEndpointClientSideException",
+       "message": "client-side error when sending request to remote endpoint",
+       "details": {
+        "retryableTowardNetwork": false
+       },
+       "cause": {
+        "code": "ErrJsonRpcExceptionInternal",
+        "message": "frame validation trace violation: out of gas in nested call (validation code executed)",
+        "details": {
+         "headers": {
+          "server": "nginx/1.31.11",
+          "date": "Mon, 14 Dec 2026 13:31:51 GMT",
+          "content-type": "application/json",
+          "content-length": "137"
+         },
+         "data": null,
+         "originalCode": -32000,
+         "normalizedCode": -32000,
+         "statusCode": 200
+        }
+       }
+      }
+     },
+     "code": -32000
+    }
+   }
+  ]
+ },
+ "slh300000": {
+  "limit": "256900",
+  "hash": "0x7f40f4177afbad4bc6a7ef1b220cc37fa9484c6869dc2b946c08305c30dcce5b",
+  "resps": [
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32603,
+     "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+     "data": {
+      "code": "ErrUpstreamsExhausted",
+      "message": "all upstream attempts failed (23 upstream server errors)",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": [
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4570b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:28:54 GMT",
+            "content-type": "application/json"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bedf5",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:28:56 GMT",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b2c49",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "127",
+            "date": "Mon, 14 Dec 2026 13:28:56 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io#redacted=fec8b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-length": "127",
+            "date": "Mon, 14 Dec 2026 13:28:58 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=1fa3f",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:28:58 GMT",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=ceed0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "133",
+            "date": "Mon, 14 Dec 2026 13:28:54 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=47457",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "138",
+            "date": "Mon, 14 Dec 2026 13:28:54 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b1892",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "139",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:28:55 GMT"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=523e7",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:28:56 GMT",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=e7a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:28:57 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "127"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=aa43b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:28:58 GMT",
+            "content-type": "application/json",
+            "content-length": "127"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d4430",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-length": "138",
+            "date": "Mon, 14 Dec 2026 13:28:54 GMT",
+            "content-type": "application/json"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=c2b12",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "133",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:28:53 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=8e426",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "139",
+            "date": "Mon, 14 Dec 2026 13:28:55 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d3593",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "127",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:28:58 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=2d8be",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Mon, 14 Dec 2026 13:28:53 GMT",
+            "content-length": "125"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=9a12e",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "139",
+            "date": "Mon, 14 Dec 2026 13:28:54 GMT"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=5e0a0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "133",
+            "date": "Mon, 14 Dec 2026 13:28:54 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=70a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:28:55 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "138"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=0645c",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:28:56 GMT",
+            "content-length": "125",
+            "content-type": "application/json; charset=utf-8"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=7c186",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:28:56 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4de87",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:28:57 GMT",
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bc1f0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:28:53 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32603,
+     "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+     "data": {
+      "code": "ErrUpstreamsExhausted",
+      "message": "all upstream attempts failed (23 upstream server errors)",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": [
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bedf5",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:02 GMT",
+            "content-type": "application/json",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io#redacted=fec8b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:03 GMT",
+            "content-length": "127",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4de87",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "125",
+            "date": "Mon, 14 Dec 2026 13:29:03 GMT",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=ceed0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "already known",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:28:59 GMT",
+            "content-type": "application/json",
+            "content-length": "74"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=47457",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "138",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:28:59 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=9a12e",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:01 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "139"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b2c49",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:02 GMT",
+            "content-type": "application/json",
+            "content-length": "127"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=c2b12",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:01 GMT",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "133"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=e7a76"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:03 GMT",
+            "content-type": "application/json",
+            "content-length": "127",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=1fa3f"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:04 GMT",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=2d8be",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:28:59 GMT",
+            "content-type": "application/json; charset=utf-8",
+            "server": "nginx/1.31.11",
+            "content-length": "125"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4570b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:00 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b1892",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:00 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "139"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=8e426",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:01 GMT",
+            "content-length": "139",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=5e0a0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "already known",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:28:59 GMT",
+            "content-type": "application/json",
+            "content-length": "74",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=aa43b"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:04 GMT",
+            "content-length": "127"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=7c186",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:02 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=523e7",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "113",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:02 GMT"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d3593",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-length": "127",
+            "date": "Mon, 14 Dec 2026 13:29:04 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=70a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "138",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:00 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bc1f0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:01 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d4430",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "138",
+            "date": "Mon, 14 Dec 2026 13:29:01 GMT",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=0645c"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:02 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32603,
+     "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+     "data": {
+      "code": "ErrUpstreamsExhausted",
+      "message": "all upstream attempts failed (23 upstream server errors)",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": [
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4570b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:06 GMT"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=7c186",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:07 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=1fa3f",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "113",
+            "date": "Mon, 14 Dec 2026 13:29:10 GMT"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d4430",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "138",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:05 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=8e426",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "139",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:05 GMT",
+            "content-type": "application/json"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=70a76"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:05 GMT",
+            "content-type": "application/json",
+            "content-length": "138"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=5e0a0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "133",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:05 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=ceed0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-length": "133",
+            "date": "Mon, 14 Dec 2026 13:29:06 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4de87",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:09 GMT",
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=e7a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:09 GMT",
+            "content-length": "127"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b1892",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "139",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:06 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bc1f0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:07 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b2c49"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "127",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:08 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bedf5",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:08 GMT",
+            "content-length": "113"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=523e7",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "113",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:08 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io#redacted=fec8b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:08 GMT",
+            "content-type": "application/json",
+            "content-length": "127",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d3593",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:09 GMT",
+            "content-length": "127",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=aa43b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:10 GMT",
+            "content-type": "application/json",
+            "content-length": "127"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=2d8be",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125",
+            "date": "Mon, 14 Dec 2026 13:29:05 GMT"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=47457",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "138",
+            "date": "Mon, 14 Dec 2026 13:29:06 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=c2b12"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "already known",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:07 GMT",
+            "content-length": "74",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=9a12e",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "139",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:07 GMT"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=0645c",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:08 GMT",
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "slh1043100": {
+  "limit": "1000000",
+  "hash": "0x43eda1c766321a66030938956ee236cffa540ea0c68411131f19d09d2280754b",
+  "resps": [
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "message": "frame validation prefix exceeds gas limit",
+     "data": {
+      "code": "ErrUpstreamsExhausted",
+      "message": "all upstream attempts failed (23 upstream server errors)",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": [
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=47457",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:11 GMT",
+            "content-length": "138"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d4430",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "138",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:13 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=9a12e",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "139",
+            "date": "Mon, 14 Dec 2026 13:29:13 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b2c49",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:13 GMT",
+            "content-length": "127"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bedf5",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:14 GMT",
+            "content-type": "application/json",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bc1f0"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:13 GMT"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d3593",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-length": "127",
+            "date": "Mon, 14 Dec 2026 13:29:15 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=1fa3f",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "113",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:16 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=2d8be",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "125",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Mon, 14 Dec 2026 13:29:10 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4570b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:11 GMT",
+            "server": "nginx/1.31.11"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=8e426",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "headers": {
+            "content-length": "139",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:12 GMT",
+            "server": "nginx/1.31.11"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=0645c"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125",
+            "date": "Mon, 14 Dec 2026 13:29:14 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io#redacted=fec8b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "127",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:14 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=ceed0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "133",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:11 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b1892",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:11 GMT",
+            "content-type": "application/json",
+            "content-length": "139"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=70a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:12 GMT",
+            "content-length": "138"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=5e0a0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:12 GMT",
+            "content-length": "133"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=c2b12",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "133",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:13 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=7c186",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:13 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=523e7"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:14 GMT",
+            "content-type": "application/json",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4de87",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:15 GMT",
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=e7a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:15 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "127"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=aa43b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-length": "127",
+            "date": "Mon, 14 Dec 2026 13:29:16 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       }
+      ]
+     },
+     "code": -32603
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32603,
+     "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+     "data": {
+      "code": "ErrUpstreamsExhausted",
+      "message": "all upstream attempts failed (23 upstream server errors)",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": [
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=0645c",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "125",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Mon, 14 Dec 2026 13:29:19 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io#redacted=fec8b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "127",
+            "date": "Mon, 14 Dec 2026 13:29:21 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=aa43b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:22 GMT",
+            "content-length": "127",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=5e0a0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:18 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "133"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bc1f0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:18 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=c2b12"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "already known",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "74",
+            "date": "Mon, 14 Dec 2026 13:29:19 GMT"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4de87"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Mon, 14 Dec 2026 13:29:21 GMT",
+            "content-length": "125"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=2d8be",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "125",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Mon, 14 Dec 2026 13:29:16 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=70a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:17 GMT",
+            "content-length": "138"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d4430",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:19 GMT",
+            "content-type": "application/json",
+            "content-length": "138",
+            "server": "nginx/1.31.11"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=7c186",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:19 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bedf5",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:20 GMT",
+            "content-type": "application/json",
+            "content-length": "113",
+            "server": "nginx/1.31.11"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4570b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:17 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b1892",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:17 GMT",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "139"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=8e426",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:18 GMT",
+            "content-type": "application/json",
+            "content-length": "139",
+            "server": "nginx/1.31.11"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=9a12e",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:19 GMT",
+            "content-length": "139"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b2c49",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "127",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:19 GMT",
+            "content-type": "application/json"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=523e7"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:20 GMT",
+            "content-type": "application/json",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d3593",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "127",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:20 GMT"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=e7a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:21 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "127"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=ceed0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:16 GMT",
+            "content-type": "application/json",
+            "content-length": "133"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=47457",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "headers": {
+            "content-length": "138",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:17 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=1fa3f",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "113",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:22 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32603,
+     "message": "frame validation prefix exceeds gas limit",
+     "data": {
+      "code": "ErrUpstreamsExhausted",
+      "message": "all upstream attempts failed (23 upstream server errors)",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": [
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=8e426",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "139",
+            "date": "Mon, 14 Dec 2026 13:29:24 GMT"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=7c186",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:25 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=e7a76"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-length": "127",
+            "date": "Mon, 14 Dec 2026 13:29:27 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=2d8be",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:22 GMT"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=ceed0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "already known",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "74",
+            "date": "Mon, 14 Dec 2026 13:29:22 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=47457",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:23 GMT",
+            "content-length": "138",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=70a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:23 GMT",
+            "content-type": "application/json",
+            "content-length": "138",
+            "server": "nginx/1.31.11"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d4430",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit",
+          "details": {
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:25 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "138"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4de87",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "125",
+            "date": "Mon, 14 Dec 2026 13:29:26 GMT"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4570b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:23 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b1892",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "139",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:23 GMT",
+            "content-type": "application/json"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bc1f0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:24 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=c2b12",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame transaction validation prefix exceeds the node verification budget",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:25 GMT",
+            "content-length": "133"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=523e7",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:26 GMT",
+            "content-length": "113"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=1fa3f",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:28 GMT",
+            "server": "nginx/1.31.11",
+            "content-length": "113",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=5e0a0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "already known",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:24 GMT",
+            "content-type": "application/json",
+            "content-length": "74"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b2c49",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:25 GMT",
+            "content-length": "127"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=0645c",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: verification gas budget exceeded",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "server": "nginx/1.31.11",
+            "date": "Mon, 14 Dec 2026 13:29:25 GMT",
+            "content-length": "125"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bedf5",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction proof frames exceed MAX_VERIFY_GAS",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:26 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "113"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=9a12e",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "139",
+            "date": "Mon, 14 Dec 2026 13:29:25 GMT",
+            "server": "nginx/1.31.11"
+           },
+           "data": "txErrorVerifyGasExceeded",
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "method": "eth_sendRawTransaction",
+         "upstreamId": "https://rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io#redacted=fec8b"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "headers": {
+            "content-type": "application/json",
+            "date": "Mon, 14 Dec 2026 13:29:26 GMT",
+            "content-length": "127",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d3593",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:27 GMT",
+            "content-type": "application/json",
+            "content-length": "127",
+            "server": "nginx/1.31.11"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=aa43b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "frame validation prefix exceeds gas limit",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Mon, 14 Dec 2026 13:29:27 GMT",
+            "content-length": "127",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

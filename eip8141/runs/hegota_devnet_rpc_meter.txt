@@ -1,0 +1,41 @@
+client Nimbus/v0.4.5-1765ae42/linux-amd64/Nim-2.2.14
+chainId 705632405
+block 500 0xa0fb909792d7be2274fefcdb89ba370374b5258eb119013ac747b8d00e2839b3 timestamp 1797253248
+valid-k0-m0 1 meter_delta 833648 verifier_gas 830633 success 1
+valid-k0-m1 1 meter_delta 799653 verifier_gas 796638 success 1
+valid-k0-m2 1 meter_delta 863148 verifier_gas 860133 success 1
+valid-k0-m3 1 meter_delta 824108 verifier_gas 821093 success 1
+valid-k0-m4 1 meter_delta 819193 verifier_gas 816178 success 1
+valid-k0-m5 1 meter_delta 819063 verifier_gas 816048 success 1
+valid-k0-m6 1 meter_delta 809423 verifier_gas 806408 success 1
+valid-k0-m7 1 meter_delta 848423 verifier_gas 845408 success 1
+valid-k1-m0 1 meter_delta 877693 verifier_gas 874678 success 1
+valid-k1-m1 1 meter_delta 838583 verifier_gas 835568 success 1
+valid-k1-m2 1 meter_delta 804578 verifier_gas 801563 success 1
+valid-k1-m3 1 meter_delta 838663 verifier_gas 835648 success 1
+valid-k1-m4 1 meter_delta 872708 verifier_gas 869693 success 1
+valid-k1-m5 1 meter_delta 819253 verifier_gas 816238 success 1
+valid-k1-m6 1 meter_delta 848553 verifier_gas 845538 success 1
+valid-k1-m7 1 meter_delta 833828 verifier_gas 830813 success 1
+valid-k2-m0 1 meter_delta 867933 verifier_gas 864918 success 1
+valid-k2-m1 1 meter_delta 794748 verifier_gas 791733 success 1
+valid-k2-m2 1 meter_delta 824158 verifier_gas 821143 success 1
+valid-k2-m3 1 meter_delta 819153 verifier_gas 816138 success 1
+valid-k2-m4 1 meter_delta 853218 verifier_gas 850203 success 1
+valid-k2-m5 1 meter_delta 770423 verifier_gas 767408 success 1
+valid-k2-m6 1 meter_delta 897203 verifier_gas 894188 success 1
+valid-k2-m7 1 meter_delta 819093 verifier_gas 816078 success 1
+valid-k3-m0 1 meter_delta 814298 verifier_gas 811283 success 1
+valid-k3-m1 1 meter_delta 833838 verifier_gas 830823 success 1
+valid-k3-m2 1 meter_delta 824128 verifier_gas 821113 success 1
+valid-k3-m3 1 meter_delta 838483 verifier_gas 835468 success 1
+valid-k3-m4 1 meter_delta 848413 verifier_gas 845398 success 1
+valid-k3-m5 1 meter_delta 814408 verifier_gas 811393 success 1
+valid-k3-m6 1 meter_delta 848433 verifier_gas 845418 success 1
+valid-k3-m7 1 meter_delta 877633 verifier_gas 874618 success 1
+neg-sig-last-bit 0 meter_delta 833651 verifier_gas 830636 success 0
+neg-sig-first-bit 0 meter_delta 809426 verifier_gas 806411 success 0
+neg-msg-bit 0 meter_delta 858176 verifier_gas 855161 success 0
+neg-key-bit 0 meter_delta 858126 verifier_gas 855111 success 0
+neg-truncated 0 meter_delta 3137 verifier_gas 122 success 0
+neg-extended 0 meter_delta 3137 verifier_gas 122 success 0

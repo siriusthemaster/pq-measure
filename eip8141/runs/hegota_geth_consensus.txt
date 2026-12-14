@@ -1,0 +1,147 @@
+PQM verifier code 2302 bytes, 38 cases
+PQM consensus valid-k0-m0 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m0 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m0 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k0-m0 min_proof_limit=833633 tx_gas_used_at_min=981989 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m1 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m1 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m1 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k0-m1 min_proof_limit=799638 tx_gas_used_at_min=947994 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m2 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m2 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m2 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k0-m2 min_proof_limit=863133 tx_gas_used_at_min=1011489 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m3 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m3 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m3 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k0-m3 min_proof_limit=824093 tx_gas_used_at_min=972449 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m4 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m4 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m4 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k0-m4 min_proof_limit=819178 tx_gas_used_at_min=967534 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m5 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m5 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m5 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k0-m5 min_proof_limit=819048 tx_gas_used_at_min=967404 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m6 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m6 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m6 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k0-m6 min_proof_limit=809408 tx_gas_used_at_min=957764 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m7 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m7 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k0-m7 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k0-m7 min_proof_limit=848408 tx_gas_used_at_min=996764 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m0 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m0 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m0 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k1-m0 min_proof_limit=877678 tx_gas_used_at_min=1026034 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m1 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m1 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m1 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k1-m1 min_proof_limit=838568 tx_gas_used_at_min=986924 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m2 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m2 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m2 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k1-m2 min_proof_limit=804563 tx_gas_used_at_min=952919 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m3 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m3 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m3 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148344 err=<nil>
+PQM minlimit valid-k1-m3 min_proof_limit=838648 tx_gas_used_at_min=986992 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m4 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m4 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m4 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148344 err=<nil>
+PQM minlimit valid-k1-m4 min_proof_limit=872693 tx_gas_used_at_min=1021037 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m5 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m5 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m5 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148344 err=<nil>
+PQM minlimit valid-k1-m5 min_proof_limit=819238 tx_gas_used_at_min=967582 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m6 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m6 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m6 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k1-m6 min_proof_limit=848538 tx_gas_used_at_min=996894 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m7 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m7 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k1-m7 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k1-m7 min_proof_limit=833813 tx_gas_used_at_min=982169 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m0 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m0 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m0 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k2-m0 min_proof_limit=867918 tx_gas_used_at_min=1016274 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m1 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m1 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m1 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148332 err=<nil>
+PQM minlimit valid-k2-m1 min_proof_limit=794733 tx_gas_used_at_min=943065 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m2 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m2 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m2 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148344 err=<nil>
+PQM minlimit valid-k2-m2 min_proof_limit=824143 tx_gas_used_at_min=972487 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m3 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m3 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m3 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k2-m3 min_proof_limit=819138 tx_gas_used_at_min=967494 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m4 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m4 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m4 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k2-m4 min_proof_limit=853203 tx_gas_used_at_min=1001559 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m5 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m5 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m5 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k2-m5 min_proof_limit=770408 tx_gas_used_at_min=918764 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m6 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m6 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m6 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k2-m6 min_proof_limit=897188 tx_gas_used_at_min=1045544 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m7 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m7 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k2-m7 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k2-m7 min_proof_limit=819078 tx_gas_used_at_min=967434 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m0 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m0 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m0 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148344 err=<nil>
+PQM minlimit valid-k3-m0 min_proof_limit=814283 tx_gas_used_at_min=962627 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m1 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m1 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m1 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k3-m1 min_proof_limit=833823 tx_gas_used_at_min=982179 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m2 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m2 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m2 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k3-m2 min_proof_limit=824113 tx_gas_used_at_min=972469 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m3 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m3 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m3 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k3-m3 min_proof_limit=838468 tx_gas_used_at_min=986824 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m4 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m4 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m4 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k3-m4 min_proof_limit=848398 tx_gas_used_at_min=996754 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m5 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m5 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m5 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k3-m5 min_proof_limit=814393 tx_gas_used_at_min=962749 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m6 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m6 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m6 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k3-m6 min_proof_limit=848418 tx_gas_used_at_min=996774 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m7 expect_valid=true proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m7 expect_valid=true proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus valid-k3-m7 expect_valid=true proof_limit=1000000 VALID tx_gas_used=1148356 err=<nil>
+PQM minlimit valid-k3-m7 min_proof_limit=877618 tx_gas_used_at_min=1025974 below_err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-sig-last-bit expect_valid=false proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-sig-last-bit expect_valid=false proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-sig-last-bit expect_valid=false proof_limit=1000000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-sig-first-bit expect_valid=false proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-sig-first-bit expect_valid=false proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-sig-first-bit expect_valid=false proof_limit=1000000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-msg-bit expect_valid=false proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-msg-bit expect_valid=false proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-msg-bit expect_valid=false proof_limit=1000000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-key-bit expect_valid=false proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-key-bit expect_valid=false proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-key-bit expect_valid=false proof_limit=1000000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-truncated expect_valid=false proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-truncated expect_valid=false proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-truncated expect_valid=false proof_limit=1000000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-extended expect_valid=false proof_limit=100000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-extended expect_valid=false proof_limit=300000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
+PQM consensus neg-extended expect_valid=false proof_limit=1000000 INVALID tx_gas_used=0 err=invalid frame execution: proof frame claim does not hold
