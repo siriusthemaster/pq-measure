@@ -1,0 +1,57 @@
+{
+ "slh100000": {},
+ "slh300000": {
+  "besu": [
+   "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifi"
+  ],
+  "ethrex": [
+   "Frame transaction proof frames exceed MAX_VERIFY_GAS"
+  ],
+  "geth": [
+   "frame validation prefix exceeds gas limit"
+  ],
+  "bootnode": [
+   "frame validation prefix exceeds gas limit"
+  ],
+  "nethermind": [
+   "already known",
+   "frame transaction validation prefix exceeds the node verification budget"
+  ],
+  "erigon": [
+   "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit"
+  ],
+  "nimbusel": [
+   "`eth_sendRawTransaction` raised an exception"
+  ],
+  "reth": [
+   "EIP-8141 public mempool policy: verification gas budget exceeded"
+  ]
+ },
+ "slh1043100": {
+  "erigon": [
+   "INVALID: rejected: rlp parse transaction: frame validation exceeds gas limit"
+  ],
+  "nimbusel": [
+   "`eth_sendRawTransaction` raised an exception"
+  ],
+  "geth": [
+   "frame validation prefix exceeds gas limit"
+  ],
+  "ethrex": [
+   "Frame transaction proof frames exceed MAX_VERIFY_GAS"
+  ],
+  "besu": [
+   "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifi"
+  ],
+  "reth": [
+   "EIP-8141 public mempool policy: verification gas budget exceeded"
+  ],
+  "bootnode": [
+   "frame validation prefix exceeds gas limit"
+  ],
+  "nethermind": [
+   "already known",
+   "frame transaction validation prefix exceeds the node verification budget"
+  ]
+ }
+}

@@ -97,8 +97,34 @@ Logs: runs/hegota_geth_consensus.txt, runs/hegota_geth_pool_cap*.txt, runs/hegot
 
 Correction to the table above: under EIP-8038 (active with Amsterdam, so on hegota-devnet-0) the cold entry charge of a contract verifier is 3,000, not 2,600. The hegota client confirms it: the smallest valid proof frame limit is exactly verifier gas + 3,000 in all 32 cases, so the proof frame limits are 770,408 to 897,188.
 
+### Live hegota-devnet-0 run (14 December 2026, after the Bogota fork at 14:28 CET)
+
+Operator 0x39d0e9A36D6f871b602dD47411950541913a9F4C, funded from the devnet faucet. Transactions are built by geth-hegota/framepool_pqmeasure_devnet_test.go (chain id 705632405 only, key read from a file and never printed) and sent with eth_sendRawTransaction to https://rpc.hegota-devnet-0.ethpandaops.io, which fans each send out to every client's node and reports each node's answer.
+
+| Step | Tx | Result |
+| --- | --- | --- |
+| Deploy the verifier | 0x4336a263238a7dfcf689a4d7933b478c6fef21e44084f1ae135d8d8689998658, block 557 | status 1, gas 3,763,004 (code deposit is state gas under EIP-8037); runtime at 0x73C3eF2D1e73b5e55aF266015F30A8333AFa25BD matches the hash above |
+| Control: frame tx with only the secp256k1 proof | 0x0d223bb8d85d6e058ab0cfbe92ef7aabb95631d114ad2b1956b51ad71155d744, block 638 | included, gas 25,056, frame receipts 3,100 / 100 / 3,000 all success |
+| SLH proof, prefix 100,000 (L = 56,900) | 0xf86c511c1c26641a97ec277853ea7b97ba2c114f96323063227865cd9e383cb9 | geth nodes: frame validation trace violation: out of gas in nested call. One upstream returned the hash on the first send, but the tx was never included and no node returns it; the sender nonce did not move |
+| SLH proof, prefix 300,000 (L = 256,900) | 0x5cc7320de1294ae79553c615479fb46b2f4e58d7fc4a2aa1367ac0c9db1c3e86 | rejected by every client, see below |
+| SLH proof, L = 1,000,000 (enough for the verifier) | 0x82f78b0a56eda7e154fee5bc9187105ec90a8b5f7035ecbd2a7bee17c172f0fd | rejected by every client, see below |
+
+Rejections at prefix 300,000 and at L = 1,000,000 (identical for both):
+
+| Client | Error |
+| --- | --- |
+| geth | frame validation prefix exceeds gas limit |
+| reth | EIP-8141 public mempool policy: verification gas budget exceeded |
+| nethermind | frame transaction validation prefix exceeds the node verification budget |
+| erigon | frame validation exceeds gas limit |
+| ethrex | Frame transaction proof frames exceed MAX_VERIFY_GAS |
+| besu | the verifier of proof frame 1 is not a protocol verifier (besu admits only protocol verifiers in proof frames) |
+| nimbus-eth1 | eth_sendRawTransaction raised an exception |
+
+Two earlier deploy attempts ran out of gas at a 1,500,000 limit (0x6372127a..., 0x1f922b48...) and one deployed a code copy shifted by two bytes (0xf8553dD3836c24E0E7A94c87Df48C43840EC2737, unused). Logs: runs/hegota_devnet_sendlog.json, runs/hegota_devnet_per_client.json.
+
 ### What was not tested
 
-- No frame transaction was included in a block on the live devnet. That needs devnet ETH and a deployed verifier; the faucet is proof of work. eth_sendRawTransaction of unfunded test transactions is recorded separately (runs/hegota_devnet_sendraw.json).
-- Only geth's framepool was run for mempool admission. Other clients' pools were reached only through the public RPC.
+- No SLH-DSA frame transaction was included on the live devnet: every public mempool rejects it, and there is no private path to a builder. Block validity with a large limit is shown on the geth client path only (test 1).
+- Only geth's framepool was run locally. The other clients' pools were reached only through the public RPC, one send per client node.
 - The 300k and 2M caps are local edits of one constant, not a shipped configuration.
