@@ -158,6 +158,24 @@
       "why": "right seed, announcement of a different payment"
     },
     {
+      "name": "R1-reject-ephemeral-key",
+      "public": {
+        "schemeId": 1,
+        "chainId": "1",
+        "stealthAddress": "0x3d735112cA55Bc045B1840a79a8708b4C66795D6",
+        "ephemeralPublicKey": "0x020000000000000000000000000000000000000000000000000000000000000000",
+        "destination": "0x1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+        "claimNonce": "0",
+        "message": "0xc16fe4082d1a1009789efae6330434d778e75cc6484265728fcf11001f0f24a1"
+      },
+      "witness": {
+        "rSpend": "0x3c773704c51ad7839bdd71da27d260c2e8a86fdbe52ebf1ef20ab1be7c7f331d",
+        "pView": "0xd1334bd6617a07f5e050bb656e3bd12662f89c301b978ada65f88db4dcd31eee"
+      },
+      "expect": "ephemeral key",
+      "why": "P_e is not a point on secp256k1 (x = 0 has no point); the checker rejects it before any derivation"
+    },
+    {
       "name": "R3-reject-scanner",
       "public": {
         "schemeId": 3,

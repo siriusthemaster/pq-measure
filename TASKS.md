@@ -7,9 +7,9 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T1: Add an R1-reject-ephemeral-key vector to vectors.json
 
-- Status: open
+- Status: in progress (PR #4)
 - Why: follow-up suggested in merged PR #3. Since PR #3, `checkR1` returns `{ ok: false, reason: "ephemeral key" }` for a malformed `P_e` instead of throwing. SPEC.md section 6 says the reject vectors matter most for the Lean side, and no vector yet covers this rejection.
-- Do: in `src/vectors.ts` add a reject vector `R1-reject-ephemeral-key`: the `R1-1` public inputs with `ephemeralPublicKey` set to an off-curve compressed key (for example `0x02` followed by 32 zero bytes), the `R1-1` witness, `expect: "ephemeral key"`, and a short `why`. Regenerate `vectors.json` with `npm run vectors > vectors.json`. Add the name to the reject list in SPEC.md section 6.
+- Do: in `src/vectors.ts` add a reject vector `R1-reject-ephemeral-key`: the `R1-1` public inputs with `ephemeralPublicKey` set to an off-curve compressed key (for example `0x02` followed by 32 zero bytes), the `R1-1` witness, `expect: "ephemeral key"`, and a short `why`. Regenerate `vectors.json` with `npm run vectors`. Add the name to the reject list in SPEC.md section 6.
 - Acceptance criteria:
   - `vectors.json` contains `R1-reject-ephemeral-key` with `expect: "ephemeral key"`; all existing vectors are byte-identical.
   - The test "reject vectors fail at exactly the expected check" counts 8 reject vectors and passes.
@@ -54,7 +54,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 - Status: open
 - Why: README names `src/`, `test/`, `vectors.json` and `SPEC.md` in one line but does not say how to run the checker tests, how to regenerate the vectors, or what `expect` means. A Lean implementer has to read the code to find out.
-- Do: add a short README section: `npm ci`, `npm test`, `npm run vectors > vectors.json`, the meaning of `expect` (`ok` or the first failing check), the list of verdict reason strings from `src/recover.ts`, and the note that malformed inputs return a verdict (PR #3).
+- Do: add a short README section: `npm ci`, `npm test`, `npm run vectors`, the meaning of `expect` (`ok` or the first failing check), the list of verdict reason strings from `src/recover.ts`, and the note that malformed inputs return a verdict (PR #3).
 - Acceptance criteria:
   - Every command in the new section runs as written on a fresh clone.
   - Reason strings listed match the ones returned by `checkR1` and `checkR3`.
