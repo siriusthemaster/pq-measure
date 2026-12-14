@@ -34,6 +34,7 @@ export function buildVectors() {
     { name: "R1-reject-redirect", public: { ...r1.public, destination: "0x" + "ba".repeat(20) }, witness: r1.witness, expect: "message", why: "proof inputs say one destination, claim says another" },
     { name: "R1-reject-commitment", public: { ...r1c.public, commitment: "0x" + "00".repeat(32) }, witness: r1c.witness, expect: "commitment", why: "preimage does not open the published commitment" },
     { name: "R1-reject-other-ephemeral", public: { ...r1.public, ephemeralPublicKey: (out[1] as any).public.ephemeralPublicKey }, witness: r1.witness, expect: "address", why: "right seed, announcement of a different payment" },
+    { name: "R1-reject-ephemeral-key", public: { ...r1.public, ephemeralPublicKey: "0x02" + "00".repeat(32) }, witness: r1.witness, expect: "ephemeral key", why: "P_e is not a point on secp256k1 (x = 0 has no point); the checker rejects it before any derivation" },
     { name: "R3-reject-scanner", public: r3.public, witness: { master: hex(tv("scheme3 not the master")), keygenIndex: 0 }, expect: "meta-address", why: "tracking key and spending_sk are not a witness; only the master is" },
     { name: "R3-reject-index", public: r3.public, witness: { ...r3.witness, keygenIndex: 1 }, expect: "meta-address", why: "same master, other keygen index" },
     { name: "R3-reject-meta", public: { ...r3.public, metaAddressHash: "0x" + "00".repeat(32) }, witness: r3.witness, expect: "meta-address", why: "keys do not match the registered meta-address" },
