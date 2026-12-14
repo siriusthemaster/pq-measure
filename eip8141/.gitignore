@@ -7,3 +7,4 @@ cache/
 .evm
 .runtime.hex
 .case.hex
+.geth-hegota/

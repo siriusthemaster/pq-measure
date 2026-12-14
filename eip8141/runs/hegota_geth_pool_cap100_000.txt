@@ -1,0 +1,77 @@
+PQM MaxVerifyGas=100000
+PQM pool cap=100000 valid-k0-m0 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k0-m0 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k0-m1 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k0-m1 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k0-m2 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k0-m2 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k0-m3 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k0-m3 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k0-m4 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k0-m4 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k0-m5 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k0-m5 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k0-m6 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k0-m6 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k0-m7 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k0-m7 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k1-m0 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k1-m0 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k1-m1 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k1-m1 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k1-m2 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k1-m2 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k1-m3 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k1-m3 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k1-m4 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k1-m4 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k1-m5 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k1-m5 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k1-m6 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k1-m6 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k1-m7 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k1-m7 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k2-m0 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k2-m0 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k2-m1 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k2-m1 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k2-m2 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k2-m2 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k2-m3 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k2-m3 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k2-m4 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k2-m4 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k2-m5 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k2-m5 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k2-m6 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k2-m6 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k2-m7 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k2-m7 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k3-m0 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k3-m0 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k3-m1 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k3-m1 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k3-m2 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k3-m2 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k3-m3 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k3-m3 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k3-m4 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k3-m4 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k3-m5 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k3-m5 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k3-m6 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 valid-k3-m6 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 valid-k3-m7 expect_valid=true slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 valid-k3-m7 expect_valid=true slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 neg-sig-last-bit expect_valid=false slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 neg-sig-last-bit expect_valid=false slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 neg-sig-first-bit expect_valid=false slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 neg-sig-first-bit expect_valid=false slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 neg-msg-bit expect_valid=false slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 neg-msg-bit expect_valid=false slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 neg-key-bit expect_valid=false slh_proof_limit=56900 prefix_exec=100000 REJECTED err=frame validation trace violation: out of gas in nested call (validation code executed)
+PQM pool cap=100000 neg-key-bit expect_valid=false slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 neg-truncated expect_valid=false slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 neg-truncated expect_valid=false slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit
+PQM pool cap=100000 neg-extended expect_valid=false slh_proof_limit=56900 prefix_exec=100000 REJECTED err=invalid frame execution: proof frame claim does not hold (validation code executed)
+PQM pool cap=100000 neg-extended expect_valid=false slh_proof_limit=1000000 prefix_exec=1043100 REJECTED err=frame validation prefix exceeds gas limit

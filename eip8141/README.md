@@ -53,3 +53,52 @@ All 140 corpus rows of glaux-eth/fips205-evm-bench (including the 34 context vec
 ```sh
 ./run.sh
 ```
+
+
+## On a real EIP-8141 client: go-ethereum hegota-devnet-0 (added 14 December 2026)
+
+Question: on the client code that runs hegota-devnet-0, is a frame transaction whose PROOF frame proves an SLH-DSA-SHA2-128s claim with this contract verifier accepted at MAX_VERIFY_GAS 100,000 or 300,000?
+
+Answer: no, on both paths. The block (consensus) path accepts it only when the proof frame limit is at least verifier gas + 3,000 (770,408 to 897,188), so it is consensus valid with a large limit, but the public mempool rejects it at both caps.
+
+### Pins
+
+| Item | Pin |
+| --- | --- |
+| Client | ethereum/go-ethereum branch hegota-devnet-0 at 8baec94eeeb3e0052f663eb385aa48f63c408c01 (13 Dec 2026), the branch ethpandaops builds as ethpandaops/geth:hegota-devnet-0 |
+| Spec | EIP-8141 at 2a8d5a46 (hegota-devnet-0 pin), MAX_VERIFY_GAS = 100_000 in core/txpool/framepool/prefix.go |
+| Verifier | geth-hegota/SlhProofVerifier8141.runtime.hex, sha256 4b73387f339cbef02706e73ebeafc22f2d2c3c664d19f82e5bf18f6414dbfa7c (runtime of src/SlhProofVerifier8141.sol, same build as above) |
+| Live devnet | https://rpc.hegota-devnet-0.ethpandaops.io, chain id 705632405, load balanced across EL clients (reth v2.12.1 and Nimbus v0.4.5 answered) |
+
+### Tests (geth-hegota/run.sh)
+
+Frame transaction: [secp256k1 PROOF (sender, 3,100), SLH-DSA PROOF (contract verifier, limit L), VERIFY sender approve execution and payment (40,000), SENDER no-op]. Prefix execution budget = L + 43,100.
+
+1. Consensus, core.ApplyMessage (the block path), L = 100k, 300k, 1M, then a binary search of the smallest L that makes the tx valid.
+2. Public mempool, framepool.Add, with L = cap - 43,100 (largest L that fits) and L = 1,000,000. Run with MAX_VERIFY_GAS 100k (as shipped), 300k and 2M (the last two are local one-line edits of the constant, the 2M run is a positive control).
+3. Live devnet, read only: eth_call with a state override places the verifier and a gas meter, so the same 38 cases run on the clients behind the public RPC.
+
+### Results
+
+| Path | Limit | Valid signatures (32) | Forgeries and bad lengths (6) | Error |
+| --- | --- | --- | --- | --- |
+| Block | L = 100,000 | 0 valid | 0 valid | invalid frame execution: proof frame claim does not hold |
+| Block | L = 300,000 | 0 valid | 0 valid | same |
+| Block | L = 1,000,000 | 32 valid, tx gas used 1,148,332 to 1,148,356 (a proof frame is charged its full limit) | 0 valid | n/a |
+| Block | smallest L | 770,408 to 897,188 = verifier gas + 3,000 for every case (tx gas used there 918,764 to 1,045,544) | n/a | at L - 1: claim does not hold |
+| Mempool, cap 100k | L = 56,900 | 0 accepted | 0 accepted | out of gas in nested call, or claim does not hold (after executing) |
+| Mempool, cap 100k | L = 1,000,000 | 0 accepted | 0 accepted | frame validation prefix exceeds gas limit (static, before execution) |
+| Mempool, cap 300k | L = 256,900 | 0 accepted | 0 accepted | as at 100k |
+| Mempool, cap 300k | L = 1,000,000 | 0 accepted | 0 accepted | frame validation prefix exceeds gas limit |
+| Mempool, cap 2M (control) | L = 1,000,000 and 1,956,900 | 32 accepted | 0 accepted | forgeries: claim does not hold |
+| Live devnet eth_call | 3,000,000 | 32 succeed, verifier gas identical to geth master and revm on all 38 cases | 6 revert | n/a |
+
+Logs: runs/hegota_geth_consensus.txt, runs/hegota_geth_pool_cap*.txt, runs/hegota_devnet_rpc_meter.txt.
+
+Correction to the table above: under EIP-8038 (active with Amsterdam, so on hegota-devnet-0) the cold entry charge of a contract verifier is 3,000, not 2,600. The hegota client confirms it: the smallest valid proof frame limit is exactly verifier gas + 3,000 in all 32 cases, so the proof frame limits are 770,408 to 897,188.
+
+### What was not tested
+
+- No frame transaction was included in a block on the live devnet. That needs devnet ETH and a deployed verifier; the faucet is proof of work. eth_sendRawTransaction of unfunded test transactions is recorded separately (runs/hegota_devnet_sendraw.json).
+- Only geth's framepool was run for mempool admission. Other clients' pools were reached only through the public RPC.
+- The 300k and 2M caps are local edits of one constant, not a shipped configuration.
