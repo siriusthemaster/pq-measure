@@ -1,0 +1,9 @@
+lib/
+out/
+out-osaka/
+cache/
+.glaux/
+.geth/
+.evm
+.runtime.hex
+.case.hex

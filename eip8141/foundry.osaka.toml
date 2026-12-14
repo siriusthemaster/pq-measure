@@ -1,0 +1,11 @@
+[profile.default]
+src = "src"
+out = "out-osaka"
+libs = ["lib"]
+solc = "0.8.28"
+via_ir = false
+evm_version = "osaka"
+optimizer = true
+optimizer_runs = 10000
+bytecode_hash = "none"
+fs_permissions = [{ access = "read", path = "./cases8141.txt" }]

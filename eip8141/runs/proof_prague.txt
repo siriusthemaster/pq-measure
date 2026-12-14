@@ -1,0 +1,38 @@
+  PROOF valid-k0-m0 1 830633 used 830633 in97400 0 in297400 0
+  PROOF valid-k0-m1 1 796638 used 796638 in97400 0 in297400 0
+  PROOF valid-k0-m2 1 860133 used 860133 in97400 0 in297400 0
+  PROOF valid-k0-m3 1 821093 used 821093 in97400 0 in297400 0
+  PROOF valid-k0-m4 1 816178 used 816178 in97400 0 in297400 0
+  PROOF valid-k0-m5 1 816048 used 816048 in97400 0 in297400 0
+  PROOF valid-k0-m6 1 806408 used 806408 in97400 0 in297400 0
+  PROOF valid-k0-m7 1 845408 used 845408 in97400 0 in297400 0
+  PROOF valid-k1-m0 1 874678 used 874678 in97400 0 in297400 0
+  PROOF valid-k1-m1 1 835568 used 835568 in97400 0 in297400 0
+  PROOF valid-k1-m2 1 801563 used 801563 in97400 0 in297400 0
+  PROOF valid-k1-m3 1 835648 used 835648 in97400 0 in297400 0
+  PROOF valid-k1-m4 1 869693 used 869693 in97400 0 in297400 0
+  PROOF valid-k1-m5 1 816238 used 816238 in97400 0 in297400 0
+  PROOF valid-k1-m6 1 845538 used 845538 in97400 0 in297400 0
+  PROOF valid-k1-m7 1 830813 used 830813 in97400 0 in297400 0
+  PROOF valid-k2-m0 1 864918 used 864918 in97400 0 in297400 0
+  PROOF valid-k2-m1 1 791733 used 791733 in97400 0 in297400 0
+  PROOF valid-k2-m2 1 821143 used 821143 in97400 0 in297400 0
+  PROOF valid-k2-m3 1 816138 used 816138 in97400 0 in297400 0
+  PROOF valid-k2-m4 1 850203 used 850203 in97400 0 in297400 0
+  PROOF valid-k2-m5 1 767408 used 767408 in97400 0 in297400 0
+  PROOF valid-k2-m6 1 894188 used 894188 in97400 0 in297400 0
+  PROOF valid-k2-m7 1 816078 used 816078 in97400 0 in297400 0
+  PROOF valid-k3-m0 1 811283 used 811283 in97400 0 in297400 0
+  PROOF valid-k3-m1 1 830823 used 830823 in97400 0 in297400 0
+  PROOF valid-k3-m2 1 821113 used 821113 in97400 0 in297400 0
+  PROOF valid-k3-m3 1 835468 used 835468 in97400 0 in297400 0
+  PROOF valid-k3-m4 1 845398 used 845398 in97400 0 in297400 0
+  PROOF valid-k3-m5 1 811393 used 811393 in97400 0 in297400 0
+  PROOF valid-k3-m6 1 845418 used 845418 in97400 0 in297400 0
+  PROOF valid-k3-m7 1 874618 used 874618 in97400 0 in297400 0
+  PROOF neg-sig-last-bit 0 reject_used 830636
+  PROOF neg-sig-first-bit 0 reject_used 806411
+  PROOF neg-msg-bit 0 reject_used 855161
+  PROOF neg-key-bit 0 reject_used 855111
+  PROOF neg-truncated 0 reject_used 122
+  PROOF neg-extended 0 reject_used 122
