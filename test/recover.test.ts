@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { randomBytes } from "@noble/hashes/utils";
-import { checkR1, checkR3, claim1, claimMessage, recoveryReadyKeys, senderDerive1, keysFromMaster } from "../src/recover.ts";
+import { checkR1, checkR3, claim1, claimMessage, recoveryReadyKeys, senderDerive1, keysFromMaster, R1_REASONS, R3_REASONS } from "../src/recover.ts";
 import { buildVectors } from "../src/vectors.ts";
 import { generateStealthKeys, scanAnnouncement } from "../vendor/stealth-receive/index.ts";
 import { generateStealthAddress } from "../vendor/kohaku-stealth/sender.ts";
@@ -91,6 +91,32 @@ test("reject vectors fail at exactly the expected check", () => {
     const r: any = v.public.schemeId === 1 ? checkR1(big(v.public), v.witness) : checkR3(big(v.public), v.witness);
     assert.deepEqual(r, { ok: false, reason: v.expect }, v.name);
   }
+});
+
+test("vectors.json: unique names, a why on every reject vector, expect is ok or a reason the checker can return", () => {
+  const names = V.vectors.map((x: any) => x.name);
+  assert.equal(new Set(names).size, names.length, "duplicate vector name");
+  const reasons: Record<number, readonly string[]> = { 1: R1_REASONS, 3: R3_REASONS };
+  for (const v of V.vectors) {
+    assert.ok(typeof v.name === "string" && v.name.length > 0, "vector without a name");
+    const allowed = reasons[v.public.schemeId];
+    assert.ok(allowed, `${v.name}: unknown schemeId ${v.public.schemeId}`);
+    assert.ok(v.expect === "ok" || allowed.includes(v.expect), `${v.name}: expect "${v.expect}" is not ok or a scheme ${v.public.schemeId} reason`);
+    // Accept vectors carry no why; a reject vector must say why it is rejected.
+    if (v.expect !== "ok" || "why" in v) assert.ok(typeof v.why === "string" && v.why.trim().length > 0, `${v.name}: empty why`);
+  }
+});
+
+test("SPEC.md section 6 lists exactly the accept and reject vectors in vectors.json", () => {
+  const spec = readFileSync(new URL("../SPEC.md", import.meta.url), "utf8");
+  const sec = spec.match(/^## 6\. Test vectors\n([\s\S]*?)^## 7\./m);
+  assert.ok(sec, "SPEC.md section 6 not found");
+  const [acceptPart, rejectPart] = sec[1].split(/^\* Reject/m);
+  assert.ok(rejectPart !== undefined, "SPEC.md section 6 has no Reject list");
+  const listed = (t: string) => [...t.matchAll(/`(R[13]-[A-Za-z0-9-]+)`/g)].map((m) => m[1]).sort();
+  const inJson = (rej: boolean) => V.vectors.filter((x: any) => (x.expect !== "ok") === rej).map((x: any) => x.name).sort();
+  assert.deepEqual(listed(acceptPart), inJson(false), "accept list in SPEC.md section 6 differs from vectors.json");
+  assert.deepEqual(listed(rejectPart), inJson(true), "reject list in SPEC.md section 6 differs from vectors.json");
 });
 
 test("R1/R3: malformed inputs get a verdict, not a throw", () => {
