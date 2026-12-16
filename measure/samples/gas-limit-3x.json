@@ -1,0 +1,133 @@
+{
+  "version": "gas-limit-3x/v1",
+  "currentLimit": 59941408,
+  "threeX": 179824224,
+  "assumptions": [
+    "per-transaction gas is unchanged by the block gas limit (EIP-8037 CPSB = 1530 is a constant; EIP-7825 caps execution gas per tx at 2^24)",
+    "EIP-8037 meters execution gas and state gas separately, each capped by the block gas limit; per block = lower of the two counts",
+    "state part of a fresh stealth EOA payment = 120 x CPSB = 183,600 (rest is execution gas)",
+    "samples recorded 4 Dec 2026 (mainnet fork block 26,557,484 and a Sepolia-rules chain)"
+  ],
+  "rows": [
+    {
+      "step": "pay a fresh stealth EOA",
+      "rules": "mainnet today",
+      "gas": 21000,
+      "state": 0,
+      "shareOfBlockPct": 0.035,
+      "shareOfBlockPct3x": 0.012,
+      "perBlock": 2854,
+      "perBlock3x": 8563
+    },
+    {
+      "step": "pay a fresh stealth EOA",
+      "rules": "Glamsterdam (EIP-8037)",
+      "gas": 204600,
+      "state": 183600,
+      "shareOfBlockPct": 0.341,
+      "shareOfBlockPct3x": 0.114,
+      "perBlock": 326,
+      "perBlock3x": 979
+    },
+    {
+      "step": "announce, scheme 1",
+      "rules": "mainnet today",
+      "gas": 28313,
+      "state": 0,
+      "shareOfBlockPct": 0.047,
+      "shareOfBlockPct3x": 0.016,
+      "perBlock": 2117,
+      "perBlock3x": 6351
+    },
+    {
+      "step": "announce, scheme 1",
+      "rules": "Glamsterdam (EIP-8037)",
+      "gas": 33688,
+      "state": 0,
+      "shareOfBlockPct": 0.056,
+      "shareOfBlockPct3x": 0.019,
+      "perBlock": 1779,
+      "perBlock3x": 5337
+    },
+    {
+      "step": "announce, scheme 3 (ERC-8441)",
+      "rules": "mainnet today",
+      "gas": 69270,
+      "state": 0,
+      "shareOfBlockPct": 0.116,
+      "shareOfBlockPct3x": 0.039,
+      "perBlock": 865,
+      "perBlock3x": 2595
+    },
+    {
+      "step": "announce, scheme 3 (ERC-8441)",
+      "rules": "Glamsterdam (EIP-8037)",
+      "gas": 103320,
+      "state": 0,
+      "shareOfBlockPct": 0.172,
+      "shareOfBlockPct3x": 0.057,
+      "perBlock": 580,
+      "perBlock3x": 1740
+    },
+    {
+      "step": "self-sponsored 7702 delegation",
+      "rules": "mainnet today",
+      "gas": 36800,
+      "state": 0,
+      "shareOfBlockPct": 0.061,
+      "shareOfBlockPct3x": 0.02,
+      "perBlock": 1628,
+      "perBlock3x": 4886
+    },
+    {
+      "step": "self-sponsored 7702 delegation",
+      "rules": "Glamsterdam (EIP-8037)",
+      "gas": 58006,
+      "state": 0,
+      "shareOfBlockPct": 0.097,
+      "shareOfBlockPct3x": 0.032,
+      "perBlock": 1033,
+      "perBlock3x": 3100
+    },
+    {
+      "step": "sweep to an existing account",
+      "rules": "mainnet today",
+      "gas": 21000,
+      "state": 0,
+      "shareOfBlockPct": 0.035,
+      "shareOfBlockPct3x": 0.012,
+      "perBlock": 2854,
+      "perBlock3x": 8563
+    },
+    {
+      "step": "sweep to an existing account",
+      "rules": "Glamsterdam (EIP-8037)",
+      "gas": 21000,
+      "state": 0,
+      "shareOfBlockPct": 0.035,
+      "shareOfBlockPct3x": 0.012,
+      "perBlock": 2854,
+      "perBlock3x": 8563
+    }
+  ],
+  "bundles": [
+    {
+      "name": "scheme 3 payment, Glamsterdam: pay fresh + announce",
+      "gas": 307920,
+      "shareOfBlockPct": 0.514,
+      "shareOfBlockPct3x": 0.171
+    },
+    {
+      "name": "scheme 3 full cycle, Glamsterdam: pay fresh + announce + 7702 delegation + sweep",
+      "gas": 386926,
+      "shareOfBlockPct": 0.646,
+      "shareOfBlockPct3x": 0.215
+    },
+    {
+      "name": "scheme 1 payment, Glamsterdam: pay fresh + announce",
+      "gas": 238288,
+      "shareOfBlockPct": 0.398,
+      "shareOfBlockPct3x": 0.133
+    }
+  ]
+}
