@@ -1,0 +1,18 @@
+{
+ "hash": "0x7cd002451fa8a1f11860d078981096d83e86a76acc7f07d5939ed9c300690a32",
+ "blockNumber": "0x1968220",
+ "blockHash": "0x75f9d02f455fef77b07bfa292132c39abd69dda17f9fd40cd3a80b059f4e4109",
+ "transactionIndex": "0x78",
+ "from": "0xe22e7072646506d650003a580dc2812b4ea50d10",
+ "to": "0xdeccafba613998cd227e9b9b01bad181ad19a7d5",
+ "type": "0x2",
+ "gas": "0x53ec60",
+ "nonce": "0x4",
+ "value": "0x0",
+ "chainId": "0x1",
+ "inputBytes": 105732,
+ "selector": "0x3ea6d2c7",
+ "signedRlpBytes": 105842,
+ "note": "calldata omitted for size; full tx: eth_getTransactionByHash on any mainnet RPC, or https://etherscan.io/tx/0x7cd002451fa8a1f11860d078981096d83e86a76acc7f07d5939ed9c300690a32",
+ "headerOpCount": 128
+}

@@ -9,6 +9,7 @@ Research code with no independent review. Nothing here signs or sends a transact
 Contents
 
 - `mainnet/LEANSPHINCS_GAS.md`: leanSPHINCS spend gas estimates from qu0b's 7 December 2026 comment on ethereum/pm issue 2328. Unaggregated, 4,660 B is about 322k calldata floor gas and 7,740 B is about 520k. These are estimates, kept apart from measured receipts. Constants: `mainnet/scripts/leansphincs-estimates.mjs`. Tests: `node --test mainnet/scripts/leansphincs-estimates.test.mjs`.
+- `mainnet/BATCH_AMORTIZED_N128.md`: a separate batch-amortized (N=128, shared batch) row from bernalli's mainnet submitBatch receipt, rechecked here. Not comparable to a standalone single spend. Script: `mainnet/scripts/batch-amortized.mjs`. Tests: `node --test mainnet/scripts/batch-amortized.test.mjs`.
 - `commitments/`: the ERC6538Commitments sketch (hash in one slot, bytes in the log), its tests, and live Sepolia receipts.
 - `measure/`: the ERC-8441 gas measurement scripts (same files as the public gist), runnable against a local anvil only. See `measure/README.md`.
 - `vendor/`: vendored MIT sources (Kohaku stealth package and @ephmoney/stealth-receive 0.3.0) so `npm install && npm test` works on a fresh clone. See `vendor/README.md`.

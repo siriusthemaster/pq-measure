@@ -1,0 +1,38 @@
+{
+ "type": "CALL",
+ "from": "0xe22e7072646506d650003a580dc2812b4ea50d10",
+ "to": "0xdeccafba613998cd227e9b9b01bad181ad19a7d5",
+ "selector": "0x3ea6d2c7",
+ "gas": "0x53ec60",
+ "gasUsed": "0x4ac20e",
+ "calls": [
+  {
+   "type": "STATICCALL",
+   "from": "0xdeccafba613998cd227e9b9b01bad181ad19a7d5",
+   "to": "0xf54f7a39d4851849eb87039f0e59b0539dc6c7b9",
+   "selector": "0x48203b07",
+   "gas": "0x38466b",
+   "gasUsed": "0x2f4574",
+   "calls": [
+    {
+     "type": "STATICCALL",
+     "from": "0xf54f7a39d4851849eb87039f0e59b0539dc6c7b9",
+     "to": "0xe8be5d5a2b9358f656a508a84fa08b9b486d758a",
+     "selector": "0xc97d22b5",
+     "gas": "0x1f7864",
+     "gasUsed": "0x6dc23",
+     "calls": []
+    },
+    {
+     "type": "STATICCALL",
+     "from": "0xf54f7a39d4851849eb87039f0e59b0539dc6c7b9",
+     "to": "0x6131a5d040583057a521b28455cd103f79ef82af",
+     "selector": "0xc0e92012",
+     "gas": "0x189f3e",
+     "gasUsed": "0x100109",
+     "calls": []
+    }
+   ]
+  }
+ ]
+}
