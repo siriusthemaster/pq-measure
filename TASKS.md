@@ -19,7 +19,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T2: Verdicts instead of throws for malformed destination, chainId and claimNonce
 
-- Status: open
+- Status: in progress (PR #8)
 - Why: PR #3 made malformed `P_e`, `p_view` and odd-length hex return a verdict, but other malformed fields still throw. Checked locally on main (13 Dec 2026): `checkR1` throws "address must be 20 bytes" for `destination: "0x12"`, "hex string expected" for a non-hex destination and for `chainId: -1n`, and "Cannot read properties of undefined" for a missing `claimNonce`; `checkR3` throws "address must be 20 bytes" for a short destination. A Lean or zkVM side that feeds arbitrary bytes gets a crash instead of the failing check.
 - Do: validate `stealthAddress`, `destination` (20 bytes, valid hex), `message` (32 bytes), `chainId` and `claimNonce` (bigint, 0 <= x < 2^256) before `claimMessage` runs, in both `checkR1` and `checkR3`. Return `{ ok: false, reason }` with stable reason strings. Do not change the verdict of any existing vector.
 - Acceptance criteria:
