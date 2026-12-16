@@ -1,0 +1,121 @@
+{
+  "version": "slhdsa-ceiling/v1",
+  "source": "ethresear.ch t/26443 posts 2 (bernalli, closed form) and 3 (andreolf, per-set table). Recomputed here from FIPS 205 Table 2.",
+  "note": "Hash calls, not gas. expectedCalls is exact for random digests: the checksum digits are not uniform, so it sits above the uniform-checksum estimate. An invalid signature pays for the same walk, so pricing should use ceilingCalls. Reaching the ceiling on every layer is not cheap for an attacker; it is the bound a price must cover.",
+  "worstCaseVector": {
+    "set": "SLH-DSA-SHA2-128s",
+    "wotsMessage": "0x00000000000000000000000000000000",
+    "C": 480,
+    "cHex": "0x1e0",
+    "checksumDigits": [
+      1,
+      14,
+      0
+    ],
+    "stepsPerLayer": 510
+  },
+  "sets": [
+    {
+      "set": "128s",
+      "len1": 32,
+      "maxC": 480,
+      "argmaxC": 480,
+      "maxStepsPerLayer": 510,
+      "expectedStepsPerLayer": 267.123,
+      "fixedCalls": {
+        "fors": 183,
+        "hypertreePerLayer": 10,
+        "hMsg": 2
+      },
+      "ceilingCalls": 3825,
+      "expectedCalls": 2124.9,
+      "expectedCallsUniformChecksum": 2092.5,
+      "ceilingOverExpected": 1.8
+    },
+    {
+      "set": "192s",
+      "len1": 48,
+      "maxC": 720,
+      "argmaxC": 720,
+      "maxStepsPerLayer": 750,
+      "expectedStepsPerLayer": 390.462,
+      "fixedCalls": {
+        "fors": 256,
+        "hypertreePerLayer": 10,
+        "hMsg": 2
+      },
+      "ceilingCalls": 5578,
+      "expectedCalls": 3061.2,
+      "expectedCallsUniformChecksum": 3005.5,
+      "ceilingOverExpected": 1.822
+    },
+    {
+      "set": "256s",
+      "len1": 64,
+      "maxC": 960,
+      "argmaxC": 960,
+      "maxStepsPerLayer": 990,
+      "expectedStepsPerLayer": 505.923,
+      "fixedCalls": {
+        "fors": 331,
+        "hypertreePerLayer": 9,
+        "hMsg": 2
+      },
+      "ceilingCalls": 8325,
+      "expectedCalls": 4452.4,
+      "expectedCallsUniformChecksum": 4425,
+      "ceilingOverExpected": 1.87
+    },
+    {
+      "set": "128f",
+      "len1": 32,
+      "maxC": 480,
+      "argmaxC": 480,
+      "maxStepsPerLayer": 510,
+      "expectedStepsPerLayer": 267.123,
+      "fixedCalls": {
+        "fors": 232,
+        "hypertreePerLayer": 4,
+        "hMsg": 2
+      },
+      "ceilingCalls": 11542,
+      "expectedCalls": 6198.7,
+      "expectedCallsUniformChecksum": 6097,
+      "ceilingOverExpected": 1.862
+    },
+    {
+      "set": "192f",
+      "len1": 48,
+      "maxC": 720,
+      "argmaxC": 720,
+      "maxStepsPerLayer": 750,
+      "expectedStepsPerLayer": 390.462,
+      "fixedCalls": {
+        "fors": 298,
+        "hypertreePerLayer": 4,
+        "hMsg": 2
+      },
+      "ceilingCalls": 16888,
+      "expectedCalls": 8978.2,
+      "expectedCallsUniformChecksum": 8803,
+      "ceilingOverExpected": 1.881
+    },
+    {
+      "set": "256f",
+      "len1": 64,
+      "maxC": 960,
+      "argmaxC": 960,
+      "maxStepsPerLayer": 990,
+      "expectedStepsPerLayer": 505.923,
+      "fixedCalls": {
+        "fors": 351,
+        "hypertreePerLayer": 5,
+        "hMsg": 2
+      },
+      "ceilingCalls": 17268,
+      "expectedCalls": 9038.7,
+      "expectedCallsUniformChecksum": 8980.5,
+      "ceilingOverExpected": 1.91
+    }
+  ]
+}
