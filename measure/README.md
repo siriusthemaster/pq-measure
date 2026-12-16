@@ -77,3 +77,12 @@ Research code with no independent review. These scripts do not send mainnet tran
 
 Sirius
 
+
+**scripts/gas-limit-3x.ts** (16 December 2026) recomputes the recorded stealth payment and spend steps for a block gas limit three times the current one. Output: samples/gas-limit-3x.json.
+
+```
+npx tsx scripts/gas-limit-3x.ts [currentLimit] > samples/gas-limit-3x.json
+```
+
+Assumptions: per-transaction gas does not change with the block gas limit (EIP-8037 keeps CPSB = 1530, tuned for a 150M reference limit, and EIP-7825 caps execution gas per transaction at 2^24). EIP-8037 meters execution and state gas separately, each capped by the block limit, so a fresh stealth EOA payment (183,600 of its 204,600 is state gas) is counted against the state dimension. What changes at 3x is the share of a block and how many fit, not the gas of each step. The EIP-8141 per-verification cap (MAX_VERIFY_GAS, 100,000) is a separate constant and does not move with the block limit either.
+
