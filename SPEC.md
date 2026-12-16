@@ -83,6 +83,16 @@ The witness is deliberately the master, not `(spending_sk, tracking key)`: a sca
 
 Cost: ML-KEM-768 keygen and decaps dominate (Keccak-heavy, which SP1 has precompiles for). Larger than R1 by an order of magnitude; I would do R1 first.
 
+### 5.1 Verdicts and reason strings
+
+`checkR1` and `checkR3` never throw. They return `{ ok: true }` or `{ ok: false, reason }`, where `reason` names the first check that fails. The reason sets are exported from `src/recover.ts` as `R1_REASONS`, `R3_REASONS` and `CLAIM_REASONS`, in the order the checks run:
+
+* R1: `r_spend length`, `commitment`, `p_spend range`, `p_view range`, `ephemeral key`, `k = 0`, `address`, then the claim reasons.
+* R3: `master length`, `keygen`, `meta-address`, `ephemeral key`, `offset`, `address`, then the claim reasons.
+* Claim reasons (step 6 of R1, step 7 of R3), shared by both: `scheme id` (not the checker's scheme), `destination` (not 20 bytes of hex), `chain id` and `claim nonce` (not an integer in 0..2^256-1), `message` (not the claim message computed from the other fields).
+
+Malformed inputs get a verdict too: a field with the wrong length, bad hex or the wrong type fails at the check that reads it (a malformed `A` gives `address`, a malformed `C` gives `commitment`). A public-inputs or witness argument that is null, undefined or not an object with fields (a number, a string, an array) reads as an object with every field missing, so it also gets the first check that fails, for example `r_spend length` or `master length` for a missing witness. `p_spend range`, `k = 0` and `offset` need a hash value of probability about 2^-128 and are not expected in practice.
+
 ## 6. Test vectors
 
 `vectors.json`, regenerated with `npm run vectors` and checked byte for byte in the tests:
