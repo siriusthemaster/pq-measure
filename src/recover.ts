@@ -45,6 +45,15 @@ const addr20 = (a: string) => {
   return b;
 };
 const lower = (a: string) => a.toLowerCase();
+/** Checks for untrusted public inputs: a hex string of exactly n bytes, and an integer in 0..2^256-1. */
+const isHexBytes = (h: unknown, n: number): h is string => {
+  if (typeof h !== "string") return false;
+  const b = tryUnhex(h);
+  return b !== null && b.length === n;
+};
+const isU256 = (v: unknown): v is bigint => typeof v === "bigint" && v >= 0n && v < 1n << 256n;
+/** Case-insensitive equality with an untrusted field; false if the field is not a string. */
+const sameHex = (computed: string, given: unknown) => typeof given === "string" && lower(computed) === lower(given);
 
 /** Hash to a nonzero scalar below n. Fails with probability about 2^-128; then the wallet bumps its index. */
 function hashToScalar(ds: string, x: Uint8Array): bigint {
@@ -103,11 +112,29 @@ export type Public1 = {
 export type Witness1 = { rSpend: string; pView: string };
 export type Verdict = { ok: true } | { ok: false; reason: string };
 
+/** Every reason checkR1 and checkR3 can return, in the order the checks run. */
+export const CLAIM_REASONS = ["scheme id", "destination", "chain id", "claim nonce", "message"] as const;
+export const R1_REASONS = ["r_spend length", "commitment", "p_spend range", "p_view range", "ephemeral key", "k = 0", "address", ...CLAIM_REASONS] as const;
+export const R3_REASONS = ["master length", "keygen", "meta-address", "ephemeral key", "offset", "address", ...CLAIM_REASONS] as const;
+
+/**
+ * Last step of R1 and R3: the claim message. The fields that go into it are checked first, so a
+ * malformed destination, chainId or claimNonce gets a verdict instead of a throw from claimMessage.
+ */
+function checkClaim(pub: Public1 | Public3, schemeId: 1 | 3): Verdict {
+  if (pub.schemeId !== schemeId) return { ok: false, reason: "scheme id" };
+  if (!isHexBytes(pub.destination, 20)) return { ok: false, reason: "destination" };
+  if (!isU256(pub.chainId)) return { ok: false, reason: "chain id" };
+  if (!isU256(pub.claimNonce)) return { ok: false, reason: "claim nonce" };
+  if (!sameHex(claimMessage(pub), pub.message)) return { ok: false, reason: "message" };
+  return { ok: true };
+}
+
 /** R1. Every step is fixed size: 2 SHA-256, 1 keccak (ECDH hash), 1 ECDH, 1 scalar mult, 1 keccak (address), 1 keccak (message). */
 export function checkR1(pub: Public1, w: Witness1): Verdict {
   const r = tryUnhex(w.rSpend);
   if (r === null || r.length !== 32) return { ok: false, reason: "r_spend length" };
-  if (pub.commitment !== undefined && hex(sha256(concatBytes(utf8ToBytes(DS.commit), r))) !== lower(pub.commitment)) return { ok: false, reason: "commitment" };
+  if (pub.commitment !== undefined && !sameHex(hex(sha256(concatBytes(utf8ToBytes(DS.commit), r))), pub.commitment)) return { ok: false, reason: "commitment" };
   let pSpend: bigint;
   try { pSpend = hashToScalar(DS.spendKey, r); } catch { return { ok: false, reason: "p_spend range" }; }
   // Malformed inputs get a verdict, not a throw (as R3 does): p_view must be a scalar in 1..n-1,
@@ -124,9 +151,8 @@ export function checkR1(pub: Public1, w: Witness1): Verdict {
   const k = (pSpend + BigInt(hex(sh))) % N;
   if (k === 0n) return { ok: false, reason: "k = 0" };
   const A = publicKeyToAddress(secp256k1.ProjectivePoint.BASE.multiply(k));
-  if (lower(A) !== lower(pub.stealthAddress)) return { ok: false, reason: "address" };
-  if (claimMessage(pub) !== lower(pub.message)) return { ok: false, reason: "message" };
-  return { ok: true };
+  if (!sameHex(A, pub.stealthAddress)) return { ok: false, reason: "address" };
+  return checkClaim(pub, 1);
 }
 
 /** Wallet side: build public inputs and witness for R1 from the seed and the announcement. */
@@ -176,7 +202,7 @@ export function checkR3(pub: Public3, w: Witness3): Verdict {
   } catch {
     return { ok: false, reason: "keygen" };
   }
-  if (pub.metaAddressHash !== undefined && hex(sha256(k.metaAddress)) !== lower(pub.metaAddressHash)) return { ok: false, reason: "meta-address" };
+  if (pub.metaAddressHash !== undefined && !sameHex(hex(sha256(k.metaAddress)), pub.metaAddressHash)) return { ok: false, reason: "meta-address" };
   const meta = decodeMetaAddress(k.metaAddress);
   const epk = tryUnhex(pub.ephemeralPubKey);
   if (epk === null) return { ok: false, reason: "ephemeral key" };
@@ -185,9 +211,8 @@ export function checkR3(pub: Public3, w: Witness3): Verdict {
   const sk = deriveStealthKey(k.masterKey, ss);
   if (sk === null) return { ok: false, reason: "offset" };
   const A = publicKeyToAddress(secp256k1.ProjectivePoint.fromPrivateKey(sk));
-  if (lower(A) !== lower(pub.stealthAddress)) return { ok: false, reason: "address" };
-  if (claimMessage(pub) !== lower(pub.message)) return { ok: false, reason: "message" };
-  return { ok: true };
+  if (!sameHex(A, pub.stealthAddress)) return { ok: false, reason: "address" };
+  return checkClaim(pub, 3);
 }
 
 export function claim3(master: Uint8Array, keygenIndex: number, a: { chainId: bigint; stealthAddress: string; ephemeralPubKey: string; destination: string; claimNonce: bigint; withMetaHash?: boolean }): { pub: Public3; witness: Witness3 } {
