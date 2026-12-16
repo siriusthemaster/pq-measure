@@ -63,7 +63,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T6: Consistency test for vectors.json, SPEC.md and the T1 status row
 
-- Status: in progress (PR #TBD)
+- Status: in progress (PR #10)
 - Why: the reject list in SPEC.md section 6 and `vectors.json` are edited by hand and by `npm run vectors`; nothing checks that they agree. Also the T1 row above still says "in progress (PR #4)" although PR #4 is merged.
 - Do: (1) in `test/recover.test.ts` add a test that every vector in `vectors.json` has a unique `name`, a non-empty `why`, and `expect` equal to `ok` or to one of the reason strings that `checkR1` or `checkR3` can return (derive the set from `src/recover.ts`, do not hard-code a copy that can drift); (2) a test that every reject vector name appears in the SPEC.md section 6 list and every name listed there exists in `vectors.json`; (3) set the T1 status in this file to `done` with "merged as PR #4".
 - Acceptance criteria:
