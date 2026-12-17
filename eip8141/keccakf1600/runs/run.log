@@ -1,0 +1,31 @@
+--- PASS: TestEIP8563Vector1 (0.00s)
+--- PASS: TestEIP8563Vector2 (0.00s)
+--- PASS: TestEIP8563KeccakEquivalence (0.00s)
+--- PASS: TestEIP8563StackUnderflow (0.00s)
+--- PASS: TestEIP8563OutOfGas (0.00s)
+--- PASS: TestEIP8563WordBoundary (0.00s)
+--- PASS: TestEIP8563AdjacentBytes (0.00s)
+--- PASS: TestEIP8563OverflowOffsets (0.00s)
+--- PASS: TestEIP8563StaticCall (0.00s)
+--- PASS: TestEIP8563Random (0.00s)
+--- PASS: TestEIP8563ZZDump (0.00s)
+ok  	github.com/ethereum/go-ethereum/core/vm/runtime	0.307s
+600021: KECCAKF1600 gasCost 0x51
+601821: KECCAKF1600 gasCost 0x51
+601921: KECCAKF1600 gasCost 0x54
+crosscheck: 118 cases agree with keccakf_ref.py, 0 mismatches
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+SLH-DSA-SHAKE-128s: 32 signatures, verified by OpenSSL
+SLH-DSA-SHAKE-192s: 32 signatures, verified by OpenSSL
+SLH-DSA-SHAKE-256s: 32 signatures, verified by OpenSSL
+SLH-DSA-SHAKE-256f: 32 signatures, verified by OpenSSL
+SLH-DSA-SHAKE-128s: n=32 sig=7856 B perms min 2024 median 2189.0 max 2384; worst case closed form 3854 (F 3584, H 231, T 38, H_msg 1); 227 sampled calls recomputed with keccakf_ref
+SLH-DSA-SHAKE-192s: n=32 sig=16224 B perms min 2958 median 3123.0 max 3258; worst case closed form 5643 (F 5267, H 301, T 74, H_msg 1); 288 sampled calls recomputed with keccakf_ref
+SLH-DSA-SHAKE-256s: n=32 sig=29792 B perms min 4272 median 4564.5 max 4812; worst case closed form 8457 (F 7942, H 372, T 142, H_msg 1); 373 sampled calls recomputed with keccakf_ref
+SLH-DSA-SHAKE-256f: n=32 sig=49856 B perms min 9057 median 9327.0 max 9732; worst case closed form 17547 (F 16865, H 383, T 298, H_msg 1); 668 sampled calls recomputed with keccakf_ref
+SLH-DSA-SHAKE-128s {'F': 3584, 'H': 231, 'T': 38, 'W': 510, 'T_k': 3, 'T_len': 5}
+SLH-DSA-SHAKE-128f {'F': 11253, 'H': 264, 'T': 115, 'W': 510, 'T_k': 5, 'T_len': 5}
+SLH-DSA-SHAKE-192s {'F': 5267, 'H': 301, 'T': 74, 'W': 750, 'T_k': 4, 'T_len': 10}
+SLH-DSA-SHAKE-192f {'F': 16533, 'H': 330, 'T': 227, 'W': 750, 'T_k': 7, 'T_len': 10}
+SLH-DSA-SHAKE-256s {'F': 7942, 'H': 372, 'T': 142, 'W': 990, 'T_k': 6, 'T_len': 17}
+SLH-DSA-SHAKE-256f {'F': 16865, 'H': 383, 'T': 298, 'W': 990, 'T_k': 9, 'T_len': 17}
