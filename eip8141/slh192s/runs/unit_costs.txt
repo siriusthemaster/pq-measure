@@ -1,0 +1,2 @@
+UNIT sha512 1block 30481 2blocks 57902 per_compression 27421
+UNIT shake256 1perm 59496 2perms 120268 per_permutation 60772
