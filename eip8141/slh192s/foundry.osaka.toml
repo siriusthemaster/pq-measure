@@ -1,0 +1,11 @@
+[profile.default]
+src = "src"
+out = "out-osaka"
+libs = ["lib"]
+solc = "0.8.28"
+via_ir = false
+evm_version = "osaka"
+optimizer = false
+# optimizer off: the Yul optimizer did not finish in 10 minutes on the unrolled SHA-512, and --no-optimize-yul hits a solc 0.8.28 assertion. The verifier is hand-written Yul.
+bytecode_hash = "none"
+fs_permissions = [{ access = "read", path = "./" }]

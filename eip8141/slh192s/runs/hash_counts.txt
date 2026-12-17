@@ -1,0 +1,105 @@
+SHA2-192s valid-k0-m0 sha256_calls 2807 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k0-m1 sha256_calls 2762 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k0-m2 sha256_calls 2672 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k0-m3 sha256_calls 2762 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k0-m4 sha256_calls 2687 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k0-m5 sha256_calls 2672 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k0-m6 sha256_calls 2792 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k0-m7 sha256_calls 2792 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k1-m0 sha256_calls 2822 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k1-m1 sha256_calls 2777 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k1-m2 sha256_calls 2807 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k1-m3 sha256_calls 2822 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k1-m4 sha256_calls 2732 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k1-m5 sha256_calls 2822 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k1-m6 sha256_calls 2627 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k1-m7 sha256_calls 2867 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k2-m0 sha256_calls 2837 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k2-m1 sha256_calls 2972 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k2-m2 sha256_calls 2822 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k2-m3 sha256_calls 2807 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k2-m4 sha256_calls 2852 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k2-m5 sha256_calls 2717 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k2-m6 sha256_calls 2732 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k2-m7 sha256_calls 2552 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k3-m0 sha256_calls 2792 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k3-m1 sha256_calls 2642 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k3-m2 sha256_calls 2687 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k3-m3 sha256_calls 2747 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k3-m4 sha256_calls 2882 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k3-m5 sha256_calls 2822 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k3-m6 sha256_calls 2867 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s valid-k3-m7 sha256_calls 2762 sha512_calls 311 sha512_blocks 687 sha512_blocks_with_midstate 378 shake_calls 0 keccak_perms 0
+SHA2-192s SUMMARY sha256_calls min 2552 median 2792.0 max 2972 n 32
+SHA2-192s SUMMARY sha512_blocks_midstate min 378 median 378.0 max 378 n 32
+SHA2-192s SUMMARY keccak_perms min 0 median 0.0 max 0 n 32
+SHAKE-128s valid-k0-m0 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2069 keccak_perms 2099
+SHAKE-128s valid-k0-m1 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2159 keccak_perms 2189
+SHAKE-128s valid-k0-m2 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2174 keccak_perms 2204
+SHAKE-128s valid-k0-m3 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2039 keccak_perms 2069
+SHAKE-128s valid-k0-m4 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 1994 keccak_perms 2024
+SHAKE-128s valid-k0-m5 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2189 keccak_perms 2219
+SHAKE-128s valid-k0-m6 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2204 keccak_perms 2234
+SHAKE-128s valid-k0-m7 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2189 keccak_perms 2219
+SHAKE-128s valid-k1-m0 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 1979 keccak_perms 2009
+SHAKE-128s valid-k1-m1 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2189 keccak_perms 2219
+SHAKE-128s valid-k1-m2 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2174 keccak_perms 2204
+SHAKE-128s valid-k1-m3 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2069 keccak_perms 2099
+SHAKE-128s valid-k1-m4 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2219 keccak_perms 2249
+SHAKE-128s valid-k1-m5 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2219 keccak_perms 2249
+SHAKE-128s valid-k1-m6 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2129 keccak_perms 2159
+SHAKE-128s valid-k1-m7 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2174 keccak_perms 2204
+SHAKE-128s valid-k2-m0 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2009 keccak_perms 2039
+SHAKE-128s valid-k2-m1 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2159 keccak_perms 2189
+SHAKE-128s valid-k2-m2 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2159 keccak_perms 2189
+SHAKE-128s valid-k2-m3 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2099 keccak_perms 2129
+SHAKE-128s valid-k2-m4 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2264 keccak_perms 2294
+SHAKE-128s valid-k2-m5 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2084 keccak_perms 2114
+SHAKE-128s valid-k2-m6 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2144 keccak_perms 2174
+SHAKE-128s valid-k2-m7 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2069 keccak_perms 2099
+SHAKE-128s valid-k3-m0 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2129 keccak_perms 2159
+SHAKE-128s valid-k3-m1 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2114 keccak_perms 2144
+SHAKE-128s valid-k3-m2 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2174 keccak_perms 2204
+SHAKE-128s valid-k3-m3 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2159 keccak_perms 2189
+SHAKE-128s valid-k3-m4 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2084 keccak_perms 2114
+SHAKE-128s valid-k3-m5 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2219 keccak_perms 2249
+SHAKE-128s valid-k3-m6 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2264 keccak_perms 2294
+SHAKE-128s valid-k3-m7 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 1934 keccak_perms 1964
+SHAKE-128s SUMMARY sha256_calls min 0 median 0.0 max 0 n 32
+SHAKE-128s SUMMARY sha512_blocks_midstate min 0 median 0.0 max 0 n 32
+SHAKE-128s SUMMARY keccak_perms min 1964 median 2189.0 max 2294 n 32
+SHAKE-192s valid-k0-m0 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3177 keccak_perms 3243
+SHAKE-192s valid-k0-m1 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2892 keccak_perms 2958
+SHAKE-192s valid-k0-m2 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3147 keccak_perms 3213
+SHAKE-192s valid-k0-m3 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3147 keccak_perms 3213
+SHAKE-192s valid-k0-m4 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3027 keccak_perms 3093
+SHAKE-192s valid-k0-m5 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3102 keccak_perms 3168
+SHAKE-192s valid-k0-m6 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3087 keccak_perms 3153
+SHAKE-192s valid-k0-m7 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3102 keccak_perms 3168
+SHAKE-192s valid-k1-m0 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3087 keccak_perms 3153
+SHAKE-192s valid-k1-m1 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2877 keccak_perms 2943
+SHAKE-192s valid-k1-m2 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3042 keccak_perms 3108
+SHAKE-192s valid-k1-m3 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3132 keccak_perms 3198
+SHAKE-192s valid-k1-m4 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3102 keccak_perms 3168
+SHAKE-192s valid-k1-m5 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3087 keccak_perms 3153
+SHAKE-192s valid-k1-m6 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2982 keccak_perms 3048
+SHAKE-192s valid-k1-m7 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3012 keccak_perms 3078
+SHAKE-192s valid-k2-m0 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2982 keccak_perms 3048
+SHAKE-192s valid-k2-m1 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3012 keccak_perms 3078
+SHAKE-192s valid-k2-m2 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3012 keccak_perms 3078
+SHAKE-192s valid-k2-m3 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3147 keccak_perms 3213
+SHAKE-192s valid-k2-m4 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2997 keccak_perms 3063
+SHAKE-192s valid-k2-m5 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3027 keccak_perms 3093
+SHAKE-192s valid-k2-m6 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3042 keccak_perms 3108
+SHAKE-192s valid-k2-m7 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3117 keccak_perms 3183
+SHAKE-192s valid-k3-m0 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3177 keccak_perms 3243
+SHAKE-192s valid-k3-m1 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3042 keccak_perms 3108
+SHAKE-192s valid-k3-m2 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2892 keccak_perms 2958
+SHAKE-192s valid-k3-m3 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3027 keccak_perms 3093
+SHAKE-192s valid-k3-m4 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3162 keccak_perms 3228
+SHAKE-192s valid-k3-m5 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 3087 keccak_perms 3153
+SHAKE-192s valid-k3-m6 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2982 keccak_perms 3048
+SHAKE-192s valid-k3-m7 sha256_calls 0 sha512_calls 0 sha512_blocks 0 sha512_blocks_with_midstate 0 shake_calls 2982 keccak_perms 3048
+SHAKE-192s SUMMARY sha256_calls min 0 median 0.0 max 0 n 32
+SHAKE-192s SUMMARY sha512_blocks_midstate min 0 median 0.0 max 0 n 32
+SHAKE-192s SUMMARY keccak_perms min 2943 median 3108.0 max 3243 n 32
