@@ -88,6 +88,30 @@ EIP-8562 states "about 1.9 million" and "about 3.2 million" for these proofs at 
 - The "roughly 650k gas at the EIP-7623 floor" for a 192s signature is right as a floor (646,440 to 647,580 on real signatures) but it is not what a contract verifier transaction pays. With any execution gas above about 388k the floor is inactive and the signature costs about 259k of calldata on top of execution. The measured 192s execution gas (C-123, 11.38M to 11.51M, optimizer off) is far above that, so calldata adds about 259k, about 2 percent.
 - For a protocol verifier the opposite holds: execution is a small constant, so the floor binds and calldata dominates (Table 3). Aggregation that moves the signature out of calldata removes this term entirely; that is the trade the ACDE 251 question is about, and these tables only price the calldata side of it.
 
+## Per-signature raw counts on the measured corpora (C-139)
+
+`raw_counts.py` writes `counts_128s.json` and `counts_128s.md`. Unlike `calldata.py` it reads the corpora whose execution gas was measured, so each signature is paired with its own execution gas instead of min + min, median + median, max + max:
+
+- SHA2-128s: `eip8141/cases8141.txt` with `eip8141/runs/proof_osaka.txt` (PR 5, measured local).
+- SHAKE-128s: `eip8141/slh192s/cases_SHAKE-128s.txt` (C-123) with `eip8141/keccakf1600/kfport/runs/kf_SHAKE-128s.txt` (C-124 baseline and `KECCAKF1600`, measured local fork), read with `git show` from commit 4a73b630c20eaab02a3a52268fb8fefb7550ec54. Fetch it first: `git fetch origin claude/c-C-124-keccakf1600`.
+
+The sha256 of all four inputs is pinned and asserted. Every signature is verified again with OpenSSL before it is counted. Stored per signature (measured): zero and nonzero counts of the signature alone and of the whole verifier input (pk || msg32 || sig, 7,920 bytes). Stored per signature (computed): tokens, standard side, EIP-7623 floor, EIP-7976 floor, and for each execution variant the binding term, the margin (standard + execution minus floor) and the total including 21,000.
+
+Results (computed from measured counts and sourced execution gas, min / median / max over 32):
+
+| Set | Zero bytes in signature | Nonzero bytes | Execution | Floor binds (EIP-7623 / EIP-7976, signature alone or whole input) | Total incl. 21,000, signature alone |
+| --- | --- | --- | --- | --- | --- |
+| SLH-DSA-SHA2-128s | 19 / 30 / 40 | 7,816 / 7,825 / 7,837 | PR 5 contract verifier | 0 of 32 in all four | 913,720 / 977,076 / 1,040,512 |
+| SLH-DSA-SHAKE-128s | 22 / 30 / 44 | 7,812 / 7,825 / 7,834 | C-123 baseline | 0 of 32 in all four | 116,580,944 / 129,904,418 / 136,122,116 |
+| SLH-DSA-SHAKE-128s | same | same | C-124 `KECCAKF1600` | 0 of 32 in all four | 2,452,688 / 2,701,412 / 2,817,560 |
+
+The SHAKE-128s totals differ slightly from Table 2 (2,452,496 / 2,701,342 / 2,817,740 with the opcode) because Table 2 pairs C-125's own corpus with the C-123 corpus by rank; these are the exact per-signature values. The SHAKE-128s zero counts differ from Table 1 because the corpus differs (C-123 seeds versus C-125 seeds). The per-signature table is in `counts_128s.md`.
+
+```sh
+python3 -I eip8141/calldata/raw_counts.py           # about 2 seconds
+python3 -I eip8141/calldata/raw_counts.py --check
+```
+
 ## Run
 
 ```sh
