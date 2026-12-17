@@ -9,6 +9,7 @@ Short answer:
 
 - SLH-DSA-SHA2-192s (16,224 bytes): 646,440 to 647,580 gas at the EIP-7623 floor over 32 real signatures (the rough "650k" is the all-nonzero bound, 648,960). The standard rate is 258,576 to 259,032 gas.
 - The floor is a floor on the whole transaction, not an extra charge. Under EIP-7623 it binds only when execution gas is below about 388,000 (192s) or 188,000 (128s). The measured SHA2-128s contract verifier uses 767,408 to 894,188 execution gas, so on all 32 signatures the transaction pays the standard rate plus execution, and the floor does not bind, under EIP-7623 and EIP-7976 alike.
+- Update (C-123, C-124 landed): with execution gas from those rows the floor cannot bind for any measured contract verifier either. Totals including 21,000: SHA2-192s 11,659,016 / 11,730,998 / 11,785,142; SHAKE-128s with `KECCAKF1600` 2,452,496 / 2,701,342 / 2,817,740 and SHAKE-192s with `KECCAKF1600` 4,178,620 / 4,388,457 / 4,560,106 (min / median / max). The SHAKE baselines without the opcode are above the EIP-7825 cap of 16,777,216. Calldata (standard rate) is about 2 percent of the SHA2-192s total and 4 to 6 percent of the SHAKE totals with the opcode.
 - In an EIP-8141 proof frame the proof is priced by length only, at 16 gas per byte on the standard side (all bytes counted as nonzero), with a 64 gas per byte floor on the encoded frame. Zero byte counts then do not matter.
 - For the EIP-8562 protocol verifiers (small fixed verifier gas) the floor does bind: SLH-DSA-SHAKE-256s pays 1,910,784 gas of floor for its 29,856-byte proof versus 693,396 on the standard side plus verifier.
 
@@ -32,7 +33,8 @@ Sizes: the script also recomputes each signature size from the FIPS 205 formula 
 - measured: byte lengths, zero byte counts (local, OpenSSL corpus).
 - computed: every gas column, from the measured counts by the named EIP formula. These are REPRICED style values in the sense of the board: rule applied to bytes, not gas read from a client.
 - sourced: execution gas of SLH-DSA-SHA2-128s from PR 5 (eip8141/runs/proof_osaka.txt, measured local on revm and geth), verifier constants of EIP-8562, sizes of FIPS 205 and SP 800-230.
-- not measured yet: execution gas of 192s (row C-123) and of every SHAKE contract verifier, baseline and `KECCAKF1600` (row C-124). Neither branch had results on origin when this was computed.
+- sourced (added 17 Dec 2026, update): execution gas of SHA2-192s, SHAKE-128s and SHAKE-192s baselines from C-123 (branch claude/c-C-123-slhdsa-192s-baseline 8349e2e, eip8141/slh192s/runs/summary.txt, revm and go-ethereum, measured local) and the `KECCAKF1600` column from C-124 (branch claude/c-C-124-keccakf1600 4a73b63, eip8141/keccakf1600/kfport/runs/summary_kf.txt, patched go-ethereum, measured local fork). Both builds are compiled with the optimizer off, so their gas is an upper bound for that verifier design. Their corpora use other seeds than this one, so Table 2 combines min + min, median + median, max + max for those rows (the script asserts that the smallest execution value is above both break-evens, so the floor cannot bind in any case).
+- not measured: contract verifiers for SHAKE-256s and SHAKE-256f (only the EIP-8562 protocol verifiers exist; see Table 3) and every 128-24 value.
 
 ## Model and what is excluded
 
@@ -63,11 +65,11 @@ Values are min / median / max over 32 signatures; one value when all 32 agree.
 | Parameter set | Execution gas baseline | Execution gas keccak-f | EIP-7623 break-even execution gas (floor binds below) | Total baseline, EIP-7623 (incl. 21,000) | Total baseline, EIP-7976 (incl. 21,000) | Total keccak-f | Binding term |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | SLH-DSA-SHA2-128s | 767,408 / 830,723 / 894,188 (sourced: PR 5, eip8141/runs/proof_osaka.txt, measured local) | not applicable (SHA2, KECCAKF1600 does not apply) | 187,824 / 187,995 / 188,202 | 913,720 / 977,076 / 1,040,512 | 913,720 / 977,076 / 1,040,512 | not applicable | standard + execution (floor does not bind in any of 32 cases) |
-| SLH-DSA-SHA2-192s | not measured yet (C-123) | not applicable (SHA2, KECCAKF1600 does not apply) | 387,864 / 388,242 / 388,548 | 21,000 + 258,576 / 258,828 / 259,032 + execution, if execution is at least the break-even | same with the EIP-7976 break-even 779,304 / 779,508 / 779,760 | not measured yet | not known until execution gas is measured |
-| SLH-DSA-SHAKE-128s | not measured yet (C-124) | not measured yet (C-124) | 187,824 / 187,968 / 188,220 | 21,000 + 125,216 / 125,312 / 125,480 + execution, if execution is at least the break-even | same with the EIP-7976 break-even 377,304 / 377,472 / 377,568 | not measured yet | not known until execution gas is measured |
-| SLH-DSA-SHAKE-192s | not measured yet (C-124) | not measured yet (C-124) | 388,026 / 388,224 / 388,530 | 21,000 + 258,684 / 258,816 / 259,020 + execution, if execution is at least the break-even | same with the EIP-7976 break-even 779,316 / 779,520 / 779,652 | not measured yet | not known until execution gas is measured |
-| SLH-DSA-SHAKE-256s | not measured yet (C-124) | not measured yet (C-124) | 712,560 / 712,911 / 713,370 | 21,000 + 475,040 / 475,274 / 475,580 + execution, if execution is at least the break-even | same with the EIP-7976 break-even 1,431,108 / 1,431,414 / 1,431,648 | not measured yet | not known until execution gas is measured |
-| SLH-DSA-SHAKE-256f | not measured yet (C-124) | not measured yet (C-124) | 1,192,476 / 1,193,061 / 1,193,610 | 21,000 + 794,984 / 795,374 / 795,740 + execution, if execution is at least the break-even | same with the EIP-7976 break-even 2,395,044 / 2,395,410 / 2,395,800 | not measured yet | not known until execution gas is measured |
+| SLH-DSA-SHA2-192s | 11,379,440 / 11,451,170 / 11,505,110 (sourced: C-123 8349e2e, eip8141/slh192s/runs/summary.txt, measured local) | not applicable (SHA2, KECCAKF1600 does not apply) | 387,864 / 388,242 / 388,548 | 11,659,016 / 11,730,998 / 11,785,142 | 11,659,016 / 11,730,998 / 11,785,142 | not applicable | standard + execution (floor cannot bind: minimum execution is above both break-evens) |
+| SLH-DSA-SHAKE-128s | 116,434,536 / 129,758,036 / 135,975,816 (sourced: C-123 8349e2e, eip8141/slh192s/runs/summary.txt, measured local) | 2,306,280 / 2,555,030 / 2,671,260 (sourced: C-124 4a73b63, eip8141/keccakf1600/kfport/runs/summary_kf.txt, measured local fork) | 187,824 / 187,968 / 188,220 | 116,580,752 / 129,904,348 / 136,122,296 (over the EIP-7825 cap of 16,777,216) | 116,580,752 / 129,904,348 / 136,122,296 (over the EIP-7825 cap of 16,777,216) | 2,452,496 / 2,701,342 / 2,817,740 | standard + execution (floor cannot bind: minimum execution is above both break-evens) |
+| SLH-DSA-SHAKE-192s | 174,916,882 / 184,714,737 / 192,731,032 (sourced: C-123 8349e2e, eip8141/slh192s/runs/summary.txt, measured local) | 3,898,936 / 4,108,641 / 4,280,086 (sourced: C-124 4a73b63, eip8141/keccakf1600/kfport/runs/summary_kf.txt, measured local fork) | 388,026 / 388,224 / 388,530 | 175,196,566 / 184,994,553 / 193,011,052 (over the EIP-7825 cap of 16,777,216) | 175,196,566 / 184,994,553 / 193,011,052 (over the EIP-7825 cap of 16,777,216) | 4,178,620 / 4,388,457 / 4,560,106 | standard + execution (floor cannot bind: minimum execution is above both break-evens) |
+| SLH-DSA-SHAKE-256s | not measured (no contract verifier built; EIP-8562 protocol verifier, see Table 3) | not measured (no contract verifier built; EIP-8562 protocol verifier, see Table 3) | 712,560 / 712,911 / 713,370 | 21,000 + 475,040 / 475,274 / 475,580 + execution, if execution is at least the break-even | same with the EIP-7976 break-even 1,431,108 / 1,431,414 / 1,431,648 | not measured yet | not known until execution gas is measured |
+| SLH-DSA-SHAKE-256f | not measured (no contract verifier built; EIP-8562 protocol verifier, see Table 3) | not measured (no contract verifier built; EIP-8562 protocol verifier, see Table 3) | 1,192,476 / 1,193,061 / 1,193,610 | 21,000 + 794,984 / 795,374 / 795,740 + execution, if execution is at least the break-even | same with the EIP-7976 break-even 2,395,044 / 2,395,410 / 2,395,800 | not measured yet | not known until execution gas is measured |
 | SLH-DSA-128-24 | not measured yet | not measured yet | at most 92,544 (bound) | not measured yet | not measured yet | not measured yet | not known |
 
 The 128s totals are per signature: each of the 32 signatures is paired with its own measured execution gas from PR 5 (same corpus, asserted byte for byte), then the formula is applied.
@@ -83,7 +85,7 @@ EIP-8562 states "about 1.9 million" and "about 3.2 million" for these proofs at 
 
 ## Reading for ACDE 251 (computed, not a measurement of any client)
 
-- The "roughly 650k gas at the EIP-7623 floor" for a 192s signature is right as a floor (646,440 to 647,580 on real signatures) but it is not what a contract verifier transaction pays. With any execution gas above about 388k the floor is inactive and the signature costs about 259k of calldata on top of execution. The 192s execution gas itself is not measured yet (C-123).
+- The "roughly 650k gas at the EIP-7623 floor" for a 192s signature is right as a floor (646,440 to 647,580 on real signatures) but it is not what a contract verifier transaction pays. With any execution gas above about 388k the floor is inactive and the signature costs about 259k of calldata on top of execution. The measured 192s execution gas (C-123, 11.38M to 11.51M, optimizer off) is far above that, so calldata adds about 259k, about 2 percent.
 - For a protocol verifier the opposite holds: execution is a small constant, so the floor binds and calldata dominates (Table 3). Aggregation that moves the signature out of calldata removes this term entirely; that is the trade the ACDE 251 question is about, and these tables only price the calldata side of it.
 
 ## Run
@@ -97,6 +99,6 @@ Needs OpenSSL 3.5 or later with SLH-DSA in `PATH` and Python 3 (standard library
 
 ## Not covered
 
-- Execution gas of every set except SHA2-128s (C-123, C-124).
+- Execution gas of SHAKE-256s and SHAKE-256f contract verifiers (none built).
 - The 128-24 sets: no signer for them in OpenSSL 4.1.1, so no zero byte counts; only length-based values and all-nonzero bounds are given.
 - Full transaction encoding (RLP, frame fields, access lists); blob alternatives; mempool admission.

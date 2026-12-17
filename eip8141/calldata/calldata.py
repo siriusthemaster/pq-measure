@@ -45,6 +45,19 @@ TX_BASE = 21000                  # EIP-7623 / EIP-7976 tx.gasUsed formula
 PR5_RUN = os.path.join(ROOT, "runs", "proof_osaka.txt")
 # Sourced: EIP-8562 (ethereum/EIPs PR 12945 head ea99442) protocol verifier gas constants.
 EIP8562_GAS = {"SLH-DSA-SHAKE-256s": 215700, "SLH-DSA-SHAKE-256f": 447500}
+# Sourced execution gas, min / median / max over 32 valid signatures of their own corpus (seeds differ from this one).
+# Baseline: C-123, pq-measure branch claude/c-C-123-slhdsa-192s-baseline 8349e2e, eip8141/slh192s/runs/summary.txt
+#   (revm and go-ethereum agree; contracts compiled with the optimizer off, so upper bounds).
+# keccak-f: C-124, branch claude/c-C-124-keccakf1600 4a73b63, eip8141/keccakf1600/kfport/runs/summary_kf.txt
+#   (patched go-ethereum evm with EIP-8563 KECCAKF1600, local fork only, optimizer off).
+BASE_SRC = "C-123 8349e2e, eip8141/slh192s/runs/summary.txt"
+KF_SRC = "C-124 4a73b63, eip8141/keccakf1600/kfport/runs/summary_kf.txt"
+SOURCED_EXEC = {
+    "SLH-DSA-SHA2-192s": ((11379440, 11451170, 11505110), None),
+    "SLH-DSA-SHAKE-128s": ((116434536, 129758036, 135975816), (2306280, 2555030, 2671260)),
+    "SLH-DSA-SHAKE-192s": ((174916882, 184714737, 192731032), (3898936, 4108641, 4280086)),
+}
+TX_CAP = 16777216  # EIP-7825
 
 
 def sig_len(n, h, d, a, k, lgw):
@@ -174,10 +187,22 @@ def build():
             t2.append(f"| {name} | {fmt(mmm(ex))} (sourced: PR 5, eip8141/runs/proof_osaka.txt, measured local) | not applicable (SHA2, KECCAKF1600 does not apply) | {fmt(be)} | {fmt(mmm(tot23))} | {fmt(mmm(tot76))} | not applicable | {bind} |")
             for r, c, e in zip(rows, cols, ex):
                 r["exec_gas_pr5"] = e
+        elif name in SOURCED_EXEC:
+            base, kfg = SOURCED_EXEC[name]
+            # Different corpora (C-123 seeds versus these): combine as min + min, median + median, max + max.
+            fl76_hi = max(c["floor7976"] - c["std"] for c in cols)
+            def total(e):
+                assert e[0] >= fl76_hi, name  # standard side binds under both floors for every case
+                t = tuple(TX_BASE + s + x for s, x in zip(g["std"], e))
+                cap = " (over the EIP-7825 cap of 16,777,216)" if t[0] > TX_CAP else (" (partly over the EIP-7825 cap)" if t[2] > TX_CAP else "")
+                return fmt(t) + cap
+            kcol = f"{fmt(kfg)} (sourced: {KF_SRC}, measured local fork)" if kfg else "not applicable (SHA2, KECCAKF1600 does not apply)"
+            ktot = total(kfg) if kfg else "not applicable"
+            t2.append(f"| {name} | {fmt(base)} (sourced: {BASE_SRC}, measured local) | {kcol} | {fmt(be)} | {total(base)} | {total(base)} | {ktot} | standard + execution (floor cannot bind: minimum execution is above both break-evens) |")
         else:
-            kf = "not applicable (SHA2, KECCAKF1600 does not apply)" if fam == "SHA2" else "not measured yet (C-124)"
-            src = "C-123" if fam == "SHA2" else "C-124"
-            t2.append(f"| {name} | not measured yet ({src}) | {kf} | {fmt(be)} | 21,000 + {fmt(g['std'])} + execution, if execution is at least the break-even | same with the EIP-7976 break-even {fmt(mmm([c['floor7976'] - c['std'] for c in cols]))} | not measured yet | not known until execution gas is measured |")
+            # SHAKE-256s/256f: only EIP-8562 protocol verifiers exist; no contract verifier was built (C-123/C-124 scope).
+            nm = "not measured (no contract verifier built; EIP-8562 protocol verifier, see Table 3)"
+            t2.append(f"| {name} | {nm} | {nm} | {fmt(be)} | 21,000 + {fmt(g['std'])} + execution, if execution is at least the break-even | same with the EIP-7976 break-even {fmt(mmm([c['floor7976'] - c['std'] for c in cols]))} | not measured yet | not known until execution gas is measured |")
         corpus[name] = [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
 
     # 128-24: sourced size only, no signer.
