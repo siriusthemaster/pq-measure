@@ -34,14 +34,40 @@ The ceilings match the t/26443 table exactly. The exact mean uses the exact dist
 
 The largest per-layer walk seen in the 1,016 cases is 375 steps, against 510 at the ceiling.
 
-Hash calls only, not gas, and not timed. Timing invalid signatures ground toward a high C is the next step (t/26443 post 3).
+Hash calls only, not gas, and not timed.
+
+## Ground invalid signature (`grind.ts`, C-024)
+
+Every byte of an invalid signature is the signer's choice, and the verifier's only variable work is the WOTS+ chain steps, which on layer j depend only on that layer's 16-byte message M_j. M_0 is the FORS public key, so the top auth node of the last FORS tree moves it; M_j for j >= 1 is the XMSS root of layer j-1, so the top auth node of layer j-1 moves it and nothing before it. `grind.ts` grinds these seven 16-byte values one after the other (greedy is optimal, the count is a sum over layers) and keeps the largest C per layer. One attempt is one SHA-256 compression (two for layer 0). Each M_j is a hash output, so this is plain search: no shortcut toward C = 480 is known.
+
+Local run, seed 20261217, 2^28 = 268,435,456 attempts per layer, 1,879,048,192 in all, 8 worker threads, 860 s CPU (744 s wall on a shared, loaded machine). Result and fixture: `grind-result.json`.
+
+| | Hash calls | Source |
+|---|---:|---|
+| Random 7,856-byte signatures, max of 1,000 | 2,370 | measured, `count-verify.ts` (above) |
+| Ground invalid signature, seed 20261217 | 3,150 | measured, `grind.ts`, re-verified by `count-verify.ts`; noble and the counting verifier both reject it |
+| Ceiling | 3,825 | PAPER bound, `slhdsa-ceiling.ts` |
+
+Per layer C = 384, 393, 391, 388, 381, 380, 383 (steps 420, 420, 420, 420, 405, 405, 405; mean of all attempts 240, as the exact model gives). Steps rise in plateaus of 16 values of C: C from 384 to 399 all give 420 steps, and 400 (0x190) gives 436. So the next 16 calls on a layer need C >= 400, a chance of about 2.8e-11 per attempt (exact distribution of C), so about 3.6e10 attempts per layer, 133 times the 2^28 of this run. The best found is 82% of the ceiling.
+
+Gas, glaux-eth Solidity verifier (`github.com/glaux-eth/slh-dsa-verifier` at 72ab0f7, read only, `verifyPure` with empty context, forge 1.10.1 local EVM, prague, `gasleft()` around the call, no intrinsic transaction gas). Harness: `glaux-gas/`.
+
+| Signature | Hash calls | glaux verdict | Gas |
+|---|---:|---|---:|
+| Valid (test key 0, message 0) | 2,055 | accept | 815,118 |
+| Same, one bit flipped in top-layer WOTS+ | 2,055 | reject | 816,660 |
+| Random bytes (xorshift seed 1) | 2,250 | reject | 878,877 |
+| Ground, seed 20261217 | 3,150 | reject | 1,171,981 |
+
+The ground signature costs 44% more gas than the valid one on this verifier, about 326 gas per extra hash call. Measured locally once per case, not a mainnet number.
 
 ## Run
 
 ```
 npx tsx measure/worst-case/slhdsa-ceiling.ts > measure/worst-case/results.json
 npx tsx measure/worst-case/count-verify.ts > measure/worst-case/verify-counts.json   # about 35 s
+npx tsx measure/worst-case/grind.ts 20261217 268435456 > measure/worst-case/grind-result.json   # about 15 CPU minutes
 npm test
 ```
 
-`test/slhdsa-ceiling.test.ts` checks C = 480, the 510 steps, the 3,825 ceiling, every set in the table and that `results.json` is current. `test/slhdsa-count-verify.test.ts` checks the counting verifier against noble on a valid and invalid signature, the call breakdown, the 510-step walk on the all-zero layer message and the committed `verify-counts.json`.
+`test/slhdsa-ceiling.test.ts` checks C = 480, the 510 steps, the 3,825 ceiling, every set in the table and that `results.json` is current. `test/slhdsa-count-verify.test.ts` checks the counting verifier against noble on a valid and invalid signature, the call breakdown, the 510-step walk on the all-zero layer message and the committed `verify-counts.json`. `test/slhdsa-grind.test.ts` checks the fast SHA-256 against @noble/hashes, a small deterministic grind, and re-verifies the committed ground signature to its recorded 3,150 calls.

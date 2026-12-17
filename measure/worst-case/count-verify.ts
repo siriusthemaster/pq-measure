@@ -22,8 +22,8 @@ const SIG_BYTES = N + K * (1 + A) * N + D * (LEN + HP) * N; // 7,856
 export type Counts = { F: number; H: number; T: number; Hmsg: number; total: number; layerC: number[]; layerSteps: number[] };
 
 // Compressed ADRS (22 bytes): layer [0], tree [1..9), type [9], keypair [10..14), chain/height [14..18), hash/index [18..22).
-const WOTS_HASH = 0, WOTS_PK = 1, TREE = 2, FORS_TREE = 3, FORS_ROOTS = 4;
-class Adrs {
+export const WOTS_HASH = 0, WOTS_PK = 1, TREE = 2, FORS_TREE = 3, FORS_ROOTS = 4;
+export class Adrs {
   b = new Uint8Array(22);
   private v = new DataView(this.b.buffer);
   setLayer(l: number) { this.b[0] = l; }
@@ -39,7 +39,7 @@ class Adrs {
   copy() { const a = new Adrs(); a.b.set(this.b); return a; }
 }
 
-const cat = (...xs: Uint8Array[]) => {
+export const cat = (...xs: Uint8Array[]) => {
   const out = new Uint8Array(xs.reduce((s, x) => s + x.length, 0));
   let o = 0;
   for (const x of xs) { out.set(x, o); o += x.length; }
@@ -59,7 +59,7 @@ function base2b(x: Uint8Array, b: number, outLen: number): number[] {
   return out;
 }
 
-function mkHashes(pkSeed: Uint8Array, c: Counts) {
+export function mkHashes(pkSeed: Uint8Array, c: Counts) {
   const pad = cat(pkSeed, new Uint8Array(64 - N)); // PK.seed || toByte(0, 64 - n)
   const tl = (a: Adrs, m: Uint8Array) => sha256(cat(pad, a.b, m)).subarray(0, N);
   return {
@@ -69,10 +69,10 @@ function mkHashes(pkSeed: Uint8Array, c: Counts) {
   };
 }
 
-type Hs = ReturnType<typeof mkHashes>;
+export type Hs = ReturnType<typeof mkHashes>;
 
 /** FIPS 205 Algorithm 8 (with Algorithm 5 inlined). Records C and the chain steps walked. */
-function wotsPkFromSig(sig: Uint8Array, msg: Uint8Array, adrs: Adrs, h: Hs, c: Counts): Uint8Array {
+export function wotsPkFromSig(sig: Uint8Array, msg: Uint8Array, adrs: Adrs, h: Hs, c: Counts): Uint8Array {
   const { digits, C } = wotsDigits(msg);
   let steps = 0;
   const tmp: Uint8Array[] = [];
@@ -91,7 +91,7 @@ function wotsPkFromSig(sig: Uint8Array, msg: Uint8Array, adrs: Adrs, h: Hs, c: C
 }
 
 /** Walk an authentication path (shared by Algorithm 11 and Algorithm 17). */
-function climb(node: Uint8Array, idx: number, auth: Uint8Array, height: number, adrs: Adrs, h: Hs): Uint8Array {
+export function climb(node: Uint8Array, idx: number, auth: Uint8Array, height: number, adrs: Adrs, h: Hs): Uint8Array {
   for (let k = 0; k < height; k++) {
     adrs.setTreeHeight(k + 1);
     const a = auth.subarray(k * N, (k + 1) * N);
@@ -101,30 +101,33 @@ function climb(node: Uint8Array, idx: number, auth: Uint8Array, height: number, 
   return node;
 }
 
+/** H_msg and the indices it selects: MGF1-SHA-256(R || PK.seed || SHA-256(R || PK.seed || PK.root || M'), m), one MGF1 block for m = 30. */
+export function hmsgIndices(R: Uint8Array, pk: Uint8Array, msg: Uint8Array) {
+  const pkSeed = pk.subarray(0, N), pkRoot = pk.subarray(N);
+  const M = cat(Uint8Array.of(0, 0), msg); // M' = toByte(0,1) || toByte(|ctx|,1) || ctx || M
+  const seed = cat(R, pkSeed, sha256(cat(R, pkSeed, pkRoot, M)));
+  const digest = sha256(cat(seed, new Uint8Array(4))).subarray(0, M_BYTES);
+  let idxTree = 0n;
+  for (const v of digest.subarray(21, 28)) idxTree = (idxTree << 8n) | BigInt(v);
+  idxTree &= (1n << 54n) - 1n;
+  const idxLeaf = ((digest[28]! << 8) | digest[29]!) & ((1 << HP) - 1);
+  return { idxTree, idxLeaf, indices: base2b(digest.subarray(0, 21), A, K) };
+}
+
 /** Pure SLH-DSA verify (FIPS 205 Algorithm 24 with Algorithm 20), empty context, with hash-call counts. */
 export function countVerify(sig: Uint8Array, msg: Uint8Array, pk: Uint8Array): { ok: boolean; counts: Counts } {
   const c: Counts = { F: 0, H: 0, T: 0, Hmsg: 0, total: 0, layerC: [], layerSteps: [] };
   const done = (ok: boolean) => { c.total = c.F + c.H + c.T + c.Hmsg; return { ok, counts: c }; };
   if (sig.length !== SIG_BYTES || pk.length !== 2 * N) return done(false);
   const pkSeed = pk.subarray(0, N), pkRoot = pk.subarray(N);
-  const M = cat(Uint8Array.of(0, 0), msg); // M' = toByte(0,1) || toByte(|ctx|,1) || ctx || M
   const h = mkHashes(pkSeed, c);
-  const R = sig.subarray(0, N);
-  // H_msg: MGF1-SHA-256(R || PK.seed || SHA-256(R || PK.seed || PK.root || M), m), one MGF1 block for m = 30
   c.Hmsg += 2;
-  const seed = cat(R, pkSeed, sha256(cat(R, pkSeed, pkRoot, M)));
-  const digest = sha256(cat(seed, new Uint8Array(4))).subarray(0, M_BYTES);
-  const md = digest.subarray(0, 21);
-  let idxTree = 0n;
-  for (const v of digest.subarray(21, 28)) idxTree = (idxTree << 8n) | BigInt(v);
-  idxTree &= (1n << 54n) - 1n;
-  let idxLeaf = ((digest[28]! << 8) | digest[29]!) & ((1 << HP) - 1);
+  let { idxTree, idxLeaf, indices } = hmsgIndices(sig.subarray(0, N), pk, msg);
   // FORS (Algorithm 17)
   const adrs = new Adrs();
   adrs.setTree(idxTree);
   adrs.setTypeAndClear(FORS_TREE);
   adrs.setKeyPair(idxLeaf);
-  const indices = base2b(md, A, K);
   const roots: Uint8Array[] = [];
   let off = N;
   for (let i = 0; i < K; i++) {
