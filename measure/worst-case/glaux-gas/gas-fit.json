@@ -1,0 +1,363 @@
+{
+ "all": {
+  "n": 43,
+  "perCall": 324.964,
+  "intercept": 145854.4,
+  "r2": 0.999999,
+  "maxAbsResidual": 274.8
+ },
+ "accepted": {
+  "n": 21,
+  "perCall": 324.867,
+  "intercept": 146050.4,
+  "r2": 0.999967,
+  "maxAbsResidual": 278.9
+ },
+ "rejected": {
+  "n": 22,
+  "perCall": 324.954,
+  "intercept": 145888.4,
+  "r2": 1,
+  "maxAbsResidual": 173.9
+ },
+ "byKind": {
+  "valid": {
+   "n": 16,
+   "perCall": 324.772,
+   "intercept": 146264.6,
+   "r2": 0.999958,
+   "maxAbsResidual": 262.8
+  },
+  "random": {
+   "n": 16,
+   "perCall": 324.86,
+   "intercept": 146087.4,
+   "r2": 0.999992,
+   "maxAbsResidual": 172.3
+  },
+  "ground": {
+   "n": 1,
+   "perCall": null,
+   "intercept": null,
+   "r2": null,
+   "maxAbsResidual": null
+  },
+  "andreolf-valid": {
+   "n": 5,
+   "perCall": 324.949,
+   "intercept": 145843.8,
+   "r2": 0.99999,
+   "maxAbsResidual": 95.6
+  },
+  "andreolf-worst": {
+   "n": 5,
+   "perCall": 325.333,
+   "intercept": 144707,
+   "r2": 0.999483,
+   "maxAbsResidual": 92
+  }
+ },
+ "rows": [
+  {
+   "name": "valid-0",
+   "kind": "valid",
+   "calls": 2055,
+   "verdict": "accept",
+   "gas": 813710
+  },
+  {
+   "name": "valid-1",
+   "kind": "valid",
+   "calls": 2100,
+   "verdict": "accept",
+   "gas": 828355
+  },
+  {
+   "name": "valid-2",
+   "kind": "valid",
+   "calls": 2130,
+   "verdict": "accept",
+   "gas": 837835
+  },
+  {
+   "name": "valid-3",
+   "kind": "valid",
+   "calls": 2145,
+   "verdict": "accept",
+   "gas": 842750
+  },
+  {
+   "name": "valid-4",
+   "kind": "valid",
+   "calls": 2130,
+   "verdict": "accept",
+   "gas": 838045
+  },
+  {
+   "name": "valid-5",
+   "kind": "valid",
+   "calls": 2070,
+   "verdict": "accept",
+   "gas": 818575
+  },
+  {
+   "name": "valid-6",
+   "kind": "valid",
+   "calls": 2085,
+   "verdict": "accept",
+   "gas": 823280
+  },
+  {
+   "name": "valid-7",
+   "kind": "valid",
+   "calls": 2220,
+   "verdict": "accept",
+   "gas": 867325
+  },
+  {
+   "name": "valid-8",
+   "kind": "valid",
+   "calls": 2160,
+   "verdict": "accept",
+   "gas": 847925
+  },
+  {
+   "name": "valid-9",
+   "kind": "valid",
+   "calls": 2100,
+   "verdict": "accept",
+   "gas": 828365
+  },
+  {
+   "name": "valid-10",
+   "kind": "valid",
+   "calls": 2055,
+   "verdict": "accept",
+   "gas": 813500
+  },
+  {
+   "name": "valid-11",
+   "kind": "valid",
+   "calls": 2070,
+   "verdict": "accept",
+   "gas": 818805
+  },
+  {
+   "name": "valid-12",
+   "kind": "valid",
+   "calls": 2220,
+   "verdict": "accept",
+   "gas": 867225
+  },
+  {
+   "name": "valid-13",
+   "kind": "valid",
+   "calls": 2130,
+   "verdict": "accept",
+   "gas": 837995
+  },
+  {
+   "name": "valid-14",
+   "kind": "valid",
+   "calls": 2220,
+   "verdict": "accept",
+   "gas": 867285
+  },
+  {
+   "name": "valid-15",
+   "kind": "valid",
+   "calls": 2175,
+   "verdict": "accept",
+   "gas": 852610
+  },
+  {
+   "name": "random-0",
+   "kind": "random",
+   "calls": 2145,
+   "verdict": "reject",
+   "gas": 842910
+  },
+  {
+   "name": "random-1",
+   "kind": "random",
+   "calls": 2130,
+   "verdict": "reject",
+   "gas": 837995
+  },
+  {
+   "name": "random-2",
+   "kind": "random",
+   "calls": 2220,
+   "verdict": "reject",
+   "gas": 867225
+  },
+  {
+   "name": "random-3",
+   "kind": "random",
+   "calls": 2100,
+   "verdict": "reject",
+   "gas": 828465
+  },
+  {
+   "name": "random-4",
+   "kind": "random",
+   "calls": 2310,
+   "verdict": "reject",
+   "gas": 896415
+  },
+  {
+   "name": "random-5",
+   "kind": "random",
+   "calls": 2115,
+   "verdict": "reject",
+   "gas": 833200
+  },
+  {
+   "name": "random-6",
+   "kind": "random",
+   "calls": 2055,
+   "verdict": "reject",
+   "gas": 813530
+  },
+  {
+   "name": "random-7",
+   "kind": "random",
+   "calls": 2205,
+   "verdict": "reject",
+   "gas": 862540
+  },
+  {
+   "name": "random-8",
+   "kind": "random",
+   "calls": 2145,
+   "verdict": "reject",
+   "gas": 842900
+  },
+  {
+   "name": "random-9",
+   "kind": "random",
+   "calls": 2220,
+   "verdict": "reject",
+   "gas": 867205
+  },
+  {
+   "name": "random-10",
+   "kind": "random",
+   "calls": 1965,
+   "verdict": "reject",
+   "gas": 784420
+  },
+  {
+   "name": "random-11",
+   "kind": "random",
+   "calls": 2235,
+   "verdict": "reject",
+   "gas": 872160
+  },
+  {
+   "name": "random-12",
+   "kind": "random",
+   "calls": 1980,
+   "verdict": "reject",
+   "gas": 789235
+  },
+  {
+   "name": "random-13",
+   "kind": "random",
+   "calls": 2100,
+   "verdict": "reject",
+   "gas": 828385
+  },
+  {
+   "name": "random-14",
+   "kind": "random",
+   "calls": 1980,
+   "verdict": "reject",
+   "gas": 789255
+  },
+  {
+   "name": "random-15",
+   "kind": "random",
+   "calls": 2070,
+   "verdict": "reject",
+   "gas": 818665
+  },
+  {
+   "name": "ground-20261217",
+   "kind": "ground",
+   "calls": 3150,
+   "verdict": "reject",
+   "gas": 1169545
+  },
+  {
+   "name": "andreolf-valid-0",
+   "kind": "andreolf-valid",
+   "calls": 2025,
+   "verdict": "accept",
+   "gas": 803940
+  },
+  {
+   "name": "andreolf-valid-1",
+   "kind": "andreolf-valid",
+   "calls": 2190,
+   "verdict": "accept",
+   "gas": 857415
+  },
+  {
+   "name": "andreolf-valid-2",
+   "kind": "andreolf-valid",
+   "calls": 2130,
+   "verdict": "accept",
+   "gas": 838005
+  },
+  {
+   "name": "andreolf-valid-3",
+   "kind": "andreolf-valid",
+   "calls": 2175,
+   "verdict": "accept",
+   "gas": 852680
+  },
+  {
+   "name": "andreolf-valid-4",
+   "kind": "andreolf-valid",
+   "calls": 2040,
+   "verdict": "accept",
+   "gas": 808645
+  },
+  {
+   "name": "andreolf-worst-0",
+   "kind": "andreolf-worst",
+   "calls": 3105,
+   "verdict": "reject",
+   "gas": 1154940
+  },
+  {
+   "name": "andreolf-worst-1",
+   "kind": "andreolf-worst",
+   "calls": 3090,
+   "verdict": "reject",
+   "gas": 1149915
+  },
+  {
+   "name": "andreolf-worst-2",
+   "kind": "andreolf-worst",
+   "calls": 3090,
+   "verdict": "reject",
+   "gas": 1150005
+  },
+  {
+   "name": "andreolf-worst-3",
+   "kind": "andreolf-worst",
+   "calls": 3075,
+   "verdict": "reject",
+   "gas": 1145180
+  },
+  {
+   "name": "andreolf-worst-4",
+   "kind": "andreolf-worst",
+   "calls": 3090,
+   "verdict": "reject",
+   "gas": 1149895
+  }
+ ]
+}

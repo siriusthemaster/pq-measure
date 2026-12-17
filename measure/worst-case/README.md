@@ -61,6 +61,25 @@ Gas, glaux-eth Solidity verifier (`github.com/glaux-eth/slh-dsa-verifier` at 72a
 
 The ground signature costs 44% more gas than the valid one on this verifier, about 326 gas per extra hash call. Measured locally once per case, not a mainnet number.
 
+## Hash calls to gas on the glaux verifier (C-066)
+
+Same verifier and settings, 43 signatures in one forge run (`glaux-gas/cases.ts`, `GasFit.t.sol`, `fit.ts`; result `glaux-gas/gas-fit.json`, raw lines `glaux-gas/gas-GasFit-prague.log`): 16 valid (keys and messages 0 to 15), 16 random (SHA-256 counter mode), the ground signature, and the five valid and five constructed invalid pairs of the andreolf vectors on branch `measure/slhdsa-worst-case-constructed`. All 43 glaux verdicts equal noble and the counting verifier. Local EVM, one run.
+
+| Fit `gas = a + b * calls` | n | b (gas per hash call) | a | R^2 | max residual |
+|---|---:|---:|---:|---:|---:|
+| All | 43 | 324.96 | 145,854 | 0.999999 | 275 |
+| Accepted only | 21 | 324.87 | 146,050 | 0.999967 | 279 |
+| Rejected only | 22 | 324.95 | 145,888 | 1.000000 | 174 |
+
+| Case | Hash calls | Gas (local) |
+|---|---:|---:|
+| Valid, 16 + 5 | 2,025 to 2,220 | 803,940 to 867,325 |
+| Random, 16 | 1,965 to 2,310 | 784,420 to 896,415 |
+| andreolf constructed, 5 | 3,075 to 3,105 | 1,145,180 to 1,154,940 |
+| Ground, seed 20261217 | 3,150 | 1,169,545 |
+
+Reading it: the verifier's gas is a constant plus about 325 gas per hash call, with no measurable dependence on the verdict or on how the signature was made. The andreolf pairs here are 6,320 gas above the `GlauxPure` lines in that branch's `gas-GlauxPure-prague.log` for every pair (different harness: this one measures the external call from a test contract, that one the verifier's STATICCALL frame). The ground signature gives 1,169,545 here and 1,171,981 in the table above; same signature, different caller memory layout in the two harnesses. Running with `FOUNDRY_CONFIG=foundry.osaka.toml` gives identical gas for all 43. Extrapolating the fit to the 3,825-call ceiling gives about 1,388,800 gas (PAPER, no signature at the ceiling exists).
+
 ## Run
 
 ```
