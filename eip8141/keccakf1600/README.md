@@ -7,28 +7,51 @@ Track B of `research/slhdsa-12961-method.md`. Board row C-124, 17 December 2026,
 | Part | Status |
 | --- | --- |
 | Phase 1: KECCAKF1600 in a local client, every PR 12961 test case | done, all pass, see `vectors.md` |
-| Permutations per verify, SHAKE-128s and 192s (plus 256s and 256f as a check of EIP-8562) | measured on a reference verifier, see below |
-| Phase 2: SHAKE contract verifier, plain EVM versus KECCAKF1600, gas per verify | not measured yet: the SHAKE baseline verifier (board row C-123) has not landed |
+| Phase 2: C-123 SHAKE-128s and SHAKE-192s verifiers, plain EVM versus KECCAKF1600, gas per verify | done, 32 signatures per set, exact boundaries, see `kfport/` and below |
+| Permutations per verify | counted by the client (C-123 corpus) and by a separate reference verifier (own corpus), see below |
 | 128-24 set | not measured: no sourced parameter set and no signer (see below) |
 
 ## Client patch
 
-`geth/0001-eip8563-keccakf1600.patch` on go-ethereum master 81cf764779adda66adacbe757674d06c05f34894. It adds opcode 0x21 behind `ExtraEips` 8563, a process counter of executed permutations (`vm.KeccakF1600Calls`, printed by `evm run --statdump`), an `--extraeips` flag for `evm run`, and `core/vm/runtime/eip8563_test.go` with every PR case. go-ethereum was chosen over revm because no Rust toolchain is installed on the measuring machine; Foundry 1.10.1 (revm) therefore cannot run the opcode, and the Phase 2 verifier will be measured with the patched `evm run` (and cross checked on unpatched revm and geth for the baseline column).
+`geth/0001-eip8563-keccakf1600.patch` on go-ethereum master 81cf764779adda66adacbe757674d06c05f34894. It adds opcode 0x21 behind `ExtraEips` 8563, a process counter of executed permutations (`vm.KeccakF1600Calls`, printed by `evm run --statdump`), an `--extraeips` flag for `evm run`, and `core/vm/runtime/eip8563_test.go` with every PR case. go-ethereum was chosen over revm because no Rust toolchain is installed on the measuring machine, so Foundry 1.10.1 (revm) cannot run the opcode; both columns below are measured with the patched `evm run`.
 
-## Results table
+## Phase 2: the port
 
-Labels: measured, local = counted on the instrumented reference verifier over a real OpenSSL corpus; computed = derived by the stated rule; not measured yet = no EVM run exists.
+- Baseline: the C-123 verifiers as committed on branch claude/c-C-123-slhdsa-192s-baseline at 8349e2e (eip8141/slh192s, runtime code in eip8141/slh192s/runs/SlhDsaShake{128,192}sVerifier.runtime.hex), Keccak-f[1600] in EVM code behind the Yul function `kf(ptr)`.
+- Port (`kfport/gen_kf.py`): imports the C-123 generator `scripts/gen_shake.py` unchanged and replaces only the body of `kf(ptr)` with `pop(ptr)` and the body of `initRC()` with nothing (no round constant table is needed). Same compiler settings as C-123 (`kfport/foundry.toml` is the C-123 file: solc 0.8.28, optimizer off, evm_version prague, bytecode_hash none), so the diff does not mix in an optimizer effect.
+- Opcode: solc cannot emit 0x21 from inline assembly, so `kfport/patch_kf.py` locates `kf` through the solc source map, asserts it compiled to JUMPDEST POP JUMP, and rewrites the POP to 0x21. KECCAKF1600 pops `ptr` exactly as POP did; code length and every jump target are unchanged. Patched runtime: 128s 1,249 bytes, sha256 f8dffefa4c7e82527c287bdf975bf18abf9f14b2fcfb3208ed54ef1a6942fc00; 192s 1,155 bytes, sha256 86656f7e7995723feca6c68147caba32f3d3e522d5d594b5b7c90a64ff61c0f1.
+- Run (`kfport/measure_kf.py`): the 42 C-123 cases per set (32 valid, 10 invalid) through `evm run --extraeips 8563` with the C-123 Prague genesis. For every valid case and both sides: success at g and failure at g - 1. Every invalid case fails on both sides. The client counter gives the permutations of each run.
+- Checks: the baseline boundary equals the C-123 go-ethereum number on all 64 valid cases, and the client permutation count equals the C-123 reference count on all 64.
 
-| Parameter set | Signature bytes | Valid n | Baseline gas per verify (plain EVM) | KECCAKF1600 gas per verify | Diff | Ratio | Permutations per verify, min / median / max (measured, local) | Worst case permutations (computed) | Opcode charges only, 60 x median permutations (computed) |
-| --- | ---: | ---: | --- | --- | --- | --- | --- | ---: | ---: |
-| SLH-DSA-SHAKE-128s | 7,856 | 32 | not measured yet | not measured yet | not measured yet | not measured yet | 2,024 / 2,189 / 2,384 | 3,854 | 131,340 |
-| SLH-DSA-SHAKE-192s | 16,224 | 32 | not measured yet | not measured yet | not measured yet | not measured yet | 2,958 / 3,123 / 3,258 | 5,643 | 187,380 |
-| 128-24 set (ACDE 251) | n/a | 0 | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
-| SLH-DSA-SHA2-192s (Track A) | 16,224 | n/a | see C-123 | does not apply | n/a | n/a | 0 | 0 | n/a |
+## Results table (measured, local, patched go-ethereum `evm run`, Prague rules plus EIP-8563)
 
-The last column is only the sum of the opcode's static charges at the provisional 60 gas. It is not the verifier gas: absorbing, padding, address handling, memory copies and calldata come on top and are what Phase 2 measures.
+| Parameter set | Signature bytes | Valid n | Baseline gas per verify, min / median / max | KECCAKF1600 gas per verify, min / median / max | Diff, min / median / max | Ratio baseline / keccak-f, min / median / max | Permutations per verify (client counter), min / median / max |
+| --- | ---: | ---: | --- | --- | --- | --- | --- |
+| SLH-DSA-SHAKE-128s | 7,856 | 32 | 116,434,536 / 129,758,036 / 135,975,816 | 2,306,280 / 2,555,030 / 2,671,260 | 114,128,256 / 127,203,006 / 133,304,556 | 50.49 / 50.78 / 50.90 | 1,964 / 2,189 / 2,294 |
+| SLH-DSA-SHAKE-192s | 16,224 | 32 | 174,916,882 / 184,714,737 / 192,731,032 | 3,898,936 / 4,108,641 / 4,280,086 | 171,017,946 / 180,606,096 / 188,450,946 | 44.86 / 44.96 / 45.03 | 2,943 / 3,108 / 3,243 |
+| 128-24 set (ACDE 251) | n/a | 0 | not measured | not measured | not measured | not measured | not measured |
+| SLH-DSA-SHA2-192s (Track A) | 16,224 | 32 | 11,379,440 / 11,451,170 / 11,505,110 (C-123) | does not apply | n/a | n/a | 0 |
 
-Permutations per verify depend on the signature, because the WOTS+ chain lengths depend on the message digest. Fixed parts per verify: 128s H 231, T 38 (8 calls), H_msg 1; 192s H 301, T 74 (8 calls), H_msg 1. The variable part is F: 128s 1,754 to 2,114, 192s 2,582 to 2,882 over the corpus.
+Rejects: baseline 79 to 134,199,335 (128s) and 79 to 192,731,031 (192s) execution gas; keccak-f 79 to 2,638,079 and 79 to 4,280,085.
+
+Under the EIP-7825 transaction cap of 16,777,216 gas: baseline 0 of 32 for both sets, keccak-f 32 of 32 for both sets.
+
+### Gas saved per permutation
+
+- Measured: the difference is exactly 58,110 x permutations + 216 on every one of the 64 valid cases (both sets). 216 is the removed `initRC` (24 stores of 9 gas). So one in-verifier Keccak-f call in EVM code costs 58,170 gas and the opcode 60, a saving of 58,110 per permutation.
+- Check against the C-123 unit cost, permutations x (60,772 - 60): measured over predicted is 0.9571 on every case (for example 128s median 127,203,006 against 132,898,568). The 2,602 gas gap per permutation is the difference between the C-123 unit (the marginal gas of one more 136 byte block in the SHAKE256 probe, which also absorbs that block) and the permutation alone; the absorb part stays in the ported verifier. That attribution is an inference from the code, not a separate measurement.
+- What is left: with KECCAKF1600, the opcode's own charges (60 x permutations) are 5.1 percent (128s) and 4.5 percent (192s) of verify gas. The rest, median 2,423,690 (128s) and 3,922,161 (192s), is sponge absorb, address handling, memory and control flow of the unoptimized Yul. That part is not tuned here, so the keccak-f column is an upper bound for this verifier design, not a floor.
+
+### Permutations per verify on a second corpus (reference verifier)
+
+`slhdsa_shake_count.py` counts the same quantity on an independent FIPS 205 verifier and its own OpenSSL corpus (`make_corpus.sh`, different keys and messages from C-123), labelled measured, local:
+
+| Parameter set | Valid n | Permutations min / median / max | Worst case (computed) | Opcode charges only, 60 x median (computed) |
+| --- | ---: | --- | ---: | ---: |
+| SLH-DSA-SHAKE-128s | 32 | 2,024 / 2,189 / 2,384 | 3,854 | 131,340 |
+| SLH-DSA-SHAKE-192s | 32 | 2,958 / 3,123 / 3,258 | 5,643 | 187,380 |
+
+Permutations per verify depend on the signature, because the WOTS+ chain lengths depend on the message digest. Fixed parts per verify: 128s H 231, T 38 (8 calls), H_msg 1; 192s H 301, T 74 (8 calls), H_msg 1. The variable part is F: 128s 1,754 to 2,114, 192s 2,582 to 2,882 over this corpus.
 
 ### Cross check against EIP-8562 (protocol verifiers, not re-priced)
 
@@ -61,4 +84,5 @@ Not measured. The method document names it only "as named on ACDE 251"; no param
 | `keccakf_ref.py` | independent Keccak-f[1600] from FIPS 202 |
 | `crosscheck.py` | recomputes every conformance case with `keccakf_ref.py` |
 | `make_corpus.sh`, `slhdsa_shake_count.py`, `runs/perm_counts.json` | SHAKE corpus and permutation counts |
-| `run.sh` | reproduces all of the above |
+| `kfport/` | Phase 2: `gen_kf.py` (port), `patch_kf.py` (0x21 patch), `measure_kf.py` (boundaries), `summarize_kf.py`, `runs/` (per case gas, permutations, summary), `run.sh` |
+| `run.sh` | reproduces Phase 1 and the reference counts; then `kfport/run.sh` with `EVM=work/evm` |
