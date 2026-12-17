@@ -28,4 +28,6 @@ python3 measure/worst-case/constructed/check.py
 python3 measure/worst-case/constructed/check.py --check
 ```
 
+`--check` reruns everything and fails if any count, verdict, gas value or file hash differs from `results.json`. The OpenSSL version string is printed next to the recorded one but not compared, so the check also passes with another OpenSSL release that gives the same verdicts.
+
 Limits: five pairs of one parameter set, one Solidity verifier. Not measured here: the other eleven sets, native timing, and how much further more grinding gets.

@@ -9,6 +9,9 @@ Solidity gas: gas-GlauxPure-{prague,osaka}.log, the BENCH lines of a local `make
 glaux-eth/fips205-evm-bench at 063fc5d (pure Solidity verifier GlauxPure, isolated STATICCALL frame).
 
 Writes results.json. Standard library only. Usage: python3 measure/worst-case/constructed/check.py
+--check compares every recorded count, verdict, gas value and file hash with a fresh run and fails on
+any difference. Tool versions (the OpenSSL version string) are printed next to the recorded ones but
+not compared, so the check is portable across OpenSSL releases.
 """
 import hashlib, json, os, statistics, subprocess, sys, tempfile
 
@@ -61,6 +64,37 @@ def bench_gas():
     return gas
 
 
+TOOL_VERSION_KEYS = ("openssl",)  # recorded for provenance, reported but not compared
+
+
+def diff_paths(a, b, path=""):
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = []
+        for k in sorted(set(a) | set(b)):
+            out += diff_paths(a.get(k), b.get(k), f"{path}.{k}" if path else k) if k in a and k in b else [f"{path}.{k}" if path else k]
+        return out
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return [d for i, (x, y) in enumerate(zip(a, b)) for d in diff_paths(x, y, f"{path}[{i}]")]
+    return [] if a == b else [path]
+
+
+def check(doc):
+    """Compare counts, verdicts, gas and file hashes with results.json; report tool versions separately."""
+    recorded = json.load(open(os.path.join(HERE, "results.json")))
+    for k in TOOL_VERSION_KEYS:
+        r, now = recorded.get(k), doc.get(k)
+        print(f"tool {k}: recorded {r!r}, this machine {now!r}" + ("" if r == now else " (differs, not compared)"))
+    strip = lambda d: {k: v for k, v in d.items() if k not in TOOL_VERSION_KEYS}
+    diffs = diff_paths(strip(recorded), strip(doc))
+    if diffs:
+        print("results.json differs in measured values:")
+        for d in diffs:
+            print(f"  {d}")
+        return 1
+    print("results.json current (counts, verdicts, gas and file hashes match)")
+    return 0
+
+
 def main():
     valid, worst = rsp("slhdsa_sha2_128s_32.rsp")[:5], rsp("slhdsa_sha2_128s_32_worst.rsp")
     assert len(worst) == 5
@@ -110,9 +144,7 @@ def main():
            "pairs": pairs, "summary": summary}
     text = json.dumps(doc, indent=2, sort_keys=True) + "\n"
     if "--check" in sys.argv:
-        same = open(os.path.join(HERE, "results.json")).read() == text
-        print("results.json current" if same else "results.json differs")
-        sys.exit(0 if same else 1)
+        sys.exit(check(doc))
     open(os.path.join(HERE, "results.json"), "w").write(text)
     print(json.dumps(summary, indent=1))
 
