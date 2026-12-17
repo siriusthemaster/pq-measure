@@ -1,0 +1,24 @@
+SHAKE-192s noopt case valid-k3-m1: verify gas 4,124,118, permutations 3,108, steps 1,192,603
+region                                                             gas   share  gas/perm     instr
+xorIn function                                               1,526,317  37.01%     491.1   467,701
+shake: zero 224 B state                                      1,478,412  35.85%     475.7   435,006
+verifier body (ADRS, calldata, loops, shake call sites)        478,125  11.59%     153.8   144,674
+KECCAKF1600 opcode charge                                      186,480   4.52%      60.0     3,108
+shake: padding 0x1f / 0x80                                     167,310   4.06%      53.8    57,798
+shake: other (loop, entry, exit)                               122,730   2.98%      39.5    37,692
+xorIn call site in shake                                        65,268   1.58%      21.0    18,648
+kf call site in shake                                           55,944   1.36%      18.0    15,540
+kf function (dispatch)                                          43,512   1.06%      14.0    12,432
+initRC (empty)                                                      20   0.00%       0.0         4
+opcode class                                                       gas   share  gas/perm
+stack (PUSH, DUP, SWAP, POP)                                 1,878,485  45.55%     604.4
+control (JUMP, JUMPI, JUMPDEST)                              1,055,725  25.60%     339.7
+arithmetic and bitwise                                         782,095  18.96%     251.6
+memory (MLOAD, MSTORE, MSTORE8, MCOPY, CALLDATACOPY)           219,300   5.32%      70.6
+KECCAKF1600                                                    186,480   4.52%      60.0
+calldata (CALLDATALOAD, CALLDATASIZE)                            2,033   0.05%       0.7
+other                                                                0   0.00%       0.0
+largest memory size during the run: 6,432 bytes
+KECCAKF1600 opcode gas 186,480 = 60 x 3,108 + 0 memory expansion
+per-permutation dispatch around the opcode (call site + kf function): 32.0 gas
+remaining overhead (verify gas - 60 x permutations): 3,937,638 = 1266.9 gas per permutation
