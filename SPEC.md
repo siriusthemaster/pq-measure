@@ -114,7 +114,7 @@ A missing public-inputs argument gets `ephemeral key` because the optional `C` a
 * Reject, each with the first check that must fail. These matter most for the Lean side: dhsorens points out that vacuity only shows up on inputs the statement rejects, so these are inputs for that check.
   * `R1-reject-quantum-attacker`: witness built from `p_spend`, `p_view` as Shor would give them.
   * `R1-reject-redirect`, `R1-reject-commitment`, `R1-reject-other-ephemeral`, `R1-reject-ephemeral-key`.
-  * `R3-reject-scanner`, `R3-reject-index`, `R3-reject-meta`.
+  * `R3-reject-scanner`, `R3-reject-index`, `R3-reject-meta`, `R3-reject-other-ephemeral`.
 
 All keys are throwaway, derived from `SHA-256("pq_recover test vector / ...")`.
 

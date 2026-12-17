@@ -86,7 +86,7 @@ test("R3: fresh random payment to a master-derived meta-address round-trips", ()
 
 test("reject vectors fail at exactly the expected check", () => {
   const rej = V.vectors.filter((x: any) => x.expect !== "ok");
-  assert.equal(rej.length, 8);
+  assert.equal(rej.length, 9);
   for (const v of rej) {
     const r: any = v.public.schemeId === 1 ? checkR1(big(v.public), v.witness) : checkR3(big(v.public), v.witness);
     assert.deepEqual(r, { ok: false, reason: v.expect }, v.name);
@@ -137,6 +137,46 @@ test("R1/R3: malformed inputs get a verdict, not a throw", () => {
   assert.deepEqual(checkR3(p3, { ...v3.witness, master: "0xabc" }), { ok: false, reason: "master length" });
   assert.deepEqual(checkR3({ ...p3, ephemeralPubKey: "0xabc" }, v3.witness), { ok: false, reason: "ephemeral key" });
   assert.deepEqual(checkR3({ ...p3, ephemeralPubKey: "0x" + p3.ephemeralPubKey.slice(4) }, v3.witness), { ok: false, reason: "ephemeral key" });
+});
+
+test("exact reasons: r_spend and master of the wrong length fail at the length check, not later", () => {
+  const v1 = V.vectors.find((x: any) => x.name === "R1-1");
+  const p1 = big(v1.public);
+  for (const rSpend of [v1.witness.rSpend + "00", v1.witness.rSpend.slice(0, -2)]) {
+    assert.deepEqual(checkR1(p1, { ...v1.witness, rSpend }), { ok: false, reason: "r_spend length" }, rSpend);
+  }
+  const v3 = V.vectors.find((x: any) => x.name === "R3-1");
+  const p3 = big(v3.public);
+  for (const master of [v3.witness.master + "00", v3.witness.master.slice(0, -2)]) {
+    assert.deepEqual(checkR3(p3, { ...v3.witness, master }), { ok: false, reason: "master length" }, master);
+  }
+});
+
+test("exact reasons: with chainId and claimNonce both malformed the verdict is chain id (SPEC.md 5.1 order)", () => {
+  for (const name of ["R1-1", "R3-1"]) {
+    const v = V.vectors.find((x: any) => x.name === name);
+    const p = big(v.public);
+    const check = (q: any) => (p.schemeId === 1 ? checkR1(q, v.witness) : checkR3(q, v.witness));
+    assert.deepEqual(check({ ...p, chainId: -1n, claimNonce: -1n }), { ok: false, reason: "chain id" }, name);
+    assert.deepEqual(check({ ...p, chainId: 1n << 256n, claimNonce: 1n << 256n }), { ok: false, reason: "chain id" }, name);
+    assert.deepEqual(check({ ...p, claimNonce: -1n }), { ok: false, reason: "claim nonce" }, name);
+  }
+});
+
+test("hex fields are compared case-insensitively: every accept vector with upper-case hex digits verifies", () => {
+  const up = (x: unknown): unknown =>
+    typeof x === "string" && /^0x[0-9a-fA-F]*$/.test(x) ? "0x" + x.slice(2).toUpperCase()
+    : x !== null && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, up(y)]))
+    : x;
+  const acc = V.vectors.filter((x: any) => x.expect === "ok");
+  assert.equal(acc.length, 3);
+  for (const v of acc) {
+    const p: any = up(big(v.public));
+    const w: any = up(v.witness);
+    assert.notDeepEqual(p, big(v.public), `${v.name}: no hex field changed case`);
+    const r = v.public.schemeId === 1 ? checkR1(p, w) : checkR3(p, w);
+    assert.deepEqual(r, { ok: true }, v.name);
+  }
 });
 
 test("every reason string exported by src/recover.ts appears in SPEC.md section 5.1 and in README.md", () => {

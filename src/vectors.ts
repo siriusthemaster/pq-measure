@@ -29,6 +29,8 @@ export function buildVectors() {
   }));
   // Reject vectors: the inputs a vacuity check needs (the statement must say no to each).
   const r1 = out[0] as any, r1c = out[1] as any, r3 = out[2] as any;
+  // A second payment to the R3-1 meta-address; only its announcement is used (R3-reject-other-ephemeral).
+  const g2 = generateStealthAddress(k3.metaAddress, { ephemeralSecretKey: tv("scheme3 esk 2"), encapsulationRandomness: tv("scheme3 m 2") });
   const rej: Record<string, unknown>[] = [
     { name: "R1-reject-quantum-attacker", public: r1.public, witness: { rSpend: r1.keys.pSpend, pView: r1.keys.pView }, expect: "address", why: "knows p_spend and p_view (Shor), not the preimage" },
     { name: "R1-reject-redirect", public: { ...r1.public, destination: "0x" + "ba".repeat(20) }, witness: r1.witness, expect: "message", why: "proof inputs say one destination, claim says another" },
@@ -38,6 +40,7 @@ export function buildVectors() {
     { name: "R3-reject-scanner", public: r3.public, witness: { master: hex(tv("scheme3 not the master")), keygenIndex: 0 }, expect: "meta-address", why: "tracking key and spending_sk are not a witness; only the master is" },
     { name: "R3-reject-index", public: r3.public, witness: { ...r3.witness, keygenIndex: 1 }, expect: "meta-address", why: "same master, other keygen index" },
     { name: "R3-reject-meta", public: { ...r3.public, metaAddressHash: "0x" + "00".repeat(32) }, witness: r3.witness, expect: "meta-address", why: "keys do not match the registered meta-address" },
+    { name: "R3-reject-other-ephemeral", public: { ...r3.public, ephemeralPubKey: hex(g2.ephemeralPubKey) }, witness: r3.witness, expect: "address", why: "right master, announcement of a different payment to the same meta-address" },
   ];
   return { version: "pq-recover/v1", note: "Throwaway keys. Statement: SPEC.md sections 4 and 5. expect = ok or the first failing check.", vectors: [...out, ...rej] };
 }
