@@ -1,0 +1,157 @@
+{
+  "files": {
+    "slhdsa_sha2_128s_32.rsp": "af150d4b5c628b956fee5868ce788066d56da5ffd225f9ec80e0d701fad52dba",
+    "slhdsa_sha2_128s_32_worst.rsp": "cfb45f08627d59a488d5c143db26910b211723886d1cdf7f71995fb97deff1b7",
+    "upstream_slh_hash_count.py": "25de9e5759c9623dd21b06b2f8cbcbf9472ac83c0e6c6049088cce3b94ea144c"
+  },
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "pairs": [
+    {
+      "callsRatio": 1.533333,
+      "gasRatio": 1.440059,
+      "pair": 0,
+      "valid": {
+        "hashCalls": 2025,
+        "opensslAccepts": true,
+        "osakaGas": 797620,
+        "solidityAccepts": true,
+        "solidityGas": 797620,
+        "upstreamVerifierAccepts": true
+      },
+      "worst": {
+        "hashCalls": 3105,
+        "hashCallsInFile": 3105,
+        "opensslAccepts": false,
+        "osakaGas": 1148620,
+        "solidityAccepts": false,
+        "solidityGas": 1148620,
+        "upstreamVerifierAccepts": false
+      }
+    },
+    {
+      "callsRatio": 1.410959,
+      "gasRatio": 1.343675,
+      "pair": 1,
+      "valid": {
+        "hashCalls": 2190,
+        "opensslAccepts": true,
+        "osakaGas": 851095,
+        "solidityAccepts": true,
+        "solidityGas": 851095,
+        "upstreamVerifierAccepts": true
+      },
+      "worst": {
+        "hashCalls": 3090,
+        "hashCallsInFile": 3090,
+        "opensslAccepts": false,
+        "osakaGas": 1143595,
+        "solidityAccepts": false,
+        "solidityGas": 1143595,
+        "upstreamVerifierAccepts": false
+      }
+    },
+    {
+      "callsRatio": 1.450704,
+      "gasRatio": 1.375142,
+      "pair": 2,
+      "valid": {
+        "hashCalls": 2130,
+        "opensslAccepts": true,
+        "osakaGas": 831685,
+        "solidityAccepts": true,
+        "solidityGas": 831685,
+        "upstreamVerifierAccepts": true
+      },
+      "worst": {
+        "hashCalls": 3090,
+        "hashCallsInFile": 3090,
+        "opensslAccepts": false,
+        "osakaGas": 1143685,
+        "solidityAccepts": false,
+        "solidityGas": 1143685,
+        "upstreamVerifierAccepts": false
+      }
+    },
+    {
+      "callsRatio": 1.413793,
+      "gasRatio": 1.345598,
+      "pair": 3,
+      "valid": {
+        "hashCalls": 2175,
+        "opensslAccepts": true,
+        "osakaGas": 846360,
+        "solidityAccepts": true,
+        "solidityGas": 846360,
+        "upstreamVerifierAccepts": true
+      },
+      "worst": {
+        "hashCalls": 3075,
+        "hashCallsInFile": 3075,
+        "opensslAccepts": false,
+        "osakaGas": 1138860,
+        "solidityAccepts": false,
+        "solidityGas": 1138860,
+        "upstreamVerifierAccepts": false
+      }
+    },
+    {
+      "callsRatio": 1.514706,
+      "gasRatio": 1.425326,
+      "pair": 4,
+      "valid": {
+        "hashCalls": 2040,
+        "opensslAccepts": true,
+        "osakaGas": 802325,
+        "solidityAccepts": true,
+        "solidityGas": 802325,
+        "upstreamVerifierAccepts": true
+      },
+      "worst": {
+        "hashCalls": 3090,
+        "hashCallsInFile": 3090,
+        "opensslAccepts": false,
+        "osakaGas": 1143575,
+        "solidityAccepts": false,
+        "solidityGas": 1143575,
+        "upstreamVerifierAccepts": false
+      }
+    }
+  ],
+  "set": "SLH-DSA-SHA2-128s",
+  "sources": [
+    "https://ethresear.ch/t/26443/8",
+    "https://ethereum-magicians.org/t/30620/15",
+    "https://github.com/andreolf/mldsa-gas-bench/tree/4328ebd719831016b83fc9b93e60bf671aeece7d",
+    "https://github.com/glaux-eth/fips205-evm-bench/tree/063fc5d2f076c235aee2cda9a4e82915bf6fcd78"
+  ],
+  "summary": {
+    "callsRatioOfMeans": 1.463068,
+    "gasPerExtraChainHash": [
+      325.0
+    ],
+    "gasRatioOfMeans": 1.384892,
+    "gasRatioOfMedians": 1.375034,
+    "pragueEqualsOsaka": true,
+    "validHashCalls": {
+      "max": 2190,
+      "mean": 2112,
+      "min": 2025
+    },
+    "validSolidityGas": {
+      "max": 851095,
+      "mean": 825817,
+      "min": 797620
+    },
+    "worstHashCalls": {
+      "max": 3105,
+      "mean": 3090,
+      "min": 3075
+    },
+    "worstSolidityGas": {
+      "max": 1148620,
+      "mean": 1143667,
+      "min": 1138860
+    }
+  },
+  "version": "slhdsa-constructed-worst-case/v1"
+}

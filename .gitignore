@@ -5,3 +5,4 @@ measure/contracts/artifacts
 measure/contracts/out
 measure/contracts/cache
 measure/runs/*.json
+__pycache__/
