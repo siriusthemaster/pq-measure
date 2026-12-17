@@ -132,6 +132,10 @@ function checkClaim(pub: Public1 | Public3, schemeId: 1 | 3): Verdict {
 
 /** R1. Every step is fixed size: 2 SHA-256, 1 keccak (ECDH hash), 1 ECDH, 1 scalar mult, 1 keccak (address), 1 keccak (message). */
 export function checkR1(pub: Public1, w: Witness1): Verdict {
+  // A null or undefined argument reads as an object with every field missing, as a number, string or
+  // array argument already does, so the verdict is the first check that fails (SPEC.md section 5.1).
+  pub = pub ?? ({} as Public1);
+  w = w ?? ({} as Witness1);
   const r = tryUnhex(w.rSpend);
   if (r === null || r.length !== 32) return { ok: false, reason: "r_spend length" };
   if (pub.commitment !== undefined && !sameHex(hex(sha256(concatBytes(utf8ToBytes(DS.commit), r))), pub.commitment)) return { ok: false, reason: "commitment" };
@@ -194,6 +198,8 @@ export function keysFromMaster(master: Uint8Array, keygenIndex: number) {
  * Cost: HKDF-SHA256 (5 blocks), ML-KEM-768 KeyGen + Decaps, 1 ECDH, SHA3-256 over 2.4 KB, 1 scalar mult, keccak.
  */
 export function checkR3(pub: Public3, w: Witness3): Verdict {
+  pub = pub ?? ({} as Public3); // as in checkR1: a missing argument has every field missing
+  w = w ?? ({} as Witness3);
   const master = tryUnhex(w.master);
   if (master === null || master.length !== 32) return { ok: false, reason: "master length" };
   let k;

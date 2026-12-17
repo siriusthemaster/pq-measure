@@ -5,7 +5,8 @@
  * The run is deterministic. FUZZ_SEED (an integer) picks another run, FUZZ_R1 and FUZZ_R3 the number
  * of iterations. A failure prints the seed, the iteration and the input, so it can be replayed.
  * What is fuzzed: the value of every field of the public inputs and of the witness, including wrong
- * JavaScript types for a field. The two arguments themselves are always objects.
+ * JavaScript types for a field, and the two arguments themselves: null, undefined or another value
+ * that is not a plain object (number, string, array, ...).
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -115,6 +116,27 @@ function badSchemeId(r: R): unknown {
   return r.pick<unknown>([0, 1, 2, 3, 4, -1, 1.5, NaN, "1", "3", 1n, 3n, undefined, null, {}]);
 }
 
+/** A whole argument (public inputs or witness) that is not a plain object with fields. */
+function badArg(r: R, valid: any): unknown {
+  return r.pick<() => unknown>([
+    () => null,
+    () => undefined,
+    () => r.int(1000),
+    () => NaN,
+    () => BigInt(r.int(1000)),
+    () => true,
+    () => "",
+    () => "0x" + r.bytes(32),
+    () => [],
+    () => [valid],
+    () => Object.values(valid),
+    () => ({}),
+    () => Object.create(null),
+    () => () => valid,
+    () => Symbol("arg"),
+  ])();
+}
+
 const SHAPE1 = { pub: ["schemeId", "chainId", "stealthAddress", "ephemeralPublicKey", "destination", "claimNonce", "commitment", "message"], wit: ["rSpend", "pView"] } as const;
 const SHAPE3 = { pub: ["schemeId", "chainId", "stealthAddress", "ephemeralPubKey", "destination", "claimNonce", "metaAddressHash", "message"], wit: ["master", "keygenIndex"] } as const;
 
@@ -133,7 +155,7 @@ function mutate(r: R, field: string, valid: unknown): unknown {
   return badHex(r, LEN[field], v);
 }
 
-const show = (o: unknown) => JSON.stringify(o, (_k, v) => (typeof v === "bigint" ? v.toString() + "n" : v === undefined ? "<undefined>" : typeof v === "number" && !Number.isFinite(v) ? String(v) : typeof v === "string" && v.length > 140 ? v.slice(0, 140) + "...(" + v.length + ")" : v));
+const show = (o: unknown) => JSON.stringify(o, (_k, v) => (typeof v === "bigint" ? v.toString() + "n" : v === undefined ? "<undefined>" : typeof v === "symbol" || typeof v === "function" ? "<" + typeof v + ">" : typeof v === "number" && !Number.isFinite(v) ? String(v) : typeof v === "string" && v.length > 140 ? v.slice(0, 140) + "...(" + v.length + ")" : v));
 
 function fuzz(name: string, check: (pub: any, w: any) => Verdict, reasons: readonly string[], shape: { pub: readonly string[]; wit: readonly string[] }, bases: { pub: any; witness: any }[], iterations: number, seed: number) {
   const r = rng(seed);
@@ -141,16 +163,21 @@ function fuzz(name: string, check: (pub: any, w: any) => Verdict, reasons: reado
   const seen = new Map<string, number>();
   for (let i = 0; i < iterations; i++) {
     const base = r.pick(bases);
-    const pub: any = { ...base.pub };
-    const wit: any = { ...base.witness };
+    let pub: any = { ...base.pub };
+    let wit: any = { ...base.witness };
     const changed: string[] = [];
     const change = (side: "pub" | "wit", field: string) => {
       const o = side === "pub" ? pub : wit;
       o[field] = mutate(r, field, o[field]);
       changed.push(field);
     };
-    const mode = r.int(10);
-    if (mode < 5) {
+    const mode = r.int(12);
+    if (mode >= 10) {
+      // the public inputs, the witness or both are not an object with fields at all
+      const which = r.int(3);
+      if (which !== 1) { pub = badArg(r, pub); changed.push("public inputs"); }
+      if (which !== 0) { wit = badArg(r, wit); changed.push("witness"); }
+    } else if (mode < 5) {
       // one field of a valid claim is malformed: the checks before it pass, so deep checks are reached
       const all = [...shape.pub.map((f) => ["pub", f] as const), ...shape.wit.map((f) => ["wit", f] as const)];
       const [side, field] = r.pick(all);
@@ -264,4 +291,18 @@ test("malformed destination, chainId, claimNonce, schemeId and message get a ver
   assert.deepEqual(checkR3({ ...bases3[0].pub, chainId: 0n }, bases3[0].witness), { ok: false, reason: "message" });
   assert.deepEqual(checkR1({ ...bases1[1].pub, commitment: 7 } as any, bases1[1].witness), { ok: false, reason: "commitment" });
   assert.deepEqual(checkR3({ ...bases3[0].pub, metaAddressHash: 7 } as any, bases3[0].witness), { ok: false, reason: "meta-address" });
+});
+
+test("null, undefined or non-object public inputs and witness get a verdict, not a throw (R1 and R3)", () => {
+  // A missing argument reads as an object with every field missing, the same verdict as a number,
+  // string or array argument already got: the first check that fails. No new reason.
+  const args: [string, unknown][] = [["null", null], ["undefined", undefined], ["number", 5], ["string", "0x00"], ["array", []], ["bigint", 1n], ["boolean", true], ["empty object", {}], ["null prototype", Object.create(null)], ["function", () => 1], ["symbol", Symbol("s")]];
+  for (const [label, a] of args) {
+    assert.deepEqual(checkR1(a as any, bases1[0].witness), { ok: false, reason: "ephemeral key" }, `R1 public ${label}`);
+    assert.deepEqual(checkR1(bases1[1].pub, a as any), { ok: false, reason: "r_spend length" }, `R1 witness ${label}`);
+    assert.deepEqual(checkR1(a as any, a as any), { ok: false, reason: "r_spend length" }, `R1 both ${label}`);
+    assert.deepEqual(checkR3(a as any, bases3[0].witness), { ok: false, reason: "ephemeral key" }, `R3 public ${label}`);
+    assert.deepEqual(checkR3(bases3[0].pub, a as any), { ok: false, reason: "master length" }, `R3 witness ${label}`);
+    assert.deepEqual(checkR3(a as any, a as any), { ok: false, reason: "master length" }, `R3 both ${label}`);
+  }
 });

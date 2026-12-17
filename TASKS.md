@@ -72,3 +72,14 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
   - `npm run vectors` leaves `vectors.json` unchanged.
 - Files likely touched: `test/recover.test.ts`, `TASKS.md`.
 - Rules: open a draft PR only; never merge, never deploy or publish, never force-push, no mainnet transactions, no public posting or outreach, no secrets in commits.
+
+## T7: Verdicts instead of throws for null or undefined public inputs and witness
+
+- Status: in progress (PR #11)
+- Why: follow-up to PR #8. On main, `checkR1` and `checkR3` throw a TypeError when the public-inputs or witness argument is `null` or `undefined`; any other non-object argument already gets a verdict.
+- Do: read a missing argument as an object with every field missing, so the verdict is the first check that fails; extend `test/fuzz.test.ts` to replace whole arguments (seeded); document the reason strings in SPEC.md and README. No new reason, no vector change.
+- Acceptance criteria:
+  - No null, undefined or non-object argument throws; the extended fuzz fails against the checker from main.
+  - `npm run vectors` leaves `vectors.json` unchanged.
+  - `npm test`, `(cd commitments && forge test)`, `(cd measure/contracts && forge build)` pass.
+- Files likely touched: `src/recover.ts`, `test/fuzz.test.ts`, `SPEC.md`, `README.md`.
