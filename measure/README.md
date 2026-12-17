@@ -40,11 +40,11 @@ It writes runs/fork-mainnet.json and runs/local-sepolia-rules.json.
 - announce with a 1-byte view tag and with 57-byte native transfer metadata, for both schemes
 - a payment to a fresh stealth address, a second payment to the same address, a scan that recovers the one-time key, and a sweep to an existing account
 
-**scripts/delegation.sh** measures a self-sponsored EIP-7702 delegation by a freshly funded address. Local anvil only. Sample output is in sample-delegation.jsonl: 36,800 gas on the mainnet fork, 58,006 under Glamsterdam.
+**scripts/delegation.sh** measures a self-sponsored EIP-7702 delegation by a freshly funded address. Local anvil only. Sample output is in samples/sample-delegation.jsonl: 36,800 gas on the mainnet fork, 58,006 under Glamsterdam.
 
 **scripts/estimate-live.ts** is a read-only cross-check on live mainnet: eth_estimateGas for registerKeys, announce, and a transfer to a fresh address. Nothing is signed or sent. The estimate is slightly above gasUsed because of the estimator's search margin.
 
-**ERC6538Commitments.sol** is the hash-commitment sketch from the post. Research code with no independent review.
+**contracts/src/ERC6538Commitments.sol** is the hash-commitment sketch from the post. Research code with no independent review.
 
 **Gas formulas used in the post** (under Glamsterdam, unless noted)
 
