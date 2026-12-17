@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { randomBytes } from "@noble/hashes/utils";
-import { checkR1, checkR3, claim1, claimMessage, recoveryReadyKeys, senderDerive1, keysFromMaster, R1_REASONS, R3_REASONS } from "../src/recover.ts";
+import { checkR1, checkR3, claim1, claimMessage, recoveryReadyKeys, senderDerive1, keysFromMaster, R1_REASONS, R3_REASONS, CLAIM_REASONS } from "../src/recover.ts";
 import { buildVectors } from "../src/vectors.ts";
 import { generateStealthKeys, scanAnnouncement } from "../vendor/stealth-receive/index.ts";
 import { generateStealthAddress } from "../vendor/kohaku-stealth/sender.ts";
@@ -137,4 +137,17 @@ test("R1/R3: malformed inputs get a verdict, not a throw", () => {
   assert.deepEqual(checkR3(p3, { ...v3.witness, master: "0xabc" }), { ok: false, reason: "master length" });
   assert.deepEqual(checkR3({ ...p3, ephemeralPubKey: "0xabc" }, v3.witness), { ok: false, reason: "ephemeral key" });
   assert.deepEqual(checkR3({ ...p3, ephemeralPubKey: "0x" + p3.ephemeralPubKey.slice(4) }, v3.witness), { ok: false, reason: "ephemeral key" });
+});
+
+test("every reason string exported by src/recover.ts appears in SPEC.md section 5.1 and in README.md", () => {
+  const spec = readFileSync(new URL("../SPEC.md", import.meta.url), "utf8");
+  const sec = spec.split(/^### 5\.1 /m)[1]?.split(/^## /m)[0];
+  assert.ok(sec, "SPEC.md section 5.1 not found");
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const all = new Set<string>([...R1_REASONS, ...R3_REASONS, ...CLAIM_REASONS]);
+  assert.ok(all.size >= 16, "reason sets unexpectedly small");
+  for (const r of all) {
+    assert.ok(sec.includes("`" + r + "`"), `reason "${r}" missing from SPEC.md section 5.1`);
+    assert.ok(readme.includes("`" + r + "`"), `reason "${r}" missing from README.md`);
+  }
 });

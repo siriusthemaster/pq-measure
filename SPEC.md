@@ -89,9 +89,22 @@ Cost: ML-KEM-768 keygen and decaps dominate (Keccak-heavy, which SP1 has precomp
 
 * R1: `r_spend length`, `commitment`, `p_spend range`, `p_view range`, `ephemeral key`, `k = 0`, `address`, then the claim reasons.
 * R3: `master length`, `keygen`, `meta-address`, `ephemeral key`, `offset`, `address`, then the claim reasons.
-* Claim reasons (step 6 of R1, step 7 of R3), shared by both: `scheme id` (not the checker's scheme), `destination` (not 20 bytes of hex), `chain id` and `claim nonce` (not an integer in 0..2^256-1), `message` (not the claim message computed from the other fields).
+* Claim reasons (step 6 of R1, step 7 of R3), shared by both: `scheme id` (not the checker's scheme), `destination` (not 20 bytes of hex), `chain id` and `claim nonce` (not a bigint in 0..2^256-1; the check is `typeof v === "bigint"`, so a JavaScript number such as `1` is rejected even though it is an integer), `message` (not the claim message computed from the other fields).
 
-Malformed inputs get a verdict too: a field with the wrong length, bad hex or the wrong type fails at the check that reads it (a malformed `A` gives `address`, a malformed `C` gives `commitment`). A public-inputs or witness argument that is null, undefined or not an object with fields (a number, a string, an array) reads as an object with every field missing, so it also gets the first check that fails, for example `r_spend length` or `master length` for a missing witness. `p_spend range`, `k = 0` and `offset` need a hash value of probability about 2^-128 and are not expected in practice.
+Malformed inputs get a verdict too: a field with the wrong length, bad hex or the wrong type fails at the check that reads it (a malformed `A` gives `address`, a malformed `C` gives `commitment`). A public-inputs or witness argument that is null, undefined or not an object with fields (a number, a string, an array) reads as an object with every field missing, so it also gets the first check that fails. The witness checks run first, so for `null` or `undefined`:
+
+| argument that is null or undefined | R1 verdict | R3 verdict |
+|---|---|---|
+| witness only (valid public inputs) | `r_spend length` | `master length` |
+| public inputs only (valid witness) | `ephemeral key` | `ephemeral key` |
+| both | `r_spend length` | `master length` |
+
+A missing public-inputs argument gets `ephemeral key` because the optional `C` and `H(meta)` are skipped when absent, and `P_e` (R1) or `epk || ct` (R3) is the first public input read.
+
+`p_spend range`, `k = 0` and `offset` are not expected in practice. With n the secp256k1 group order and 2^256 - n about 2^128.35:
+
+* `p_spend range` (R1) and `offset` (R3): a SHA-256 value that is 0 or at least n, probability (2^256 - n + 1) / 2^256, about 2^-127.65.
+* `k = 0` (R1): `H(shared)` is a 256-bit keccak value that is not reduced mod n, and k is 0 only if `H(shared)` is congruent to n - p_spend mod n. That is one value out of 2^256, or two when p_spend > n - (2^256 - n), so the probability is 2^-256 (at most 2^-255).
 
 ## 6. Test vectors
 

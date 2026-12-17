@@ -19,7 +19,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T2: Verdicts instead of throws for malformed destination, chainId and claimNonce
 
-- Status: in progress (PR #8)
+- Status: done (merged as PR #8)
 - Why: PR #3 made malformed `P_e`, `p_view` and odd-length hex return a verdict, but other malformed fields still throw. Checked locally on main (13 Dec 2026): `checkR1` throws "address must be 20 bytes" for `destination: "0x12"`, "hex string expected" for a non-hex destination and for `chainId: -1n`, and "Cannot read properties of undefined" for a missing `claimNonce`; `checkR3` throws "address must be 20 bytes" for a short destination. A Lean or zkVM side that feeds arbitrary bytes gets a crash instead of the failing check.
 - Do: validate `stealthAddress`, `destination` (20 bytes, valid hex), `message` (32 bytes), `chainId` and `claimNonce` (bigint, 0 <= x < 2^256) before `claimMessage` runs, in both `checkR1` and `checkR3`. Return `{ ok: false, reason }` with stable reason strings. Do not change the verdict of any existing vector.
 - Acceptance criteria:
@@ -63,7 +63,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T6: Consistency test for vectors.json, SPEC.md and the T1 status row
 
-- Status: in progress (PR #10)
+- Status: done (PR #10)
 - Why: the reject list in SPEC.md section 6 and `vectors.json` are edited by hand and by `npm run vectors`; nothing checks that they agree. Also the T1 row above still says "in progress (PR #4)" although PR #4 is merged.
 - Do: (1) in `test/recover.test.ts` add a test that every vector in `vectors.json` has a unique `name`, a non-empty `why`, and `expect` equal to `ok` or to one of the reason strings that `checkR1` or `checkR3` can return (derive the set from `src/recover.ts`, do not hard-code a copy that can drift); (2) a test that every reject vector name appears in the SPEC.md section 6 list and every name listed there exists in `vectors.json`; (3) set the T1 status in this file to `done` with "merged as PR #4".
 - Acceptance criteria:
@@ -75,7 +75,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T7: Verdicts instead of throws for null or undefined public inputs and witness
 
-- Status: in progress (PR #11)
+- Status: done (PR #11)
 - Why: follow-up to PR #8. On main, `checkR1` and `checkR3` throw a TypeError when the public-inputs or witness argument is `null` or `undefined`; any other non-object argument already gets a verdict.
 - Do: read a missing argument as an object with every field missing, so the verdict is the first check that fails; extend `test/fuzz.test.ts` to replace whole arguments (seeded); document the reason strings in SPEC.md and README. No new reason, no vector change.
 - Acceptance criteria:
