@@ -7,6 +7,8 @@
  * What is fuzzed: the value of every field of the public inputs and of the witness, including wrong
  * JavaScript types for a field, and the two arguments themselves: null, undefined or another value
  * that is not a plain object (number, string, array, ...).
+ * An `ok` verdict is checked against an oracle: the input must equal the valid claim up to the letter
+ * case of hex strings and a missing optional field (`commitment`, `metaAddressHash`).
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -109,7 +111,7 @@ function badPView(r: R, valid: string): unknown {
 }
 
 function badKeygenIndex(r: R): unknown {
-  return r.pick<unknown>([-1, 0, 1, 2, 2 ** 31, 2 ** 32, 2 ** 53, 2 ** 64, 1.5, NaN, Infinity, -Infinity, "0", "1", "x", undefined, null, 1n, -1n, {}, [], true, r.int(2 ** 31)]);
+  return r.pick<unknown>([-1, 0, 1, 2, 2 ** 31, 2 ** 32, 2 ** 53, 2 ** 64, 1.5, NaN, Infinity, -Infinity, "0", "1", "x", "", "0x0", " 0", undefined, null, 0n, 1n, -1n, {}, [], [0], false, true, -0, r.int(2 ** 31)]);
 }
 
 function badSchemeId(r: R): unknown {
@@ -157,6 +159,25 @@ function mutate(r: R, field: string, valid: unknown): unknown {
 
 const show = (o: unknown) => JSON.stringify(o, (_k, v) => (typeof v === "bigint" ? v.toString() + "n" : v === undefined ? "<undefined>" : typeof v === "symbol" || typeof v === "function" ? "<" + typeof v + ">" : typeof v === "number" && !Number.isFinite(v) ? String(v) : typeof v === "string" && v.length > 140 ? v.slice(0, 140) + "...(" + v.length + ")" : v));
 
+/** Optional public inputs: leaving them out is a benign change. */
+const OPTIONAL = new Set(["commitment", "metaAddressHash"]);
+
+/**
+ * Oracle for an `ok` verdict: the input must be the valid claim up to letter case of hex strings and
+ * an absent optional field. Returns the first field that differs in a way that matters, or null.
+ * Without it the fuzz would only check that a verdict exists, not that a malformed claim is rejected.
+ */
+function notBenign(base: { pub: any; witness: any }, pub: any, wit: any, shape: { pub: readonly string[]; wit: readonly string[] }): string | null {
+  const same = (a: unknown, b: unknown) => a === b || (typeof a === "string" && typeof b === "string" && a.toLowerCase() === b.toLowerCase());
+  if (pub === null || typeof pub !== "object" || wit === null || typeof wit !== "object") return "argument";
+  for (const f of shape.pub) {
+    if (OPTIONAL.has(f) && pub[f] === undefined) continue;
+    if (!same(pub[f], base.pub[f])) return f;
+  }
+  for (const f of shape.wit) if (!same(wit[f], base.witness[f])) return f;
+  return null;
+}
+
 function fuzz(name: string, check: (pub: any, w: any) => Verdict, reasons: readonly string[], shape: { pub: readonly string[]; wit: readonly string[] }, bases: { pub: any; witness: any }[], iterations: number, seed: number) {
   const r = rng(seed);
   const reasonSet = new Set<string>(reasons);
@@ -201,6 +222,8 @@ function fuzz(name: string, check: (pub: any, w: any) => Verdict, reasons: reado
     assert.ok(verdict !== null && typeof verdict === "object", `no verdict\n${where()}`);
     if (verdict.ok === true) {
       assert.deepEqual(verdict, { ok: true }, where());
+      const diff = notBenign(base, pub, wit, shape);
+      assert.equal(diff, null, `ok for an input that differs from the valid claim in ${diff}\n${where()}`);
       seen.set("ok", (seen.get("ok") ?? 0) + 1);
     } else {
       assert.equal(verdict.ok, false, where());
@@ -304,5 +327,16 @@ test("null, undefined or non-object public inputs and witness get a verdict, not
     assert.deepEqual(checkR3(a as any, bases3[0].witness), { ok: false, reason: "ephemeral key" }, `R3 public ${label}`);
     assert.deepEqual(checkR3(bases3[0].pub, a as any), { ok: false, reason: "master length" }, `R3 witness ${label}`);
     assert.deepEqual(checkR3(a as any, a as any), { ok: false, reason: "master length" }, `R3 both ${label}`);
+  }
+});
+
+test("R3: a keygenIndex that BigInt() would read as 0 is rejected with keygen, not accepted as index 0", () => {
+  const v = vec("R3-1");
+  const pub = big(v.public);
+  assert.equal(v.witness.keygenIndex, 0);
+  assert.deepEqual(checkR3(pub, v.witness), { ok: true });
+  assert.deepEqual(checkR3(pub, { ...v.witness, keygenIndex: -0 }), { ok: true }); // -0 is the number 0
+  for (const idx of ["0", "", " 0", "0x0", 0n, [], [0], false, null, undefined, 0.5, -1, 2 ** 53, NaN, Infinity]) {
+    assert.deepEqual(checkR3(pub, { ...v.witness, keygenIndex: idx as any }), { ok: false, reason: "keygen" }, show(idx));
   }
 });

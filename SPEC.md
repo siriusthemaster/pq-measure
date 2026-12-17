@@ -89,6 +89,7 @@ Cost: ML-KEM-768 keygen and decaps dominate (Keccak-heavy, which SP1 has precomp
 
 * R1: `r_spend length`, `commitment`, `p_spend range`, `p_view range`, `ephemeral key`, `k = 0`, `address`, then the claim reasons.
 * R3: `master length`, `keygen`, `meta-address`, `ephemeral key`, `offset`, `address`, then the claim reasons.
+* R3 `keygen`: `keygenIndex` is not a JavaScript number that is a safe integer >= 0 (so `"0"`, `0n`, `[]`, `false` and `1.5` are rejected, not read as an index), or keygen rejects the seed.
 * Claim reasons (step 6 of R1, step 7 of R3), shared by both: `scheme id` (not the checker's scheme), `destination` (not 20 bytes of hex), `chain id` and `claim nonce` (not a bigint in 0..2^256-1; the check is `typeof v === "bigint"`, so a JavaScript number such as `1` is rejected even though it is an integer), `message` (not the claim message computed from the other fields).
 
 Malformed inputs get a verdict too: a field with the wrong length, bad hex or the wrong type fails at the check that reads it (a malformed `A` gives `address`, a malformed `C` gives `commitment`). A public-inputs or witness argument that is null, undefined or not an object with fields (a number, a string, an array) reads as an object with every field missing, so it also gets the first check that fails. The witness checks run first, so for `null` or `undefined`:

@@ -202,6 +202,9 @@ export function checkR3(pub: Public3, w: Witness3): Verdict {
   w = w ?? ({} as Witness3);
   const master = tryUnhex(w.master);
   if (master === null || master.length !== 32) return { ok: false, reason: "master length" };
+  // keygenIndex is a u64 in the spec; here it must be a JS number that is a safe integer >= 0. Without
+  // this, BigInt() inside the keygen-seed derivation reads [], "0", "", false or 0n as index 0.
+  if (!Number.isSafeInteger(w.keygenIndex) || w.keygenIndex < 0) return { ok: false, reason: "keygen" };
   let k;
   try {
     k = keysFromMaster(master, w.keygenIndex);
