@@ -70,7 +70,7 @@ Unit costs (runs/unit_costs.txt, measured, local): one SHA-512 compression 27,42
 | EVM 2 | go-ethereum evm 1.17.12-unstable at e75934e8178cf0f1d16b3713b59b6b324eb2e728 (same commit as PR 5), `evm run`, Prague chain config (geth_prague_genesis.json); SHA2-192s also under the built-in latest config (Osaka and later, 2^24 execution cap): identical |
 | Signatures | OpenSSL 4.1.1 (1 Dec 2026), SLH-DSA-SHA2-192s, SLH-DSA-SHAKE-128s, SLH-DSA-SHAKE-192s; 4 keys from seeds shake256("pq-measure C-123 SLH-DSA-<set> key<i>")[:3n], 8 messages sha256("pq-measure C-123 msg <i>.<j>") each; deterministic pure signing, empty context |
 | Independent check | every signature verified by `openssl pkeyutl -verify` and by the Python model scripts/slh_ref.py (FIPS 205 Algorithm 20, hashlib) before it enters the corpus; every invalid case rejected by the model |
-| Local verifier address | the Forge test deploys each verifier with CREATE from the test contract; the address is logged on the first line of each runs/revm_<set>.txt. geth `evm run` executes the code at its default receiver. No devnet deployment |
+| Local verifier address | the Forge test deploys each verifier with CREATE from the test contract; the address is logged on the first line of each runs/revm_<set>.txt: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f (local Forge test address, the same for each set because each test deploys one verifier). geth `evm run` executes the code at its default receiver. No devnet deployment |
 
 ## Method
 
@@ -147,7 +147,7 @@ Same method, corpus shape and pins. The `KECCAKF1600` column is C-124's.
   hand-written Yul, but the legacy code generator still adds stack shuffling, so both baselines are upper bounds on
   what a tuned plain-EVM verifier needs, not lower bounds.
 - Local execution only. No devnet run (optional for Track A in the method); no hegota-devnet-0 deployment.
-- The repeat from a clean clone is recorded in runs/repro_check.txt.
+- Repeated once from a clean clone: every gas value identical (runs/repro_check.txt).
 - Not measured: signing cost, mempool admission, aggregation, EIP-8562 protocol verifier pricing, SHAKE-256s/256f.
 
 ## Run
