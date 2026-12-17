@@ -1,0 +1,24 @@
+== SHAKE-128s (n=32 valid, 10 rejects)
+baseline gas      min/median/max 116,434,536 / 129,758,036.0 / 135,975,816  (equal to C-123 geth on all 32)
+keccakf1600 gas   min/median/max 2,306,280 / 2,555,030.0 / 2,671,260
+difference        min/median/max 114,128,256 / 127,203,006.0 / 133,304,556
+ratio baseline/kf min/median/max 50.49 / 50.78 / 50.90
+permutations      min/median/max 1,964 / 2,189.0 / 2,294  (client counter, equal to C-123 count on all 32)
+saved per permutation, diff/perms: min/median/max 58,110.1 / 58,110.1 / 58,110.1
+exact fit diff = 58,110 * perms + 216: holds on all cases
+check perms x (60,772 - 60): predicted median 132,898,568.0; measured/predicted min/median/max 0.9571 / 0.9571 / 0.9571
+kf gas per permutation (kf gas / perms) median 1,167.2
+rejects: baseline exec gas 79 to 134,199,335; kf 79 to 2,638,079
+under EIP-7825 cap 16,777,216: baseline 0 of 32, kf 32 of 32
+== SHAKE-192s (n=32 valid, 10 rejects)
+baseline gas      min/median/max 174,916,882 / 184,714,737.0 / 192,731,032  (equal to C-123 geth on all 32)
+keccakf1600 gas   min/median/max 3,898,936 / 4,108,641.0 / 4,280,086
+difference        min/median/max 171,017,946 / 180,606,096.0 / 188,450,946
+ratio baseline/kf min/median/max 44.86 / 44.96 / 45.03
+permutations      min/median/max 2,943 / 3,108.0 / 3,243  (client counter, equal to C-123 count on all 32)
+saved per permutation, diff/perms: min/median/max 58,110.1 / 58,110.1 / 58,110.1
+exact fit diff = 58,110 * perms + 216: holds on all cases
+check perms x (60,772 - 60): predicted median 188,692,896.0; measured/predicted min/median/max 0.9571 / 0.9571 / 0.9571
+kf gas per permutation (kf gas / perms) median 1,321.9
+rejects: baseline exec gas 79 to 192,731,031; kf 79 to 4,280,085
+under EIP-7825 cap 16,777,216: baseline 0 of 32, kf 32 of 32
