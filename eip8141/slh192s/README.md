@@ -15,8 +15,9 @@ needs 116.4M to 136.0M gas and SHAKE-192s 174.9M to 192.7M gas per verify. Both 
 far above the EIP-7825 per-transaction cap of 16,777,216, so in plain EVM code these verifiers cannot run in one
 Osaka transaction at all. This is the baseline that C-124 compares with `KECCAKF1600`.
 
-All gas values are measured, local (revm in Forge and go-ethereum `evm run`), not devnet. Research code, no
-independent review. Nothing here signs or sends a transaction on any network.
+Gas values in the Track A and Track B tables are measured, local (revm in Forge and go-ethereum `evm run`). The
+section "hegota-devnet-0 column" adds devnet values for SHA2-192s (C-133, 17 Dec 2026): same execution gas on all
+seven devnet clients, and devnet receipts with tx hashes. Research code, no independent review.
 
 ## Parameters, checked against FIPS 205
 
@@ -116,6 +117,80 @@ Notes on the table:
 - All 32 valid cases fit the EIP-7825 per-transaction cap (16,777,216) and a 60M block, but none fits an EIP-8141 proof
   frame under MAX_VERIFY_GAS 100,000 or 300,000.
 
+## hegota-devnet-0 column (C-133, SHA2-192s)
+
+Measured 17 Dec 2026 (22:44 to 23:10 UTC) on hegota-devnet-0, chain id 705632405, through the public RPC
+https://rpc.hegota-devnet-0.ethpandaops.io. Each request is pinned to one execution client with the eRPC header
+`X-ERPC-Use-Upstream: *<client>*`, and the node that answered is read back from the `x-erpc-upstream` response header
+(kept per call in runs/c133_devnet0_calls.json). Labels: devnet (receipt or RPC answer), local (C-123 columns above).
+
+Limits checked first (devnet): block gas limit 200,000,000 on all seven clients (runs/c133_devnet0_probe.json). The
+EIP-7825 cap of 16,777,216 still bounds the execution (regular) gas of one transaction; under Amsterdam rules a
+transaction may set a higher gas limit, and the excess is an EIP-8037 state gas reservoir (go-ethereum hegota-devnet-0
+189a6185, core/state_transition.go initRuntimeGasBudget and CheckGasLimitCap). A verify needs about 11.8M in total, so
+it fits under the cap.
+
+Deployment (devnet): tx 0xa61eac6a3c4be3009a5f8a6e0e90e07a3b4bb176792f4b6c69d566270766e0f4, block 24976, status 1,
+gasUsed 23,978,861 (eth_estimateGas 24,170,337 on every client; the code deposit of 15,372 bytes is state gas under
+EIP-8037, which is why the deploy alone is above 16,777,216). Verifier at 0x31d8f8aa8eccdbd03cf46133a37d5ecf0c04e875;
+eth_getCode returns 15,372 bytes with sha256 927a0268...d7c2, identical to runs/runtime_hashes.txt. The init code is a
+10 byte copy stub in front of the runtime (devnet/SlhDsaSha2_192sVerifier.initcode.hex).
+
+Per client, all 42 cases (32 valid, 10 invalid) at one block per client (runs/c133_summary.txt):
+
+| Execution client (version string) | eth_call valid ok | invalid reverted | verifier execution gas equal to the local column | eth_estimateGas, 32 valid: min / median / max |
+| --- | ---: | ---: | ---: | --- |
+| geth 1.17.12-unstable 189a6185 | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 |
+| reth 2.12.1 329a28b | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 |
+| besu 26.12-develop a11401a | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 |
+| Nethermind 2.4.0-preview 21bb37f3 | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 |
+| erigon 3.10.0-dev 251ceb6c | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 |
+| ethrex 33.0.0 hegota-devnet-0 0972f6ab | 32/32 | 10/10 | 42/42 | 11,654,464 / 11,726,234 / 11,780,122 |
+| Nimbus 0.4.5 26a0bc8a | 32/32 | 10/10 | not measured (no state override) | 11,654,464 / 11,726,234 / 11,780,122 |
+
+- Verifier execution gas comes from the PR 5 meter (eip8141/geth-hegota/devnet_meter.py): an eth_call with a state
+  override places a meter contract that runs GAS, STATICCALL verifier, GAS; execution gas = delta minus 3,015 (3,000
+  cold account access, 15 gas of meter opcodes). On six clients it equals the local go-ethereum and revm value for
+  every case: valid 11,379,440 / 11,451,170 / 11,505,110 (min / median / max), forgeries 11,392,884 to 11,473,604,
+  wrong length 79. Nimbus returns `0x` for calls with a state override, so it has no meter value; its eth_call verdicts
+  and estimates are measured.
+- ethrex and Nimbus estimate exactly the gas the receipts show. geth, reth, besu, Nethermind and erigon all return
+  the same estimate, 93,663 to 94,660 gas (about 0.8%) above it, identical across the five on every case. Not checked
+  further; this fits a binary search that stops within a tolerance rather than at the exact boundary.
+- For the 10 invalid cases the eth_call and eth_estimateGas error answers come back without an `x-erpc-upstream`
+  header, so those two columns rest on the pinning header only; the meter calls (which succeed and return the
+  verifier's verdict 0) carry the header on all 42 cases.
+
+Transactions (devnet, sender the devnet funder, tip 0.1 gwei, base fee 7 wei):
+
+| Case | Tx | Block | Status | gasUsed | Local execution gas (C-123) | gasUsed minus local execution |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| valid-k2-m7 (smallest valid) | 0x6471526ddaecd30cc39480edea232491faf7dad80538f5dbbec101fedadeb83c | 24983 | 1 | 11,654,464 | 11,379,440 | 275,024 |
+| valid-k0-m6 (near median) | 0x3919920f2f584684bf9449c0504e81d57bf347dbaa5b790e12bc2c7db0e69bb6 | 24984 | 1 | 11,726,396 | 11,451,180 | 275,216 |
+| valid-k2-m1 (largest valid) | 0x7fdbed305161f049055780a2381ac4d68f94a03423ddcfdd77e874d78df96f00 | 24985 | 1 | 11,780,122 | 11,505,110 | 275,012 |
+| neg-sig-mid-bit (forgery) | 0xefc234e04b76f8cd1d5055e1809f04d7c030f2c8b8a067cb1ab2c8061479ba7b | 24986 | 0 | 11,713,108 | 11,437,904 | 275,204 |
+| neg-truncated (16,303 bytes) | 0x89dc7fedf52e356acf583a73cabd3d37e03e73f1acabc0273df67c183f4e17d4 | 24987 | 0 | 1,058,392 | 79 | floor binds |
+
+Calldata and intrinsic gas on the devnet. Every receipt equals max(standard + execution, floor) exactly, with
+(go-ethereum hegota-devnet-0 189a6185, IntrinsicGas and FloorDataGas):
+
+- base 15,000 = 12,000 (EIP-2780 TX_BASE_COST) + 3,000 (cold touch of tx.to, no value), not 21,000;
+- standard calldata 4 gas per zero byte, 16 per nonzero byte: 260,012 to 260,216 including the base for these inputs
+  (16,304 bytes, 54 to 71 zero bytes), so 245,012 to 245,216 for the calldata alone;
+- floor (EIP-7976) 15,000 + 64 gas per byte = 1,058,456 for a 16,304 byte input. It binds only when execution is
+  below about 798,000, so for a full verify it never binds; it binds for the wrong-length reject (1,058,392).
+
+Calldata cost from C-125 (pq-measure claude/c-C-125-calldata 3c4c95e, eip8141/calldata/, signature bytes only,
+16,224 bytes, computed): standard 258,576 to 259,032, EIP-7623 floor 646,440 to 647,580, EIP-7976 floor 1,038,336.
+C-125's totals including 21,000 are 11,659,016 / 11,730,998 / 11,785,142 (min / median / max, its own corpus). The
+devnet receipts of this corpus are 11,654,464 / 11,726,396 / 11,780,122; the gap comes from the devnet's 15,000
+base (EIP-2780) against the 21,000 assumed in C-125, plus different signatures (zero byte counts).
+
+Reproduce (devnet, needs the devnet funder key file; the key is never printed): build devnet/signtx (Go, go-ethereum
+v1.17.11, refuses any chain id but 705632405, value is always 0, gas limit at most 30M, max fee at most 2 gwei), then
+`python3 -I devnet/c133_devnet.py probe|calls|send` and `python3 -I devnet/c133_summarize.py`. The send mode stops
+unless the funder's latest nonce equals its pending nonce. Devnet spend for this run: 0.00719 ETH (devnet).
+
 ## Track B baseline: SHAKE sets, Keccak-f[1600] in EVM code (separate table, not to be combined with Track A)
 
 Same method, corpus shape and pins. The `KECCAKF1600` column is C-124's.
@@ -146,7 +221,7 @@ Same method, corpus shape and pins. The `KECCAKF1600` column is C-124's.
   unrolled SHA-512 (shared, loaded machine), and `--no-optimize-yul` hits a solc 0.8.28 internal assertion. The code is
   hand-written Yul, but the legacy code generator still adds stack shuffling, so both baselines are upper bounds on
   what a tuned plain-EVM verifier needs, not lower bounds.
-- Local execution only. No devnet run (optional for Track A in the method); no hegota-devnet-0 deployment.
+- SHA2-192s only on hegota-devnet-0 (see the devnet section); the SHAKE baselines are local only (over the per-transaction execution cap).
 - Repeated once from a clean clone: every gas value identical (runs/repro_check.txt).
 - Not measured: signing cost, mempool admission, aggregation, EIP-8562 protocol verifier pricing, SHAKE-256s/256f.
 
