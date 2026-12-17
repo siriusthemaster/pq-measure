@@ -1,0 +1,25 @@
+SHAKE-192s tuned_noopt case valid-k3-m1: verify gas 1,296,624, permutations 3,108, steps 322,039
+region                                                             gas   share  gas/perm     instr
+verifier body (ADRS, calldata, loops, shake call sites)        478,125  36.87%     153.8   144,674
+KECCAKF1600 opcode charge                                      186,480  14.38%      60.0     3,108
+shake: padding 0x1f / 0x80                                     167,310  12.90%      53.8    57,798
+shake: first block MCOPY (tuned)                               134,794  10.40%      43.4    30,412
+shake: zero 224 B state (CALLDATACOPY, tuned)                   97,344   7.51%      31.3    12,168
+shake: other (loop, entry, exit)                                86,234   6.65%      27.7    31,616
+kf call site in shake                                           55,944   4.31%      18.0    15,540
+xorIn function                                                  45,475   3.51%      14.6    13,891
+kf function (dispatch)                                          43,512   3.36%      14.0    12,432
+xorIn call site in shake                                         1,386   0.11%       0.4       396
+initRC (empty)                                                      20   0.00%       0.0         4
+opcode class                                                       gas   share  gas/perm
+stack (PUSH, DUP, SWAP, POP)                                   516,929  39.87%     166.3
+control (JUMP, JUMPI, JUMPDEST)                                240,055  18.51%      77.2
+KECCAKF1600                                                    186,480  14.38%      60.0
+memory (MLOAD, MSTORE, MSTORE8, MCOPY, CALLDATACOPY)           180,888  13.95%      58.2
+arithmetic and bitwise                                         164,155  12.66%      52.8
+calldata (CALLDATALOAD, CALLDATASIZE)                            8,117   0.63%       2.6
+other                                                                0   0.00%       0.0
+largest memory size during the run: 6,432 bytes
+KECCAKF1600 opcode gas 186,480 = 60 x 3,108 + 0 memory expansion
+per-permutation dispatch around the opcode (call site + kf function): 32.0 gas
+remaining overhead (verify gas - 60 x permutations): 1,110,144 = 357.2 gas per permutation

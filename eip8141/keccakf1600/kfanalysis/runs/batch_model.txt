@@ -1,0 +1,33 @@
+All batched figures are PAPER (computed) for a hypothetical variant; inputs are measured, local.
+
+== SHAKE-128s: 32 valid cases, permutations median 2,189, batched invocations median 220 (runs/batch_depth_SHAKE-128s.txt), tuned_opt200 verify gas median 730,327 (runs/gas_SHAKE-128s.tuned_opt200.txt)
+  inline opcode, dispatch = one PUSH of the offset (3 gas, static from the EVM gas table):
+    N single calls: permutation charge + dispatch, median 137,907
+    batched: 60 x states + (dispatch + 3 for the count operand) per invocation, median 132,660
+    saved before memory layout, median 5,247 = 0.72% of tuned_opt200 verify gas
+  opcode behind a Yul function, dispatch measured 32.0 gas (runs/profile_SHAKE-128s.noopt.txt):
+    N single calls: permutation charge + dispatch, median 201,388
+    batched: 60 x states + (dispatch + 3 for the count operand) per invocation, median 139,040
+    saved before memory layout, median 62,348 = 8.54% of tuned_opt200 verify gas
+  precompile-style call (PAPER): warm STATICCALL 100 (EIP-2929) + 6 argument pushes 18 = 118 gas:
+    N single calls: permutation charge + dispatch, median 389,642
+    batched: 60 x states + (dispatch + 3 for the count operand) per invocation, median 157,960
+    saved before memory layout, median 231,682 = 31.72% of tuned_opt200 verify gas
+  memory for 35 contiguous states (largest WOTS+ round, len = 35) above the current 5,760 B: 7,000 B, expansion 904 gas once per verify (words 180 -> 399)
+  extra per-state layout work a batched verifier needs: each state needs its own ADRS and input copy, the same sponge glue as today (273.6 gas per permutation in tuned_opt200), not removed by batching
+
+== SHAKE-192s: 32 valid cases, permutations median 3,108, batched invocations median 258 (runs/batch_depth_SHAKE-192s.txt), tuned_opt200 verify gas median 1,058,572 (runs/gas_SHAKE-192s.tuned_opt200.txt)
+  inline opcode, dispatch = one PUSH of the offset (3 gas, static from the EVM gas table):
+    N single calls: permutation charge + dispatch, median 195,804
+    batched: 60 x states + (dispatch + 3 for the count operand) per invocation, median 188,028
+    saved before memory layout, median 7,779 = 0.73% of tuned_opt200 verify gas
+  opcode behind a Yul function, dispatch measured 32.0 gas (runs/profile_SHAKE-192s.noopt.txt):
+    N single calls: permutation charge + dispatch, median 285,936
+    batched: 60 x states + (dispatch + 3 for the count operand) per invocation, median 195,510
+    saved before memory layout, median 90,444 = 8.54% of tuned_opt200 verify gas
+  precompile-style call (PAPER): warm STATICCALL 100 (EIP-2929) + 6 argument pushes 18 = 118 gas:
+    N single calls: permutation charge + dispatch, median 553,224
+    batched: 60 x states + (dispatch + 3 for the count operand) per invocation, median 217,698
+    saved before memory layout, median 335,586 = 31.70% of tuned_opt200 verify gas
+  memory for 51 contiguous states (largest WOTS+ round, len = 51) above the current 6,432 B: 10,200 B, expansion 1,407 gas once per verify (words 201 -> 520)
+  extra per-state layout work a batched verifier needs: each state needs its own ADRS and input copy, the same sponge glue as today (280.6 gas per permutation in tuned_opt200), not removed by batching
