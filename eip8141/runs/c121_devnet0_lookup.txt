@@ -1,0 +1,3 @@
+# C-121 eth_getTransactionByHash on hegota-devnet-0 (2026-12-17 18:06 UTC)
+by sighash 0xf293bf31163da7b1bbf1b55af2044e2459162c46bc9ec286f42b29aa89989195 -> null
+by tx hash 0x406f9723ed045d908f2086edf54e42289121b73a5388c153a4620420a999b20c -> found, block 23566, type 0x6

@@ -128,3 +128,7 @@ Two earlier deploy attempts ran out of gas at a 1,500,000 limit (0x6372127a..., 
 - No SLH-DSA frame transaction was included on the live devnet: every public mempool rejects it, and there is no private path to a builder. Block validity with a large limit is shown on the geth client path only (test 1).
 - Only geth's framepool was run locally. The other clients' pools were reached only through the public RPC, one send per client node.
 - The 300k and 2M caps are local edits of one constant, not a shipped configuration.
+
+## Frame transaction base gas (added 17 December 2026)
+
+Base gas and per-frame gas from receipts, local geth hegota-devnet-0 and live hegota-devnet-0, compared with the 9000 base gas line of the Eisblume decision log: BASEGAS-C121.md.

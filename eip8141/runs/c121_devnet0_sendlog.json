@@ -1,0 +1,1633 @@
+{
+ "rpc_chain_id": 705632405,
+ "client": "Nimbus/v0.4.5-26a0bc8a/linux-amd64/Nim-2.2.14",
+ "start": 1797530548.354113,
+ "txs": [
+  {
+   "name": "fund_operator",
+   "expect": "include",
+   "nonce": 160,
+   "hash": "0x0bb00855f249d3af4490ce472d18c8b296e2077513460d256229d616773d04b4",
+   "sighash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x0bb00855f249d3af4490ce472d18c8b296e2077513460d256229d616773d04b4"
+   },
+   "receipt": {
+    "transactionHash": "0x0bb00855f249d3af4490ce472d18c8b296e2077513460d256229d616773d04b4",
+    "transactionIndex": "0x23",
+    "blockHash": "0x4e6ab344950b4dc2c3163ea2e056f5411253e8501d44004b54de5115fb5b1b6e",
+    "blockNumber": "0x5c01",
+    "from": "0xca9e069b0cbdd9243d7a6f759f7a6b56436a3e8b",
+    "to": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "cumulativeGasUsed": "0x69da43",
+    "effectiveGasPrice": "0x3b9aca07",
+    "gasUsed": "0x31f38",
+    "contractAddress": null,
+    "logs": [
+     {
+      "removed": false,
+      "logIndex": "0xb",
+      "transactionIndex": "0x23",
+      "transactionHash": "0x0bb00855f249d3af4490ce472d18c8b296e2077513460d256229d616773d04b4",
+      "blockHash": "0x4e6ab344950b4dc2c3163ea2e056f5411253e8501d44004b54de5115fb5b1b6e",
+      "blockNumber": "0x5c01",
+      "blockTimestamp": "0x6b2423bc",
+      "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+      "data": "0x000000000000000000000000000000000000000000000000002386f26fc10000",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000ca9e069b0cbdd9243d7a6f759f7a6b56436a3e8b",
+       "0x000000000000000000000000e84f356d4de5ddcf996f214e96677fd823456ee8"
+      ]
+     }
+    ],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000008000000000000000000000000000000000000010000000000000000002000000000000000000000000000000000000010000000000000000000008000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000004004000000000002000000000008000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+    "type": "0x2",
+    "status": "0x1"
+   },
+   "summary": {
+    "gasUsed": 204600,
+    "status": 1,
+    "block": 23553,
+    "frameGas": [],
+    "frameStatus": [],
+    "residual": null
+   }
+  },
+  {
+   "name": "deploy_stop",
+   "expect": "include",
+   "nonce": 0,
+   "hash": "0x57e7aea11c260137b17f99a7cf30ad33fc4cce650187e24485eed91d8f36fb6c",
+   "sighash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x57e7aea11c260137b17f99a7cf30ad33fc4cce650187e24485eed91d8f36fb6c"
+   },
+   "receipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x69fca4",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0x57e7aea11c260137b17f99a7cf30ad33fc4cce650187e24485eed91d8f36fb6c",
+    "transactionIndex": "0x23",
+    "blockHash": "0xae2d8bff6af5ae26502d973a25c27cacaa6d8a4ec25644b1ea9bedf01226385f",
+    "blockNumber": "0x5c02",
+    "gasUsed": "0x331a0",
+    "effectiveGasPrice": "0x3b9aca07",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": null,
+    "contractAddress": "0x819a24aac13e801ab4f9e185f0303eeba376d452"
+   },
+   "summary": {
+    "gasUsed": 209312,
+    "status": 1,
+    "block": 23554,
+    "frameGas": [],
+    "frameStatus": [],
+    "residual": null
+   }
+  },
+  {
+   "name": "deploy_p256_192",
+   "expect": "include",
+   "nonce": 1,
+   "hash": "0x3c06e8d263ded58d69252f44e361c504a7b8a388d61aecaeb2ae5df0e8ea137b",
+   "sighash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x3c06e8d263ded58d69252f44e361c504a7b8a388d61aecaeb2ae5df0e8ea137b"
+   },
+   "receipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x7e84c7",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0x3c06e8d263ded58d69252f44e361c504a7b8a388d61aecaeb2ae5df0e8ea137b",
+    "transactionIndex": "0x28",
+    "blockHash": "0x15bb39ed2b87cc3fcec4dd001c50210b2cfb2c018d4c9692551d84e700f99159",
+    "blockNumber": "0x5c03",
+    "gasUsed": "0x48fe8",
+    "effectiveGasPrice": "0x3b9aca07",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": null,
+    "contractAddress": "0x1a6c4146432016e21d060a2cb8d4a62cb95900a4"
+   },
+   "summary": {
+    "gasUsed": 298984,
+    "status": 1,
+    "block": 23555,
+    "frameGas": [],
+    "frameStatus": [],
+    "residual": null
+   }
+  },
+  {
+   "name": "deploy_p256_200",
+   "expect": "include",
+   "nonce": 2,
+   "hash": "0xe384f020223c4f3f562d449fd5d3582e920256b56b753d10be19112ff041cd22",
+   "sighash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xe384f020223c4f3f562d449fd5d3582e920256b56b753d10be19112ff041cd22"
+   },
+   "receipt": {
+    "transactionHash": "0xe384f020223c4f3f562d449fd5d3582e920256b56b753d10be19112ff041cd22",
+    "transactionIndex": "0x22",
+    "blockHash": "0x43cd09af46e791380d9df3dc5267af5275eddbde2e10b757098dd5b13935c0ee",
+    "blockNumber": "0x5c04",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": null,
+    "cumulativeGasUsed": "0x6a9593",
+    "effectiveGasPrice": "0x3b9aca07",
+    "gasUsed": "0x48fe8",
+    "contractAddress": "0x0eebeb8e7bbb10f3640351658d1937854f72a0ae",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "type": "0x2",
+    "status": "0x1"
+   },
+   "summary": {
+    "gasUsed": 298984,
+    "status": 1,
+    "block": 23556,
+    "frameGas": [],
+    "frameStatus": [],
+    "residual": null
+   }
+  },
+  {
+   "name": "legacy_1559_transfer_1wei_existing_eoa",
+   "expect": "include",
+   "nonce": 3,
+   "hash": "0x6b8a5d9b867ba5622848189f7db0893840e7f6a2ede540e4b8b0b515b81d3fcd",
+   "sighash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x6b8a5d9b867ba5622848189f7db0893840e7f6a2ede540e4b8b0b515b81d3fcd"
+   },
+   "receipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x683d6c",
+    "logs": [
+     {
+      "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000e84f356d4de5ddcf996f214e96677fd823456ee8",
+       "0x000000000000000000000000ca9e069b0cbdd9243d7a6f759f7a6b56436a3e8b"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "blockHash": "0x221654b8d6d60c8b3153a8d3adc4859812fb69f5a81ec4c4be7a6f251a75f4c4",
+      "blockNumber": "0x5c05",
+      "blockTimestamp": "0x6b2423ec",
+      "transactionHash": "0x6b8a5d9b867ba5622848189f7db0893840e7f6a2ede540e4b8b0b515b81d3fcd",
+      "transactionIndex": "0x26",
+      "logIndex": "0xc",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000008000000000000000000000000000000000000010000000000000000002000000000000000000000000000000000000010000000000000000000008000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000004004000000000002000000000008000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0x6b8a5d9b867ba5622848189f7db0893840e7f6a2ede540e4b8b0b515b81d3fcd",
+    "transactionIndex": "0x26",
+    "blockHash": "0x221654b8d6d60c8b3153a8d3adc4859812fb69f5a81ec4c4be7a6f251a75f4c4",
+    "blockNumber": "0x5c05",
+    "gasUsed": "0x5208",
+    "effectiveGasPrice": "0x3b9aca07",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": "0xca9e069b0cbdd9243d7a6f759f7a6b56436a3e8b",
+    "contractAddress": null
+   },
+   "summary": {
+    "gasUsed": 21000,
+    "status": 1,
+    "block": 23557,
+    "frameGas": [],
+    "frameStatus": [],
+    "residual": null
+   }
+  },
+  {
+   "name": "frame_secp_protocol_highs",
+   "expect": "reject",
+   "nonce": 4,
+   "hash": "0xb09a6e0fedb29b690424c741542ce406cbd556887cc2f15927416289ecf5044e",
+   "sighash": "0xc0b9a62b2017a2df80e607815db96bbad82ea1db3740ad84da31ae1924dbd8ea",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xb09a6e0fedb29b690424c741542ce406cbd556887cc2f15927416289ecf5044e"
+   },
+   "receipt_after_24s": null,
+   "by_hash_after_24s": null
+  },
+  {
+   "name": "frame_min_proof_verify",
+   "expect": "include",
+   "nonce": 4,
+   "hash": "0xa539853ec0ffdff367f81a13f2cc6b1b8605811c09e8870844d20475d2a3917f",
+   "sighash": "0xc0b9a62b2017a2df80e607815db96bbad82ea1db3740ad84da31ae1924dbd8ea",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xa539853ec0ffdff367f81a13f2cc6b1b8605811c09e8870844d20475d2a3917f"
+   },
+   "receipt": {
+    "type": "0x6",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x489a12",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     }
+    ],
+    "transactionHash": "0xa539853ec0ffdff367f81a13f2cc6b1b8605811c09e8870844d20475d2a3917f",
+    "transactionIndex": "0x1c",
+    "blockHash": "0x353c0bc3a7fe79661e9b164ad3c0e463802e444313a7aea12648f00ae46a4ac6",
+    "blockNumber": "0x5c08",
+    "gasUsed": "0x5a20",
+    "effectiveGasPrice": "0x3b9aca07",
+    "blobGasUsed": "0x0",
+    "blobGasPrice": "0x1",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "contractAddress": null
+   },
+   "summary": {
+    "gasUsed": 23072,
+    "status": 1,
+    "block": 23560,
+    "frameGas": [
+     3100,
+     100
+    ],
+    "frameStatus": [
+     1,
+     1
+    ],
+    "residual": 19872
+   }
+  },
+  {
+   "name": "frame_noop_k1",
+   "expect": "include",
+   "nonce": 5,
+   "hash": "0x4fbe04e027562bff1432c57d5814433459955378afbc76a00fb7b9e7f7ea7e21",
+   "sighash": "0xe538dcd51baa1d6aebd9f513568cfc0e125261128f42ed22aa6dbce0b833a912",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x4fbe04e027562bff1432c57d5814433459955378afbc76a00fb7b9e7f7ea7e21"
+   },
+   "receipt": {
+    "type": "0x6",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x9a9fd8",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0xbb8",
+      "executionGasUsed": "0xbb8",
+      "stateGasUsed": "0x0",
+      "logs": []
+     }
+    ],
+    "transactionHash": "0x4fbe04e027562bff1432c57d5814433459955378afbc76a00fb7b9e7f7ea7e21",
+    "transactionIndex": "0x2b",
+    "blockHash": "0xff007b4fcf325e28a69730fec7917e3da55c909192d19aec3dd93e90f6e4cca8",
+    "blockNumber": "0x5c09",
+    "gasUsed": "0x61e0",
+    "effectiveGasPrice": "0x3b9aca07",
+    "blobGasUsed": "0x0",
+    "blobGasPrice": "0x1",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "contractAddress": null
+   },
+   "summary": {
+    "gasUsed": 25056,
+    "status": 1,
+    "block": 23561,
+    "frameGas": [
+     3100,
+     100,
+     3000
+    ],
+    "frameStatus": [
+     1,
+     1,
+     1
+    ],
+    "residual": 18856
+   }
+  },
+  {
+   "name": "frame_noop_k2",
+   "expect": "include",
+   "nonce": 6,
+   "hash": "0x1c99791909e2159842dd12af13aae9be84335d278d66b7e35448860cb935ab76",
+   "sighash": "0x128072693ff5cc2bb0b1ef505961cded79cb4492f6409d787e47bac9f242b1de",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x1c99791909e2159842dd12af13aae9be84335d278d66b7e35448860cb935ab76"
+   },
+   "receipt": {
+    "type": "0x6",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x6d8604",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0xbb8",
+      "executionGasUsed": "0xbb8",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     }
+    ],
+    "transactionHash": "0x1c99791909e2159842dd12af13aae9be84335d278d66b7e35448860cb935ab76",
+    "transactionIndex": "0x26",
+    "blockHash": "0x72e7ec4a9ff9552c6016ff194fd5f89b77d96f65c01d253f8607a9aa3c531f3f",
+    "blockNumber": "0x5c0a",
+    "gasUsed": "0x69a0",
+    "effectiveGasPrice": "0x3b9aca07",
+    "blobGasUsed": "0x0",
+    "blobGasPrice": "0x1",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "contractAddress": null
+   },
+   "summary": {
+    "gasUsed": 27040,
+    "status": 1,
+    "block": 23562,
+    "frameGas": [
+     3100,
+     100,
+     3000,
+     100
+    ],
+    "frameStatus": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "residual": 20740
+   }
+  },
+  {
+   "name": "frame_noop_k3",
+   "expect": "include",
+   "nonce": 7,
+   "hash": "0x3922a5e0bb25e4d502e776dfe71f13fad7617563da1c5ae30f2b839b2a9f1c68",
+   "sighash": "0x6f1b3adbf1a440ece7cc02515db9d86bcdfc03f7c2c4ddc1428f657d066d7e03",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x3922a5e0bb25e4d502e776dfe71f13fad7617563da1c5ae30f2b839b2a9f1c68"
+   },
+   "receipt": {
+    "type": "0x6",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x62b5eb",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0xbb8",
+      "executionGasUsed": "0xbb8",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     }
+    ],
+    "transactionHash": "0x3922a5e0bb25e4d502e776dfe71f13fad7617563da1c5ae30f2b839b2a9f1c68",
+    "transactionIndex": "0x21",
+    "blockHash": "0x81974e79a0ae190a1cb0f0c3a0783ea551982c3cee84dfae0f11617d1af43420",
+    "blockNumber": "0x5c0b",
+    "gasUsed": "0x7160",
+    "effectiveGasPrice": "0x3b9aca07",
+    "blobGasUsed": "0x0",
+    "blobGasPrice": "0x1",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "contractAddress": null
+   },
+   "summary": {
+    "gasUsed": 29024,
+    "status": 1,
+    "block": 23563,
+    "frameGas": [
+     3100,
+     100,
+     3000,
+     100,
+     100
+    ],
+    "frameStatus": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "residual": 22624
+   }
+  },
+  {
+   "name": "frame_noop_k4",
+   "expect": "include",
+   "nonce": 8,
+   "hash": "0x8482843a43eb3849979b2847dc4689a46f5c5b2da7311df0fa5b319a51019d73",
+   "sighash": "0x98edd92ac98f3906b1e946c9e590c0dd339dad12fb378d7bd4dbc43039e569a5",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x8482843a43eb3849979b2847dc4689a46f5c5b2da7311df0fa5b319a51019d73"
+   },
+   "receipt": {
+    "transactionHash": "0x8482843a43eb3849979b2847dc4689a46f5c5b2da7311df0fa5b319a51019d73",
+    "transactionIndex": "0x1e",
+    "blockHash": "0x01650c5c2fcadb0f85bfe170b8c6cd1d6c3aa4262a3c094dff561af1dd9299fc",
+    "blockNumber": "0x5c0c",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": null,
+    "cumulativeGasUsed": "0x5b920c",
+    "effectiveGasPrice": "0x3b9aca07",
+    "gasUsed": "0x7920",
+    "contractAddress": null,
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "type": "0x6",
+    "status": "0x1",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0xbb8",
+      "executionGasUsed": "0xbb8",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     }
+    ]
+   },
+   "summary": {
+    "gasUsed": 31008,
+    "status": 1,
+    "block": 23564,
+    "frameGas": [
+     3100,
+     100,
+     3000,
+     100,
+     100,
+     100
+    ],
+    "frameStatus": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "residual": 24508
+   }
+  },
+  {
+   "name": "frame_transfer_1wei_existing_eoa",
+   "expect": "include",
+   "nonce": 9,
+   "hash": "0x4cda886d02e63a5b31a2168f2879cd928cfde38a984e9e9d7af0c857b48102f0",
+   "sighash": "0xdfb0610f80e36bb90a49b5121208f46605dcbce2ded68d3a6c319194079e908d",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x4cda886d02e63a5b31a2168f2879cd928cfde38a984e9e9d7af0c857b48102f0"
+   },
+   "receipt": {
+    "transactionHash": "0x4cda886d02e63a5b31a2168f2879cd928cfde38a984e9e9d7af0c857b48102f0",
+    "transactionIndex": "0x26",
+    "blockHash": "0xe9c4e751f6cb9c7704f8432494cd595733551ea54f53abca8b532f13a8b77ac3",
+    "blockNumber": "0x5c0d",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": null,
+    "cumulativeGasUsed": "0x769f84",
+    "effectiveGasPrice": "0x3b9aca07",
+    "gasUsed": "0x6a19",
+    "contractAddress": null,
+    "logs": [
+     {
+      "removed": false,
+      "logIndex": "0xb",
+      "transactionIndex": "0x26",
+      "transactionHash": "0x4cda886d02e63a5b31a2168f2879cd928cfde38a984e9e9d7af0c857b48102f0",
+      "blockHash": "0xe9c4e751f6cb9c7704f8432494cd595733551ea54f53abca8b532f13a8b77ac3",
+      "blockNumber": "0x5c0d",
+      "blockTimestamp": "0x6b24244c",
+      "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000e84f356d4de5ddcf996f214e96677fd823456ee8",
+       "0x000000000000000000000000ca9e069b0cbdd9243d7a6f759f7a6b56436a3e8b"
+      ]
+     }
+    ],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000008000000000000000000000000000000000000010000000000000000002000000000000000000000000000000000000010000000000000000000008000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000004004000000000002000000000008000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+    "type": "0x6",
+    "status": "0x1",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0xbb8",
+      "executionGasUsed": "0xbb8",
+      "stateGasUsed": "0x0",
+      "logs": [
+       {
+        "removed": false,
+        "logIndex": "0xb",
+        "transactionIndex": "0x26",
+        "transactionHash": "0x4cda886d02e63a5b31a2168f2879cd928cfde38a984e9e9d7af0c857b48102f0",
+        "blockHash": "0xe9c4e751f6cb9c7704f8432494cd595733551ea54f53abca8b532f13a8b77ac3",
+        "blockNumber": "0x5c0d",
+        "blockTimestamp": "0x6b24244c",
+        "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "topics": [
+         "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+         "0x000000000000000000000000e84f356d4de5ddcf996f214e96677fd823456ee8",
+         "0x000000000000000000000000ca9e069b0cbdd9243d7a6f759f7a6b56436a3e8b"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "summary": {
+    "gasUsed": 27161,
+    "status": 1,
+    "block": 23565,
+    "frameGas": [
+     3100,
+     100,
+     3000
+    ],
+    "frameStatus": [
+     1,
+     1,
+     1
+    ],
+    "residual": 20961
+   }
+  },
+  {
+   "name": "frame_p256_sighash32",
+   "expect": "include",
+   "nonce": 10,
+   "hash": "0x406f9723ed045d908f2086edf54e42289121b73a5388c153a4620420a999b20c",
+   "sighash": "0xf293bf31163da7b1bbf1b55af2044e2459162c46bc9ec286f42b29aa89989195",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x406f9723ed045d908f2086edf54e42289121b73a5388c153a4620420a999b20c"
+   },
+   "receipt": {
+    "transactionHash": "0x406f9723ed045d908f2086edf54e42289121b73a5388c153a4620420a999b20c",
+    "transactionIndex": "0x22",
+    "blockHash": "0xa44cc1314f3f534e207b696314a5f7926b689f0210e83d2886393a3327fd9732",
+    "blockNumber": "0x5c0e",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": null,
+    "cumulativeGasUsed": "0x6d5a38",
+    "effectiveGasPrice": "0x3b9aca07",
+    "gasUsed": "0xad24",
+    "contractAddress": null,
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "type": "0x6",
+    "status": "0x1",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x4e20",
+      "executionGasUsed": "0x4e20",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0xbb8",
+      "executionGasUsed": "0xbb8",
+      "stateGasUsed": "0x0",
+      "logs": []
+     }
+    ]
+   },
+   "summary": {
+    "gasUsed": 44324,
+    "status": 1,
+    "block": 23566,
+    "frameGas": [
+     3100,
+     20000,
+     100,
+     3000
+    ],
+    "frameStatus": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "residual": 18124
+   }
+  },
+  {
+   "name": "frame_p256_sighash32_malleated_twin",
+   "expect": "after",
+   "nonce": 10,
+   "hash": "0xaea6adfd32fff41bbd9df727e907ea2b0270fa0e019e16ca204d769b08f111d8",
+   "sighash": "0xf293bf31163da7b1bbf1b55af2044e2459162c46bc9ec286f42b29aa89989195",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32603,
+     "message": "nonce too low",
+     "data": {
+      "code": "ErrUpstreamsExhausted",
+      "message": "all upstream attempts failed (23 upstream server errors)",
+      "details": {
+       "method": "eth_sendRawTransaction"
+      },
+      "cause": [
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bedf5",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Nonce for account too low",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "86",
+            "server": "nginx/1.31.11",
+            "date": "Thu, 17 Dec 2026 18:05:15 GMT"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=7c186",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:16 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4de87",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: validation prefix execution failed",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:17 GMT",
+            "content-length": "127",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=8e426",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "headers": {
+            "content-length": "135",
+            "server": "nginx/1.31.11",
+            "date": "Thu, 17 Dec 2026 18:05:18 GMT",
+            "content-type": "application/json"
+           },
+           "data": "txErrorNonceTooSmall",
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=bc1f0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:18 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=9a12e",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "135",
+            "date": "Thu, 17 Dec 2026 18:05:15 GMT"
+           },
+           "data": "txErrorNonceTooSmall",
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=2d8be",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: validation prefix execution failed",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "127",
+            "server": "nginx/1.31.11",
+            "date": "Thu, 17 Dec 2026 18:05:15 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=5e0a0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "nonce too low",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:15 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "74"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io#redacted=4570b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Frame transaction violates the transaction pool policy (the verifier of proof frame 1 is not a protocol verifier)",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Thu, 17 Dec 2026 18:05:15 GMT",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=aa43b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "nonce too low: address 0xe84f356D4dE5ddcF996F214e96677FD823456ee8, tx: 10 state: 11",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:16 GMT",
+            "content-type": "application/json",
+            "content-length": "169",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io#redacted=fec8b",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "nonce too low: address 0xe84f356D4dE5ddcF996F214e96677FD823456ee8, tx: 10 state: 11",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "169",
+            "server": "nginx/1.31.11",
+            "date": "Thu, 17 Dec 2026 18:05:16 GMT"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b1892",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "`eth_sendRawTransaction` raised an exception",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-type": "application/json",
+            "content-length": "135",
+            "server": "nginx/1.31.11",
+            "date": "Thu, 17 Dec 2026 18:05:17 GMT"
+           },
+           "data": "txErrorNonceTooSmall",
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d4430",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "STALE: nonce too low",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "82",
+            "server": "nginx/1.31.11",
+            "date": "Thu, 17 Dec 2026 18:05:15 GMT",
+            "content-type": "application/json"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=523e7",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Nonce for account too low",
+          "details": {
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "content-length": "86",
+            "date": "Thu, 17 Dec 2026 18:05:17 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11"
+           },
+           "data": null
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=c2b12",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "nonce too low",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "content-length": "74",
+            "date": "Thu, 17 Dec 2026 18:05:17 GMT"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=e7a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "nonce too low: address 0xe84f356D4dE5ddcF996F214e96677FD823456ee8, tx: 10 state: 11",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:17 GMT",
+            "content-length": "169",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=70a76",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "STALE: nonce too low",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:17 GMT",
+            "content-type": "application/json",
+            "server": "nginx/1.31.11",
+            "content-length": "82"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=d3593",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "nonce too low: address 0xe84f356D4dE5ddcF996F214e96677FD823456ee8, tx: 10 state: 11",
+          "details": {
+           "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json",
+            "date": "Thu, 17 Dec 2026 18:05:18 GMT",
+            "content-length": "169"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=0645c",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "EIP-8141 public mempool policy: validation prefix execution failed",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:15 GMT",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8",
+            "content-length": "127"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io#redacted=b2c49",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "nonce too low: address 0xe84f356D4dE5ddcF996F214e96677FD823456ee8, tx: 10 state: 11",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:15 GMT",
+            "content-type": "application/json",
+            "content-length": "169",
+            "server": "nginx/1.31.11"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io#redacted=1fa3f",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "Nonce for account too low",
+          "details": {
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "server": "nginx/1.31.11",
+            "date": "Thu, 17 Dec 2026 18:05:16 GMT",
+            "content-type": "application/json",
+            "content-length": "86"
+           }
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io#redacted=47457",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "STALE: nonce too low",
+          "details": {
+           "normalizedCode": -32603,
+           "statusCode": 200,
+           "headers": {
+            "date": "Thu, 17 Dec 2026 18:05:16 GMT",
+            "content-length": "82",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000
+          }
+         }
+        }
+       },
+       {
+        "code": "ErrUpstreamRequest",
+        "message": "failed to make request to upstream",
+        "details": {
+         "upstreamId": "https://rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io#redacted=ceed0",
+         "method": "eth_sendRawTransaction"
+        },
+        "cause": {
+         "code": "ErrEndpointServerSideException",
+         "message": "an internal error on remote endpoint",
+         "cause": {
+          "code": "ErrJsonRpcExceptionInternal",
+          "message": "nonce too low",
+          "details": {
+           "statusCode": 200,
+           "headers": {
+            "content-length": "74",
+            "date": "Thu, 17 Dec 2026 18:05:16 GMT",
+            "server": "nginx/1.31.11",
+            "content-type": "application/json"
+           },
+           "data": null,
+           "originalCode": -32000,
+           "normalizedCode": -32603
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "receipt_after_24s": null,
+   "by_hash_after_24s": null
+  },
+  {
+   "name": "frame_p256_sighash40_proxy",
+   "expect": "include",
+   "nonce": 11,
+   "hash": "0xec9bed56dd52e478f86ea32f216de8a01828f3f0904a2616214de49df22510af",
+   "sighash": "0x8753e45cdd4e8a339867fdca61a789c7d9807805c9e20b6c15137eda3de94f26",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xec9bed56dd52e478f86ea32f216de8a01828f3f0904a2616214de49df22510af"
+   },
+   "receipt": {
+    "type": "0x6",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x74f3e8",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x4e20",
+      "executionGasUsed": "0x4e20",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0xbb8",
+      "executionGasUsed": "0xbb8",
+      "stateGasUsed": "0x0",
+      "logs": []
+     }
+    ],
+    "transactionHash": "0xec9bed56dd52e478f86ea32f216de8a01828f3f0904a2616214de49df22510af",
+    "transactionIndex": "0x29",
+    "blockHash": "0xe354aec7ab42eb501d8135d428ca342f79d77e120a8b4d718d6c52850f3c0ab7",
+    "blockNumber": "0x5c11",
+    "gasUsed": "0xada4",
+    "effectiveGasPrice": "0x3b9aca07",
+    "blobGasUsed": "0x0",
+    "blobGasPrice": "0x1",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "contractAddress": null
+   },
+   "summary": {
+    "gasUsed": 44452,
+    "status": 1,
+    "block": 23569,
+    "frameGas": [
+     3100,
+     20000,
+     100,
+     3000
+    ],
+    "frameStatus": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "residual": 18252
+   }
+  },
+  {
+   "name": "frame_p256_malleated_highs",
+   "expect": "include",
+   "nonce": 12,
+   "hash": "0x867de8851c52d6c27fbd1877959ce9c72ace0ae787631e8814ff25ea9228bce7",
+   "sighash": "0x7b300ef9c088646c9dd2d928a23a3f58bce6937ada8f7bcb678bb9f2de564ea8",
+   "send_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x867de8851c52d6c27fbd1877959ce9c72ace0ae787631e8814ff25ea9228bce7"
+   },
+   "receipt": {
+    "type": "0x6",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x67782f",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "payer": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "frameReceipts": [
+     {
+      "status": "0x1",
+      "gasUsed": "0xc1c",
+      "executionGasUsed": "0xc1c",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x4e20",
+      "executionGasUsed": "0x4e20",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0x64",
+      "executionGasUsed": "0x64",
+      "stateGasUsed": "0x0",
+      "logs": []
+     },
+     {
+      "status": "0x1",
+      "gasUsed": "0xbb8",
+      "executionGasUsed": "0xbb8",
+      "stateGasUsed": "0x0",
+      "logs": []
+     }
+    ],
+    "transactionHash": "0x867de8851c52d6c27fbd1877959ce9c72ace0ae787631e8814ff25ea9228bce7",
+    "transactionIndex": "0x23",
+    "blockHash": "0xb5b84fe254c69397eb27b211ec9df17232057cd64ce8088ef743a0168e4a8154",
+    "blockNumber": "0x5c12",
+    "gasUsed": "0xad24",
+    "effectiveGasPrice": "0x3b9aca07",
+    "blobGasUsed": "0x0",
+    "blobGasPrice": "0x1",
+    "from": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "to": "0xe84f356d4de5ddcf996f214e96677fd823456ee8",
+    "contractAddress": null
+   },
+   "summary": {
+    "gasUsed": 44324,
+    "status": 1,
+    "block": 23570,
+    "frameGas": [
+     3100,
+     20000,
+     100,
+     3000
+    ],
+    "frameStatus": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "residual": 18124
+   }
+  }
+ ],
+ "end": 1797530762.710521
+}
