@@ -30,7 +30,16 @@ PARAMS = {
     "SLH-DSA-SHAKE-192f": (24, 66, 22, 3, 8, 33, 4, 42),
     "SLH-DSA-SHAKE-256s": (32, 64, 8, 8, 14, 22, 4, 47),
     "SLH-DSA-SHAKE-256f": (32, 68, 17, 4, 9, 35, 4, 49),
+    # NIST SP 800-230 ipd (April 2026) Table 1, limited to 2^24 signatures per key (added for C-143).
+    # Same values in pycryptodome v4.8.0 lib/Crypto/PublicKey/SLHDSA.py and usnistgov/ACVP-Server AttributesHelper.cs.
+    "SLH-DSA-SHAKE-128-24": (16, 22, 1, 22, 24, 6, 2, 21),
 }
+
+
+def len2_of(n, lgw):
+    """FIPS 205 Equation 5.3: len2 = floor(log2(len1 (w - 1)) / lg_w) + 1. 3 for lg_w 4; 4 for 128-24 (lg_w 2)."""
+    len1 = (8 * n + lgw - 1) // lgw
+    return ((len1 * ((1 << lgw) - 1)).bit_length() - 1) // lgw + 1
 
 
 def perms(in_len, out_len):
@@ -106,7 +115,7 @@ class Verifier:
         self.n, self.h, self.d, self.hp, self.a, self.k, self.lgw, self.m = PARAMS[name]
         self.w = 1 << self.lgw
         self.len1 = (8 * self.n + self.lgw - 1) // self.lgw
-        self.len2 = 3  # floor(log2(len1 (w - 1)) / lg_w) + 1 for every set here
+        self.len2 = len2_of(self.n, self.lgw)
         self.len = self.len1 + self.len2
         self.c = ctr
 
@@ -226,15 +235,16 @@ def worst_case(name):
     n, h, d, hp, a, k, lgw, m = PARAMS[name]
     w = 1 << lgw
     len1 = (8 * n + lgw - 1) // lgw
+    l2 = len2_of(n, lgw)
     W = 0
     for s in range(0, len1 * (w - 1) + 1):  # s = sum of message digits
-        csum = (len1 * (w - 1) - s) << ((8 - (3 * lgw) % 8) % 8)
-        cd = base_2b(csum.to_bytes((3 * lgw + 7) // 8, "big"), lgw, 3)
+        csum = (len1 * (w - 1) - s) << ((8 - (l2 * lgw) % 8) % 8)
+        cd = base_2b(csum.to_bytes((l2 * lgw + 7) // 8, "big"), lgw, l2)
         W = max(W, (len1 * (w - 1) - s) + sum(w - 1 - x for x in cd))
     f = (k + d * W) * perms(2 * n + 32, n)
     hh = (k * a + d * hp) * perms(3 * n + 32, n)
-    t = perms(n + 32 + k * n, n) + d * perms(n + 32 + (len1 + 3) * n, n)
-    return {"F": f, "H": hh, "T": t, "W": W, "T_k": perms(n + 32 + k * n, n), "T_len": perms(n + 32 + (len1 + 3) * n, n)}
+    t = perms(n + 32 + k * n, n) + d * perms(n + 32 + (len1 + l2) * n, n)
+    return {"F": f, "H": hh, "T": t, "W": W, "T_k": perms(n + 32 + k * n, n), "T_len": perms(n + 32 + (len1 + l2) * n, n)}
 
 
 def main():
