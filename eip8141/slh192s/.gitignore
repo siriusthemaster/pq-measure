@@ -1,0 +1,11 @@
+out/
+cache/
+lib/
+.glaux/
+.geth/
+.evm
+.runtime.hex
+.case.hex
+.genesis.json
+out-osaka/
+__pycache__/
