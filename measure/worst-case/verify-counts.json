@@ -1,0 +1,34 @@
+{
+  "version": "slhdsa-count-verify/v1",
+  "set": "SLH-DSA-SHA2-128s",
+  "verifier": "measure/worst-case/count-verify.ts, FIPS 205 with counters; accept/reject checked against noble-pq (@noble/post-quantum 0.5.4) slh_dsa_sha2_128s.verify on every case",
+  "convention": "calls of F, H, T_l, plus 2 for H_msg (inner SHA-256 and one MGF1 block)",
+  "agreeWithNoble": "1016/1016",
+  "perLayerStepsMatchCeilingModel": true,
+  "maxLayerStepsSeen": 375,
+  "allZeroLayerMessage": {
+    "C": 480,
+    "chainSteps": 510,
+    "tLen": 1
+  },
+  "rows": {
+    "validSignatures": {
+      "n": 8,
+      "min": 2055,
+      "median": 2115,
+      "max": 2220
+    },
+    "bitFlipTopLayerWots": {
+      "n": 8,
+      "min": 2055,
+      "median": 2115,
+      "max": 2220
+    },
+    "randomBytesSignatures": {
+      "n": 1000,
+      "min": 1905,
+      "median": 2130,
+      "max": 2370
+    }
+  }
+}
