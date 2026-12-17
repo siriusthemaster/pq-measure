@@ -10,6 +10,7 @@ Track B of `research/slhdsa-12961-method.md`. Board row C-124, 17 December 2026,
 | Phase 2: C-123 SHAKE-128s and SHAKE-192s verifiers, plain EVM versus KECCAKF1600, gas per verify | done, 32 signatures per set, exact boundaries, see `kfport/` and below |
 | Permutations per verify | counted by the client (C-123 corpus) and by a separate reference verifier (own corpus), see below |
 | 128-24 set | not measured: no sourced parameter set and no signer (see below) |
+| C-132 follow-up: 60 x permutations plus overhead, optimized and tuned builds, SHA2-128s comparison, single-state vs batched | see `kfanalysis/README.md` |
 
 ## Client patch
 
