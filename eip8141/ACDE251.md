@@ -33,7 +33,7 @@ otherwise.
 | SHA2-128-24, same, optimizer runs 200 | 138,350 / 142,910 / 147,185 | local | 271,944 / 273,992 / 273,992 (same) | computed | `eip8141/sha2_128_24/evm/runs/summary_c152.txt` |
 | SHA2-128-24, C-155 tuned call staging, optimizer off | 94,078 / 97,825.5 / 101,305 (20 of 20 under the cap) | local | 271,944 / 273,992 / 273,992 (EIP-7976 floor binds in all 20) | computed | `eip8141/sha2_128_24/evm/runs/summary_c155.txt` |
 | SHA2-128-24, C-155 tuned call staging, optimizer runs 200 | 91,923 / 95,658 / 99,115 (20 of 20 under the cap) | local | 271,944 / 273,992 / 273,992 (same) | computed | `eip8141/sha2_128_24/evm/runs/summary_c155.txt` |
-| SHA2-128s through the C-155 tuned body, optimizer off (cross check, C-123 corpus) | 584,445 / 625,608 / 668,243 | local | | | `eip8141/sha2_128_24/evm/runs/check_128s.txt` |
+| SHA2-128s through the C-155 tuned body, optimizer off (cross check, PR 5 corpus `eip8141/cases8141.txt`, go-ethereum `evm`) | 584,445 / 625,608 / 668,243 | local | | | `eip8141/sha2_128_24/evm/runs/check_128s.txt` |
 
 ### Table B. SHAKE sets, plain EVM against KECCAKF1600 (60 gas, local go-ethereum patch only)
 
