@@ -9,7 +9,7 @@ Track B of `research/slhdsa-12961-method.md`. Board row C-124, 17 December 2026,
 | Phase 1: KECCAKF1600 in a local client, every PR 12961 test case | done, all pass, see `vectors.md` |
 | Phase 2: C-123 SHAKE-128s and SHAKE-192s verifiers, plain EVM versus KECCAKF1600, gas per verify | done, 32 signatures per set, exact boundaries, see `kfport/` and below |
 | Permutations per verify | counted by the client (C-123 corpus) and by a separate reference verifier (own corpus), see below |
-| 128-24 set | SLH-DSA-SHAKE-128-24 permutations per verify counted (C-143, `shake128_24/`, see below). No EVM verifier was built for it, so it has no gas column |
+| 128-24 set | permutations per verify counted (C-143, `shake128_24/`); EVM verifiers built and gas measured on both sides (C-150, `shake128_24/evm/`, see below) |
 | C-132 follow-up: 60 x permutations plus overhead, optimized and tuned builds, SHA2-128s comparison, single-state vs batched | see `kfanalysis/README.md` |
 
 ## Client patch
@@ -30,7 +30,7 @@ Track B of `research/slhdsa-12961-method.md`. Board row C-124, 17 December 2026,
 | --- | ---: | ---: | --- | --- | --- | --- | --- |
 | SLH-DSA-SHAKE-128s | 7,856 | 32 | 116,434,536 / 129,758,036 / 135,975,816 | 2,306,280 / 2,555,030 / 2,671,260 | 114,128,256 / 127,203,006 / 133,304,556 | 50.49 / 50.78 / 50.90 | 1,964 / 2,189 / 2,294 |
 | SLH-DSA-SHAKE-192s | 16,224 | 32 | 174,916,882 / 184,714,737 / 192,731,032 | 3,898,936 / 4,108,641 / 4,280,086 | 171,017,946 / 180,606,096 / 188,450,946 | 44.86 / 44.96 / 45.03 | 2,943 / 3,108 / 3,243 |
-| SLH-DSA-SHAKE-128-24 (SP 800-230 ipd, ACDE 251) | 3,856 | 0 in EVM | not measured yet (no EVM verifier built) | not measured yet | not measured yet | not measured yet | 274 / 289 / 304 (reference verifier, 20 valid signatures, see 128-24 section) |
+| SLH-DSA-SHAKE-128-24 (SP 800-230 ipd, ACDE 251), C-150 straight port (`shake128_24/evm/`, strict Yul, optimizer off) | 3,856 | 20 (16 NIST ACVP, 4 pycryptodome) | 16,670,458 / 17,579,612 / 18,488,387 | 372,437 / 389,191 / 406,016 | 16,298,021 / 17,190,461 / 18,082,491 | 44.75 / 45.17 / 45.55 | 274 / 289 / 304 |
 | SLH-DSA-SHA2-192s (Track A) | 16,224 | 32 | 11,379,440 / 11,451,170 / 11,505,110 (C-123) | does not apply | n/a | n/a | 0 |
 
 Rejects: baseline 79 to 134,199,335 (128s) and 79 to 192,731,031 (192s) execution gas; keccak-f 79 to 2,638,079 and 79 to 4,280,085.
@@ -97,7 +97,7 @@ Permutations per verify (measured, local, reference verifier, pure SLH-DSA, empt
 
 - Against SHAKE-128s (median 2,189 on the C-123 corpus), 128-24 needs about 7.6 times fewer permutations per verify. It has one hypertree layer instead of 7, and every F and H call fits one Keccak-f block: 64 and 80 bytes against a rate of 136.
 - T is 2 calls: the FORS root costs 2 permutations and the WOTS+ public key costs 9.
-- No EVM verifier exists for this set, so the baseline and KECCAKF1600 gas columns read not measured yet.
+- C-150 built the EVM verifiers for this set and measured gas on both sides, including the C-132 tuned build (KECCAKF1600 median 132,687): see `shake128_24/evm/README.md`.
 - Signing is slow, because every key generation and every signature rebuilds the 2^22-leaf tree (d = 1). Under load it took 7 to 17 minutes per step (`shake128_24/runs/make_corpus.log`). That is why the own corpus has 4 signatures.
 
 Files in `shake128_24/`:
@@ -110,6 +110,7 @@ Files in `shake128_24/`:
 | `make_corpus_128_24.py` | KAT plus seeded corpus |
 | `corpus/` | the 4 signatures and `perm_counts.json` |
 | `run.sh` | runs the counts in seconds; `SIGN=1` also re-signs, which takes about an hour |
+| `evm/` | C-150: baseline and KECCAKF1600 verifiers (straight port and C-132 tuned), gas per verify, calldata |
 
 ## Files
 

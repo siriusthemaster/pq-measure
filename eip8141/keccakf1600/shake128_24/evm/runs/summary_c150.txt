@@ -1,0 +1,35 @@
+== SLH-DSA-SHAKE-128-24 (NIST SP 800-230 ipd), local patched go-ethereum evm (C-124 patch), Prague + EIP-8563
+cases: 62 (20 valid: 16 NIST ACVP, 4 pycryptodome 4.8.0; 42 invalid: 12 ACVP, 30 own)
+permutations per verify (client counter = C-143 reference count on every valid case and every full-length reject):
+  ACVP valid n=16: 274 / 289 / 304   pycryptodome n=4: 274 / 289 / 298   all n=20: 274 / 289 / 304
+
+| Build | Verify gas min / median / max | Under EIP-7825 cap | Rejects gas range | Gas per perm (median) | Overhead per perm above 60 (median) |
+| --- | --- | ---: | --- | ---: | ---: |
+| base_noopt: baseline: Keccak-f[1600] in EVM code, optimizer off (C-123 design) | 16,670,458 / 17,579,612 / 18,488,387 | 2 of 20 | 27 to 18,488,268 | 60,828.9 | 60,768.9 |
+| kf_noopt: KECCAKF1600 straight port, optimizer off (C-124 design) | 372,437 / 389,191 / 406,016 | 20 of 20 | 40 to 405,975 | 1,346.5 | 1,286.5 |
+| kf_opt200: KECCAKF1600 straight port, --optimize runs 200 | 345,735 / 360,904 / 375,694 | 20 of 20 | 27 to 375,580 | 1,248.6 | 1,188.6 |
+| tuned_noopt: KECCAKF1600 C-132 tuned sponge entry, optimizer off | 144,703 / 150,048 / 155,563 | 20 of 20 | 40 to 155,522 | 519.1 | 459.1 |
+| tuned_opt200: KECCAKF1600 C-132 tuned sponge entry, --optimize runs 200 | 128,462 / 132,687 / 136,647 | 20 of 20 | 27 to 136,533 | 458.9 | 398.9 |
+
+| KECCAKF1600 build | Saved vs baseline min / median / max | Ratio baseline / build min / median / max | 60 x perms share of verify gas (median) |
+| --- | --- | --- | ---: |
+| kf_noopt | 16,298,021 / 17,190,461 / 18,082,491 | 44.75 / 45.17 / 45.55 | 4.5 % |
+| kf_opt200 | 16,324,723 / 17,218,708 / 18,112,693 | 48.19 / 48.72 / 49.23 | 4.8 % |
+| tuned_noopt | 16,525,725 / 17,429,604 / 18,332,944 | 115.18 / 117.19 / 118.94 | 11.6 % |
+| tuned_opt200 | 16,541,996 / 17,446,925 / 18,351,740 | 129.70 / 132.55 / 135.48 | 13.1 % |
+
+(baseline - kf_noopt) / perms min / median / max: 59,480.9 / 59,481.9 / 59,483.1 gas per permutation
+
+== Calldata (C-125 rules), per valid case on its own calldata, computed from measured bytes
+calldata bytes 3,921 / 3,953 / 3,953 (signature 3856, PK 32, ctx byte 1, msg 32 or 64)
+zero bytes in calldata 10 / 18 / 28, in the signature alone 9 / 17 / 26
+standard 4/16 62,448 / 63,014 / 63,104; EIP-7623 floor 10/40 156,120 / 157,535 / 157,760; EIP-7976 floor 64/byte 250,944 / 252,992 / 252,992; EIP-8141 proof frame 16/byte 62,736 / 63,248 / 63,248
+signature alone, all-nonzero bound: standard 61,696, EIP-7623 floor 154,240, EIP-7976 floor 246,784, EIP-8141 61,696
+
+| Build | Total EIP-7623 incl. 21,000 | Binding under 7623 | Total EIP-7976 incl. 21,000 | Binding under 7976 |
+| --- | --- | --- | --- | --- |
+| base_noopt | 16,754,014 / 17,663,698 / 18,572,443 | standard + execution in all | 16,754,014 / 17,663,698 / 18,572,443 | standard + execution in all |
+| kf_noopt | 455,993 / 473,237 / 490,048 | standard + execution in all | 455,993 / 473,237 / 490,048 | standard + execution in all |
+| kf_opt200 | 429,291 / 444,990 / 459,750 | standard + execution in all | 429,291 / 444,990 / 459,750 | standard + execution in all |
+| tuned_noopt | 228,289 / 234,094 / 239,595 | standard + execution in all | 271,944 / 273,992 / 273,992 | floor in all 20 |
+| tuned_opt200 | 212,018 / 216,773 / 220,703 | standard + execution in all | 271,944 / 273,992 / 273,992 | floor in all 20 |
