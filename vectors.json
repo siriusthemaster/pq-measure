@@ -176,6 +176,24 @@
       "why": "P_e is not a point on secp256k1 (x = 0 has no point); the checker rejects it before any derivation"
     },
     {
+      "name": "R1-reject-p-view-range",
+      "public": {
+        "schemeId": 1,
+        "chainId": "1",
+        "stealthAddress": "0x3d735112cA55Bc045B1840a79a8708b4C66795D6",
+        "ephemeralPublicKey": "0x0283aae30062faa4bf3a14207c45747124a300fe0773cefc3850ab0022dc651ecb",
+        "destination": "0x1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+        "claimNonce": "0",
+        "message": "0xc16fe4082d1a1009789efae6330434d778e75cc6484265728fcf11001f0f24a1"
+      },
+      "witness": {
+        "rSpend": "0x3c773704c51ad7839bdd71da27d260c2e8a86fdbe52ebf1ef20ab1be7c7f331d",
+        "pView": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expect": "p_view range",
+      "why": "p_view = 0 is not a scalar in 1..n-1; the checker rejects it before any ECDH"
+    },
+    {
       "name": "R3-reject-scanner",
       "public": {
         "schemeId": 3,
@@ -231,6 +249,25 @@
       },
       "expect": "meta-address",
       "why": "keys do not match the registered meta-address"
+    },
+    {
+      "name": "R3-reject-ephemeral-key",
+      "public": {
+        "schemeId": 3,
+        "chainId": "1",
+        "stealthAddress": "0x52fcD7088dbe2f66D6513eBD50126BDEFc670618",
+        "ephemeralPubKey": "0x1ecf624232c612629aa63e619c54e09f655c977acba9372698dba04171c37468ebcbd149141224752555637e533741943ef2220f0ddc715474ec0672075f8b07db266f3bfa485087e6966e1529763be83b365d293b38875fd91eea4fc9c275168e7208c01927ab1b6a28e6917fc2dcc5eef73c152d89f3796129c4ca78268bc9d0841215a12c3260f1c9aa4ece9ad5ad0bdeda20a96075774750e5c697c736c5735f44df0e02c90ca792e4942570034a0b5ea72369ac6f2433795fba965f12e17f50eeef97ff188bf5efa7d1ef5238c1ece1c1d698b812767bde4de72d9bd1104d643aba552f656381d3e4c727cf70f43a74784dd657da13fa0c5dc94610e8f6f44a6a89d7b9a8c14d294a3d5f5c2ca1179bbfde56474cb07426183e248bb9dac277247cdc2ff76c555e81364c59d1ce6b7ea10cf9405497cc39f1dcfeddb8815d31b7c93730d7f13f741ae56892a2a4ded480f9e0b1ba74a5e4cc885a37440f467ae9860de87379f1457b65e849228084ccc3227647625b38895fd9e8c032f6171fb6f9857061dc63712cd7da1bb72e64c48c0e2b85554553006228f57851184f5abdd3757228e2e6de862d404afc9e7e3ea0ae120576ba20166270c93d794b53f8d260ef94257dd6cd600a2ef5e7d295503273fb6033b907cda3e0e168f645137cd97c8c5196c654eb932fd53c20a8eacf2fd93895b58c5bf5d6a63b1ba7e4ae6fa6642df086f0fbe529d1b4f1d36fdc95701ae018a602aa6fbc4e7349c9d825fc757d31a16ba2b75c36dc38b96d6b0ac66c1b9a490139af17dffe42640b578a87eb9ff7f00b7a678ed3b395d9e1f23033ec8156d19ad8bd7217aad76625ef397a8fa343a2ce0b0e0128e21a342165d32e09b90bcc5f371e99301284370b2179b8bb6e4098ed023cba3f6db7ff2a6b5364b64319fdaa457e1454809553d5254019677a23b74aa539ae4119757b3983b23337bc7be2678ee120d222fa9d0a0ec725ca7268655fdf8a4d99b26cc4adba7f500399ff7eeb81ff7e3183fb420cc070d7ca9c7af20f386fb5f1b1a001053e811df01f07cdef53d2c8fa7d94853e0e536ff159e5524f0c546661c1ad0277157a3272161269c285fe7b0b85665021a5360add39adedf3e5f14efe72fe55c3eb169e6513bfbacacd47174260653698e84f92d5d5833bca08a4a76fc058787a613a5281e330f2f2ef1d513792f3a6f88da95afbde67b5092eac945609afae441fdba0dcd1924356af9151813e0f56f9c9349ae608bd2c71f6fc41510aff956446a89f7b06552692baddd26eaac49e5bd40314a31cacb101565510326e653c2f74c124e0cd7f7b483e3b37acdaecb955009575f23a72eb0a5913aae7ccdb54e40e27199b693c7f720c8d86b623ab25d7f639d678b4c38d461b2770596183561982c4279f335040726b6f4da7b69293521f1e8195b98cd655779429d0eae1968db7e30eb17642eb5bf1cde64aa50e83915331a4f1d25d45a8bf5b22f017667304b57b60d17a6094431350ac0387e2e7bed09ccb6d1db6430a4fd2f422ba328005723e0359ddbf007c1ae83a4d13fd979905",
+        "destination": "0x1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+        "claimNonce": "0",
+        "message": "0xb41f3d4ca3d1347f69544e77caab333b890783509d52657f7364818355fdd2c1",
+        "metaAddressHash": "0xc0fd72b6a29948624fd63f1a65bcec2475b038b1191d63cc8129dcf4dd4e2db3"
+      },
+      "witness": {
+        "master": "0xb9b4658ef4c43cb9f40fc2d5c9ed31427274a597bca39f70581b7ae3a8450b9c",
+        "keygenIndex": 0
+      },
+      "expect": "ephemeral key",
+      "why": "ephemeralPubKey is truncated by its first byte, so it is not a 33-byte P_e followed by an ML-KEM-768 ciphertext; right master, no shared secret"
     }
   ]
 }
