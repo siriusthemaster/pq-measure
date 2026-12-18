@@ -1,0 +1,7 @@
+23:53:20 KAT tcId 355: construct from sk
+00:10:32 KAT tcId 355: signature equal to NIST byte for byte
+00:10:32 key 0: generate
+00:24:32 key 0 msg 0: signed, verified by pycryptodome, sig sha256 eb9e3f3e65087ba8
+00:31:05 key 0 msg 1: signed, verified by pycryptodome, sig sha256 0234347a9624f3b0
+00:41:59 key 0 msg 2: signed, verified by pycryptodome, sig sha256 0e6bf4c5c52d0a79
+00:52:12 key 0 msg 3: signed, verified by pycryptodome, sig sha256 6dde1cccf80bea41
