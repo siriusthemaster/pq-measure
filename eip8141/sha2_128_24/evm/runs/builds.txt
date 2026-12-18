@@ -1,3 +1,5 @@
 solc Version: 0.8.28+commit.7893614a.Darwin.appleclang
 noopt (SlhDsaSha2_128_24Verifier.yul optimizer off): 981 bytes, STATICCALL sites 8, KECCAKF1600 sites 0, sha256 be6fe4f9199456848cc12efca51b9d23a3904b97450a0df6b27b008d343a9341
 opt200 (SlhDsaSha2_128_24Verifier.yul --optimize): 985 bytes, STATICCALL sites 8, KECCAKF1600 sites 0, sha256 f6ca606ae18bc26f304ef452d6d487d914068baa896fe4c8d1d353312b8311ce
+tuned_noopt (SlhDsaSha2_128_24VerifierTuned.yul optimizer off): 3603 bytes, STATICCALL sites 57, KECCAKF1600 sites 0, sha256 c735ab35b26a9a17d46cfa1ff447bc30d6addc90e09c90d0e54c7130c15cc7ce
+tuned_opt200 (SlhDsaSha2_128_24VerifierTuned.yul --optimize): 4023 bytes, STATICCALL sites 57, KECCAKF1600 sites 0, sha256 afb2b7c3909846c253a124a5cc9789eb01dbedd5f41bff45ef702ad11b3538c8
