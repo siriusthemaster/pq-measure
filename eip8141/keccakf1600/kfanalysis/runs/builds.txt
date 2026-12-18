@@ -1,0 +1,11 @@
+solc Version: 0.8.28+commit.7893614a.Darwin.appleclang
+SHAKE-128s noopt (SlhDsaShake128sVerifierKF.yul): 1221 bytes, KECCAKF1600 sites 1, sha256 edc2241b0124f617d79ca0ab96c61a76aa585bb04e78431eb99b36319dc5c762
+SHAKE-128s opt200 (SlhDsaShake128sVerifierKF.yul): 1512 bytes, KECCAKF1600 sites 1, sha256 cb37df3dd3aa3d153ed8bb0386456dc4ff25f01cac06d03eeaa3351e51a890c5
+SHAKE-128s opt10k (SlhDsaShake128sVerifierKF.yul): 1512 bytes, KECCAKF1600 sites 1, sha256 cb37df3dd3aa3d153ed8bb0386456dc4ff25f01cac06d03eeaa3351e51a890c5
+SHAKE-128s tuned_noopt (SlhDsaShake128sVerifierKFTuned.yul): 1253 bytes, KECCAKF1600 sites 1, sha256 dcc4d64333802b71cad527d11c6c6a0b1e7940ab2692af3509fb271d6ce8f2fb
+SHAKE-128s tuned_opt200 (SlhDsaShake128sVerifierKFTuned.yul): 1391 bytes, KECCAKF1600 sites 6, sha256 c523a9bb53cb045936100c099fdcd3989eb9204d4c0fb5231566d4298ef382cc
+SHAKE-192s noopt (SlhDsaShake192sVerifierKF.yul): 1127 bytes, KECCAKF1600 sites 1, sha256 fbe4569697eb02577b8d9ba2fcfef5821c9240689bcd446d11575662f31f56aa
+SHAKE-192s opt200 (SlhDsaShake192sVerifierKF.yul): 1510 bytes, KECCAKF1600 sites 1, sha256 2eb41930857261129d3b92d38753382f6bf8bf94ec2737ad8cab196f086a75d9
+SHAKE-192s opt10k (SlhDsaShake192sVerifierKF.yul): 1510 bytes, KECCAKF1600 sites 1, sha256 2eb41930857261129d3b92d38753382f6bf8bf94ec2737ad8cab196f086a75d9
+SHAKE-192s tuned_noopt (SlhDsaShake192sVerifierKFTuned.yul): 1159 bytes, KECCAKF1600 sites 1, sha256 a6108847be8916b5df8be75521cef9bc9a1515c85349eb009135ed96aedc8153
+SHAKE-192s tuned_opt200 (SlhDsaShake192sVerifierKFTuned.yul): 1390 bytes, KECCAKF1600 sites 6, sha256 3cc727a880bd9d7fd31106edf81cd1a5fc1d45797c02556f34e740726afd0a33

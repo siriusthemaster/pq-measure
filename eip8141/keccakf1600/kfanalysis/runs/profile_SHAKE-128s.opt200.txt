@@ -1,0 +1,23 @@
+SHAKE-128s opt200 case valid-k2-m1: verify gas 2,327,342, permutations 2,189, steps 653,797
+region                                                             gas   share  gas/perm     instr
+verifier body (ADRS, calldata, loops, shake call sites)      2,164,297  92.99%     988.7   641,609
+KECCAKF1600 opcode charge                                      131,340   5.64%      60.0     2,189
+xorIn function                                                  16,730   0.72%       7.6     4,984
+unmapped (compiler generated)                                   12,983   0.56%       5.9     4,428
+shake: padding 0x1f / 0x80                                         994   0.04%       0.5       322
+shake: other (loop, entry, exit)                                   944   0.04%       0.4       249
+shake: zero 224 B state                                             24   0.00%       0.0         8
+initRC (empty)                                                      18   0.00%       0.0         4
+kf function (dispatch)                                              12   0.00%       0.0         4
+note: optimizer inlining maps inlined code to its call site, so the region rows above are not a valid split for this build
+opcode class                                                       gas   share  gas/perm
+stack (PUSH, DUP, SWAP, POP)                                   993,438  42.69%     453.8
+control (JUMP, JUMPI, JUMPDEST)                                699,308  30.05%     319.5
+arithmetic and bitwise                                         366,004  15.73%     167.2
+memory (MLOAD, MSTORE, MSTORE8, MCOPY, CALLDATACOPY)           135,774   5.83%      62.0
+KECCAKF1600                                                    131,340   5.64%      60.0
+calldata (CALLDATALOAD, CALLDATASIZE)                            1,478   0.06%       0.7
+other                                                                0   0.00%       0.0
+largest memory size during the run: 5,760 bytes
+KECCAKF1600 opcode gas 131,340 = 60 x 2,189 + 0 memory expansion
+remaining overhead (verify gas - 60 x permutations): 2,196,002 = 1003.2 gas per permutation
