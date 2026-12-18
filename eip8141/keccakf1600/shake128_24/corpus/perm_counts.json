@@ -1,0 +1,69 @@
+{
+ "SLH-DSA-SHAKE-128-24": {
+  "n": 4,
+  "sig_bytes": 3856,
+  "perms_min": 274,
+  "perms_median": 289.0,
+  "perms_max": 298,
+  "worst_case_closed_form": 385,
+  "worst_case_detail": {
+   "F": 207,
+   "H": 166,
+   "T": 11,
+   "W": 201,
+   "T_k": 2,
+   "T_len": 9
+  },
+  "sponge_rule_samples_checked": 16,
+  "rows": [
+   {
+    "case": "k0_m0",
+    "perms": 298,
+    "perm_F": 120,
+    "perm_H": 166,
+    "perm_T": 11,
+    "perm_H_msg": 1,
+    "calls_F": 120,
+    "calls_H": 166,
+    "calls_T": 2,
+    "calls_H_msg": 1
+   },
+   {
+    "case": "k0_m1",
+    "perms": 295,
+    "perm_F": 117,
+    "perm_H": 166,
+    "perm_T": 11,
+    "perm_H_msg": 1,
+    "calls_F": 117,
+    "calls_H": 166,
+    "calls_T": 2,
+    "calls_H_msg": 1
+   },
+   {
+    "case": "k0_m2",
+    "perms": 274,
+    "perm_F": 96,
+    "perm_H": 166,
+    "perm_T": 11,
+    "perm_H_msg": 1,
+    "calls_F": 96,
+    "calls_H": 166,
+    "calls_T": 2,
+    "calls_H_msg": 1
+   },
+   {
+    "case": "k0_m3",
+    "perms": 283,
+    "perm_F": 105,
+    "perm_H": 166,
+    "perm_T": 11,
+    "perm_H_msg": 1,
+    "calls_F": 105,
+    "calls_H": 166,
+    "calls_T": 2,
+    "calls_H_msg": 1
+   }
+  ]
+ }
+}
