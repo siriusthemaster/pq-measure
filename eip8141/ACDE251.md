@@ -31,6 +31,9 @@ otherwise.
 | SHA2-192s, same verifier on 7 devnet clients | 11,379,440 / 11,451,170 / 11,505,110 (state-override meter, 42/42 cases equal to local on 6 clients) | devnet | 11,654,464 / 11,726,396 / 11,780,122 (3 receipts, status 1, base 15,000) | devnet | `eip8141/slh192s/runs/c133_summary.txt`, `runs/c133_devnet0_verify_txs.json` |
 | SHA2-128-24 (SP 800-230 ipd), C-152, SHA-256 precompile 0x02, no new opcode, optimizer off | 133,946 / 138,506 / 142,781 (20 of 20 under the EIP-7825 cap) | local | 271,944 / 273,992 / 273,992 (base 21,000, EIP-7976 floor binds in all 20) | computed | `eip8141/sha2_128_24/evm/runs/summary_c152.txt` |
 | SHA2-128-24, same, optimizer runs 200 | 138,350 / 142,910 / 147,185 | local | 271,944 / 273,992 / 273,992 (same) | computed | `eip8141/sha2_128_24/evm/runs/summary_c152.txt` |
+| SHA2-128-24, C-155 tuned call staging, optimizer off | 94,078 / 97,825.5 / 101,305 (20 of 20 under the cap) | local | 271,944 / 273,992 / 273,992 (EIP-7976 floor binds in all 20) | computed | `eip8141/sha2_128_24/evm/runs/summary_c155.txt` |
+| SHA2-128-24, C-155 tuned call staging, optimizer runs 200 | 91,923 / 95,658 / 99,115 (20 of 20 under the cap) | local | 271,944 / 273,992 / 273,992 (same) | computed | `eip8141/sha2_128_24/evm/runs/summary_c155.txt` |
+| SHA2-128s through the C-155 tuned body, optimizer off (cross check, C-123 corpus) | 584,445 / 625,608 / 668,243 | local | | | `eip8141/sha2_128_24/evm/runs/check_128s.txt` |
 
 ### Table B. SHAKE sets, plain EVM against KECCAKF1600 (60 gas, local go-ethereum patch only)
 
@@ -57,6 +60,9 @@ Derived figures, each from the file named:
 - Tuned SHAKE-128s (tuned_opt200) against the SHA2-128s PR 5 verifier, median over median: 0.879. All 32 tuned cases
   are below the SHA2-128s median of 830,723. The opcode charge, 60 x permutations, is 17.98% of verify gas at the median;
   the rest is sponge glue, 273.7 gas per permutation. Computed from local values, `kfanalysis/runs/summary_c132.txt`.
+  The PR 5 verifier is not the cheapest SHA2-128s verifier here: the C-155 tuned SHA2 body with SHA2-128s parameters
+  verifies at 625,608 median (optimizer off, `eip8141/sha2_128_24/evm/runs/check_128s.txt`), below tuned SHAKE-128s
+  at 730,327. The two use different corpora and different builds (SHAKE optimizer runs 200), so this is not a ratio.
 - Batching (C-145, a hypothetical N-states-per-call variant): with inline dispatch it saves 5,247 gas (128s) and
   7,779 gas (192s) at the median, 0.72% and 0.73% of tuned_opt200 verify gas. A precompile-style call would save about
   32%, which argues for the opcode form, not for batching. Computed, `kfanalysis/runs/batch_model.txt`; write-up in
@@ -70,14 +76,16 @@ Derived figures, each from the file named:
 - SHAKE-128-24 against SHAKE-128s, tuned_opt200 median over median: 132,687 against 730,327, 5.5 times lower, with 7.6
   times fewer permutations (289 against 2,189). Computed from local values, `shake128_24/evm/runs/summary_c150.txt`
   and `kfanalysis/runs/summary_c132.txt`; the same comparison is in `shake128_24/evm/README.md`.
-- SHA2-128-24 (C-152) against SHAKE-128-24 (C-150), at the median, each set on its own 20 signatures: the SHA2 set
-  with today's SHA-256 precompile and no new opcode (noopt median 138,506) sits between the two tuned SHAKE builds with
-  KECCAKF1600: tuned_noopt (150,048) is 1.08 times it, tuned_opt200 (132,687) is 0.96 times it, about 4% lower.
-  At the 128-24 size the two sets cost about the same. The SHA2 build is untuned: precompile charges plus 100 gas per
-  STATICCALL are 57,608 at the median, 41.7% of verify gas, and the rest is EVM code around the calls. SHA-256 calls
-  per verify: 260 / 275 / 290. Local and computed, `eip8141/sha2_128_24/evm/runs/summary_c152.txt`.
-- SHA2-128-24 against SHA2-128s on the same C-152 body: 749,674 at the median for 128s (local,
-  `eip8141/sha2_128_24/evm/runs/check_128s.txt`), 5.4 times the 128-24 noopt median (computed).
+- SHA2-128-24 against SHAKE-128-24, like for like (both tuned, both optimizer runs 200, each set on its own 20
+  signatures): SHA2 with today's SHA-256 precompile and no new opcode verifies at 95,658 median (C-155); SHAKE with
+  KECCAKF1600 at 132,687 (C-150). SHAKE is 1.39 times higher at the median, even with the opcode. Optimizer off on
+  both: 97,825.5 against 150,048, 1.53 times. Local and computed, `eip8141/sha2_128_24/evm/runs/summary_c155.txt`.
+- Untuned, the SHA2 build (C-152 noopt, 138,506) was 0.96 times tuned SHAKE; the C-155 tuning (call staging, unrolled
+  Merkle steps and WOTS+ chains, SWAR checksum) moved it to 95,658. Precompile charges plus 100 gas per STATICCALL are
+  57,608 at the median, 60.3% of tuned_opt200 verify gas (41.7% untuned); the rest, 38,061.5, is EVM code around the
+  calls. SHA-256 calls per verify: 260 / 275 / 290, unchanged. Computed, `eip8141/sha2_128_24/evm/runs/summary_c155.txt` and `summary_c152.txt`.
+- SHA2-128-24 against SHA2-128s on the same bodies: 749,674 (straight) and 625,608 (tuned) at the median for 128s
+  (local, `eip8141/sha2_128_24/evm/runs/check_128s.txt`).
 - Opcode conformance (C-124): every PR 12961 test case passes on the patched go-ethereum, and 118 of 118 recorded cases
   agree with an independent Keccak-f. Local, `eip8141/keccakf1600/vectors.md`.
 - Independent check (C-131): two further FIPS 202 Keccak-f implementations (bit level and lane level) and a model of the
@@ -106,6 +114,8 @@ The two totals in Table A use different bases, so they are not compared directly
 - SHA2-128-24 (C-152), same rules: standard calldata 62,496 / 63,050 / 63,116; EIP-7976 floor 250,944 / 252,992 /
   252,992. The floor binds in all 20 cases for both builds under EIP-7976 (total 271,944 / 273,992 / 273,992), the
   standard side under EIP-7623 (noopt total 218,026 / 222,538 / 226,837). Computed, `eip8141/sha2_128_24/evm/runs/summary_c152.txt`.
+  For the C-155 tuned builds the EIP-7976 floor also binds in all 20 cases (same total); under EIP-7623 the floor binds
+  in 4 of 20 cases for tuned_opt200 (total 178,374 / 179,726 / 183,171) and 1 of 20 for tuned_noopt. Computed, `eip8141/sha2_128_24/evm/runs/summary_c155.txt`.
 - The devnet totals differ from the C-125 totals in base (15,000 against 21,000), in the calldata counted (full 16,304
   byte input on devnet, signature only in C-125) and in corpus. This page does not split the difference into those
   parts; read each total only against its own base.
@@ -126,7 +136,7 @@ The two totals in Table A use different bases, so they are not compared directly
   0xa61eac6a3c4be3009a5f8a6e0e90e07a3b4bb176792f4b6c69d566270766e0f4 (block 24976). Runtime sha256 927a0268...d7c2,
   equal to the local build in `eip8141/slh192s/runs/runtime_hashes.txt`. Client versions per row in `c133_summary.txt`.
 - Branch commits merged here: method ac92bc1, C-123 8349e2e, C-124 4a73b63, C-125 3c4c95e, C-131 95bca6a,
-  C-132 13e7ddd, C-145 2f5c8ef, C-133 30aaf89, C-143 f258812, C-150 61407d7, C-152 8bab020.
+  C-132 13e7ddd, C-145 2f5c8ef, C-133 30aaf89, C-143 f258812, C-150 61407d7, C-152 8bab020, C-155 0704082.
 
 ## Reproduce
 
@@ -134,7 +144,7 @@ The two totals in Table A use different bases, so they are not compared directly
 - C-125: `python3 -I eip8141/calldata/calldata.py --check`. C-131: `python3 eip8141/keccakf1600-independent/verify.py`.
 - C-132 and C-145 inputs: `eip8141/keccakf1600/kfanalysis/run.sh`. C-143: `sh eip8141/keccakf1600/shake128_24/run.sh`
   (`SIGN=1` re-signs, about 1 h). C-150: `EVM=<patched evm> sh eip8141/keccakf1600/shake128_24/evm/run.sh`.
-  C-152: `EVM=<evm> sh eip8141/sha2_128_24/evm/run.sh` (`SIGN=1` re-signs the corpus). C-133: `eip8141/slh192s/devnet/` (sends devnet
+  C-152: `EVM=<evm> sh eip8141/sha2_128_24/evm/run.sh` (`SIGN=1` re-signs the corpus); it also builds and checks the C-155 tuned builds. C-133: `eip8141/slh192s/devnet/` (sends devnet
   transactions; needs a devnet key, none is in this repo).
 
 ## Limits
@@ -155,6 +165,10 @@ The two totals in Table A use different bases, so they are not compared directly
 - 128-24 sets: 20 valid signatures each from one external source (NIST ACVP) and one library (pycryptodome, 1 key x 4
   messages), fewer than the 32 of the other sets. Its calldata is `PK || SIG || len(ctx) || ctx || msg`, unlike the
   C-123 fixed 32-byte message, so totals are per case on each case's own calldata. SP 800-230 is an initial public
-  draft; its parameters may change. The SHA2-128-24 build is untuned (about 58% of its gas is EVM code around the
-  precompile calls), while the SHAKE-128-24 tuned builds carry the C-132 sponge tuning, so the SHA2 against SHAKE
-  comparison is untuned against tuned.
+  draft; its parameters may change.
+- Neither tuned 128-24 build is a floor, and the tuning is not the same. C-132 changed only the SHAKE sponge entry.
+  C-155 changed the SHA2 call staging and also unrolled the Merkle steps and WOTS+ chains and replaced the checksum
+  loop with a SWAR sum; those structural changes were not applied to the SHAKE body, so how much SHAKE-128-24 would
+  gain from them is not measured yet. The SHA2 tuned build still spends about 38,000 gas (about 140 per call) on
+  staging and call setup. The SHA2 builds use the existing SHA-256 precompile, priced as on mainnet today; the SHAKE
+  builds use the PR's provisional 60 gas.
