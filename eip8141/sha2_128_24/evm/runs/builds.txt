@@ -1,0 +1,3 @@
+solc Version: 0.8.28+commit.7893614a.Darwin.appleclang
+noopt (SlhDsaSha2_128_24Verifier.yul optimizer off): 981 bytes, STATICCALL sites 8, KECCAKF1600 sites 0, sha256 be6fe4f9199456848cc12efca51b9d23a3904b97450a0df6b27b008d343a9341
+opt200 (SlhDsaSha2_128_24Verifier.yul --optimize): 985 bytes, STATICCALL sites 8, KECCAKF1600 sites 0, sha256 f6ca606ae18bc26f304ef452d6d487d914068baa896fe4c8d1d353312b8311ce
