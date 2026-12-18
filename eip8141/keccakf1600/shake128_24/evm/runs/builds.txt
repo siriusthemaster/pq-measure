@@ -1,0 +1,6 @@
+solc Version: 0.8.28+commit.7893614a.Darwin.appleclang
+base_noopt (SlhDsaShake128_24Verifier.yul optimizer off): 4249 bytes, KECCAKF1600 sites 0, sha256 ef0f9b163f98e748e2c2ee66edefeacfb028dd48d9263f6883af001101e4c4de
+kf_noopt (SlhDsaShake128_24VerifierKF.yul optimizer off): 1242 bytes, KECCAKF1600 sites 1, sha256 fbb3a5499553acd79040c228a4d1872e6c770be06566a0ab8c83cd21272cc0ab
+kf_opt200 (SlhDsaShake128_24VerifierKF.yul --optimize): 1503 bytes, KECCAKF1600 sites 1, sha256 25dea8d879d60b276a1f8311c32488754216689400e9cc101892261b6b60e8fb
+tuned_noopt (SlhDsaShake128_24VerifierKFTuned.yul optimizer off): 1274 bytes, KECCAKF1600 sites 1, sha256 8d1d3495585af07bee5ba4e1226a14f0a8ab3a79c11ce6202d3f92aa6e61b582
+tuned_opt200 (SlhDsaShake128_24VerifierKFTuned.yul --optimize): 1440 bytes, KECCAKF1600 sites 6, sha256 2dcb23056f8d7d7b92933e3bc718d250c1c8e1f622dd8cf82a9f859d95850253
