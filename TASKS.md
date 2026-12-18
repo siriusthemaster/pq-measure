@@ -31,7 +31,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T3: Reject vectors for malformed witness fields (R1 p_view range, R3 ephemeral key)
 
-- Status: open
+- Status: in progress (PR #13)
 - Why: the malformed-input verdicts from PR #3 are covered only by inline tests, not by vectors the Lean side can read from `vectors.json`.
 - Do: add `R1-reject-p-view-range` (`R1-1` with witness `pView` = 0) and `R3-reject-ephemeral-key` (`R3-1` with `ephemeralPubKey` truncated or with an invalid `epk`), each with `expect` equal to the reason the checker returns and a `why`. Regenerate `vectors.json`. List them in SPEC.md section 6. Depends on T1 only for ordering; it can be done independently.
 - Acceptance criteria:
