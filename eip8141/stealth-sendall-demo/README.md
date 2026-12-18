@@ -121,3 +121,5 @@ GETH_REF=<devnet-1 geth commit> ./run-devnet1.sh
 The tool refuses any chain id other than 1337, 705632405 and `HEGOTA_DEVNET1_CHAIN_ID`, refuses public network ids (mainnet, Sepolia, Holesky, Hoodi and major L2s) even if set, and refuses when `eth_chainId` differs from the expected id. Output: `runs/devnet1_<UTC time>.jsonl` with tx hashes, receipts (frame receipts, payer) and the same balance checks, label devnet.
 
 Offline derivation only: `.bin/pqmsweep -mode derive` (after `./run.sh` has built it).
+
+Reproducibility (C-140, 18 December 2026): `geth --dev` seals blocks on the wall clock, so `blockHash` and `blockTimestamp` in the receipts change on every run. Every other field stays the same: derivation, tx hashes, gas, fees, balances and checks. `run.sh` therefore writes the fresh run to `runs/local_dryrun.fresh.jsonl` and runs `repro_check.py`. That script compares the fresh run with the committed log, ignores only those two keys, and fails on any other difference. The committed log is kept unless `UPDATE_LOG=1`. Two fresh-clone runs on 18 December 2026 both passed.

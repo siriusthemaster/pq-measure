@@ -29,12 +29,20 @@ for _ in $(seq 1 30); do
   sleep 1
 done
 grep -m1 'Bogota:' .geth.log
-# 3. The three variants, label local.
-OUT=runs/local_dryrun.jsonl
+# 3. The three variants, label local. Written to a fresh file first and compared with the committed
+#    log (block hash and timestamp follow the wall clock; every other field must be equal). The committed
+#    log is kept, so the tree stays clean; UPDATE_LOG=1 replaces it with the fresh run instead.
+OUT=runs/local_dryrun.fresh.jsonl
 rm -f $OUT
 .bin/pqmsweep -mode run -rpc http://127.0.0.1:$PORT -expect-chain-id 1337 -fund dev -index 0 -out $OUT > /dev/null
 grep '"kind":"check"' $OUT | sed -E 's/.*"check":"([^"]*)".*"pass":(true|false).*/\2  \1/'
 grep '"kind":"result"' $OUT
+if [ "${UPDATE_LOG:-0}" = 1 ]; then
+  mv $OUT runs/local_dryrun.jsonl
+else
+  python3 -I repro_check.py $OUT
+  rm $OUT
+fi
 # 4. Chain id guard: a wrong expected id and a public network id are refused before anything is sent.
 for id in 705632405 1; do
   if .bin/pqmsweep -mode run -rpc http://127.0.0.1:$PORT -expect-chain-id $id -fund dev 2>&1 | tail -1; then

@@ -2,3 +2,4 @@
 .bin/
 .devdata/
 .geth.log
+runs/local_dryrun.fresh.jsonl
