@@ -1,0 +1,7 @@
+05:08:30 KAT tcId 412: construct from sk
+05:10:13 KAT tcId 412: signature equal to NIST byte for byte
+05:10:13 key 0: generate
+05:11:44 key 0 msg 0: signed, verified by pycryptodome, sig sha256 764ca7f693508208
+05:12:54 key 0 msg 1: signed, verified by pycryptodome, sig sha256 d4516ec62c8cd9f9
+05:13:57 key 0 msg 2: signed, verified by pycryptodome, sig sha256 86c1dd273409bf9a
+05:14:35 key 0 msg 3: signed, verified by pycryptodome, sig sha256 961e2304a4bcbf8c
