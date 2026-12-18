@@ -1,0 +1,92 @@
+SLH-DSA-SHA2-128s reference (PR 5, glaux-eth verifier, solc 0.8.28 optimizer 10,000 runs, 32 signatures, own corpus):
+  verifier execution gas, local go-ethereum evm (runs/proof_geth.txt) min/median/max 767,408 / 830,723 / 894,188
+  smallest proof frame limit = verifier gas + 3,000 cold entry (EIP-8038), local go-ethereum hegota-devnet-0 client consensus path (runs/hegota_geth_consensus.txt) min/median/max 770,408 / 833,723 / 897,188
+
+== SLH-DSA-SHAKE-128s with KECCAKF1600, 32 valid signatures (C-123 corpus), local patched go-ethereum evm, Prague + EIP-8563
+-- c124: C-124 port: Solidity inline assembly, optimizer off, POP patched to 0x21
+   verify gas min/median/max            2,306,280 / 2,555,030 / 2,671,260
+   permutations min/median/max          1,964 / 2,189 / 2,294
+   60 x permutations min/median/max     117,840 / 131,340 / 137,640
+   remaining overhead min/median/max    2,188,440 / 2,423,690 / 2,533,620
+   overhead per permutation min/med/max 1,104.4 / 1,107.2 / 1,114.3
+   opcode share 60 x perms / gas        5.11% / 5.14% / 5.15%
+   versus SHA2-128s verifier gas, median / median 3.076; min / min 3.005; max / max 2.987
+   proof frame limit if it ran in a proof frame (gas + 3,000, computed) 2,309,280 / 2,558,030 / 2,674,260; SHA2-128s measured 770,408 / 833,723 / 897,188
+   cases below the SHA2-128s median verifier gas (830,723): 0 of 32
+-- noopt: same Yul as strict Yul object, verbatim 0x21, optimizer off
+   verify gas min/median/max            2,316,067 / 2,565,942 / 2,682,697
+   permutations min/median/max          1,964 / 2,189 / 2,294
+   60 x permutations min/median/max     117,840 / 131,340 / 137,640
+   remaining overhead min/median/max    2,198,227 / 2,434,602 / 2,545,057
+   overhead per permutation min/med/max 1,109.4 / 1,112.2 / 1,119.3
+   opcode share 60 x perms / gas        5.09% / 5.12% / 5.13%
+   versus SHA2-128s verifier gas, median / median 3.089; min / min 3.018; max / max 3.000
+   proof frame limit if it ran in a proof frame (gas + 3,000, computed) 2,319,067 / 2,568,942 / 2,685,697; SHA2-128s measured 770,408 / 833,723 / 897,188
+   cases below the SHA2-128s median verifier gas (830,723): 0 of 32
+-- opt200: same, optimizer on (runs 200; runs 10000 gives identical bytecode)
+   verify gas min/median/max            2,103,662 / 2,327,357 / 2,431,802
+   permutations min/median/max          1,964 / 2,189 / 2,294
+   60 x permutations min/median/max     117,840 / 131,340 / 137,640
+   remaining overhead min/median/max    1,985,822 / 2,196,017 / 2,294,162
+   overhead per permutation min/med/max 1,000.0 / 1,003.3 / 1,011.1
+   opcode share 60 x perms / gas        5.60% / 5.64% / 5.66%
+   versus SHA2-128s verifier gas, median / median 2.802; min / min 2.741; max / max 2.720
+   proof frame limit if it ran in a proof frame (gas + 3,000, computed) 2,106,662 / 2,330,357 / 2,434,802; SHA2-128s measured 770,408 / 833,723 / 897,188
+   cases below the SHA2-128s median verifier gas (830,723): 0 of 32
+-- tuned_noopt: tuned sponge entry, optimizer off
+   verify gas min/median/max            816,887 / 897,112 / 934,697
+   permutations min/median/max          1,964 / 2,189 / 2,294
+   60 x permutations min/median/max     117,840 / 131,340 / 137,640
+   remaining overhead min/median/max    699,047 / 765,772 / 797,057
+   overhead per permutation min/med/max 347.4 / 349.9 / 355.9
+   opcode share 60 x perms / gas        14.43% / 14.64% / 14.73%
+   versus SHA2-128s verifier gas, median / median 1.080; min / min 1.064; max / max 1.045
+   proof frame limit if it ran in a proof frame (gas + 3,000, computed) 819,887 / 900,112 / 937,697; SHA2-128s measured 770,408 / 833,723 / 897,188
+   cases below the SHA2-128s median verifier gas (830,723): 1 of 32
+-- tuned_opt200: tuned sponge entry, optimizer on (runs 200)
+   verify gas min/median/max            669,082 / 730,327 / 758,962
+   permutations min/median/max          1,964 / 2,189 / 2,294
+   60 x permutations min/median/max     117,840 / 131,340 / 137,640
+   remaining overhead min/median/max    551,242 / 598,987 / 621,322
+   overhead per permutation min/med/max 270.8 / 273.7 / 280.7
+   opcode share 60 x perms / gas        17.61% / 17.98% / 18.14%
+   versus SHA2-128s verifier gas, median / median 0.879; min / min 0.872; max / max 0.849
+   proof frame limit if it ran in a proof frame (gas + 3,000, computed) 672,082 / 733,327 / 761,962; SHA2-128s measured 770,408 / 833,723 / 897,188
+   cases below the SHA2-128s median verifier gas (830,723): 32 of 32
+
+== SLH-DSA-SHAKE-192s with KECCAKF1600, 32 valid signatures (C-123 corpus), local patched go-ethereum evm, Prague + EIP-8563
+-- c124: C-124 port: Solidity inline assembly, optimizer off, POP patched to 0x21
+   verify gas min/median/max            3,898,936 / 4,108,641 / 4,280,086
+   permutations min/median/max          2,943 / 3,108 / 3,243
+   60 x permutations min/median/max     176,580 / 186,480 / 194,580
+   remaining overhead min/median/max    3,722,356 / 3,922,161 / 4,085,506
+   overhead per permutation min/med/max 1,259.7 / 1,261.9 / 1,264.8
+   opcode share 60 x perms / gas        4.53% / 4.54% / 4.55%
+-- noopt: same Yul as strict Yul object, verbatim 0x21, optimizer off
+   verify gas min/median/max            3,913,618 / 4,124,148 / 4,296,268
+   permutations min/median/max          2,943 / 3,108 / 3,243
+   60 x permutations min/median/max     176,580 / 186,480 / 194,580
+   remaining overhead min/median/max    3,737,038 / 3,937,668 / 4,101,688
+   overhead per permutation min/med/max 1,264.7 / 1,266.9 / 1,269.8
+   opcode share 60 x perms / gas        4.51% / 4.52% / 4.53%
+-- opt200: same, optimizer on (runs 200; runs 10000 gives identical bytecode)
+   verify gas min/median/max            3,561,066 / 3,750,658 / 3,905,946
+   permutations min/median/max          2,943 / 3,108 / 3,243
+   60 x permutations min/median/max     176,580 / 186,480 / 194,580
+   remaining overhead min/median/max    3,384,486 / 3,564,178 / 3,711,366
+   overhead per permutation min/med/max 1,144.3 / 1,146.7 / 1,150.0
+   opcode share 60 x perms / gas        4.96% / 4.97% / 4.98%
+-- tuned_noopt: tuned sponge entry, optimizer off
+   verify gas min/median/max            1,237,264 / 1,296,654 / 1,345,114
+   permutations min/median/max          2,943 / 3,108 / 3,243
+   60 x permutations min/median/max     176,580 / 186,480 / 194,580
+   remaining overhead min/median/max    1,060,684 / 1,110,174 / 1,150,534
+   overhead per permutation min/med/max 354.7 / 357.2 / 360.4
+   opcode share 60 x perms / gas        14.27% / 14.38% / 14.47%
+-- tuned_opt200: tuned sponge entry, optimizer on (runs 200)
+   verify gas min/median/max            1,013,025 / 1,058,572 / 1,096,005
+   permutations min/median/max          2,943 / 3,108 / 3,243
+   60 x permutations min/median/max     176,580 / 186,480 / 194,580
+   remaining overhead min/median/max    836,445 / 872,092 / 901,425
+   overhead per permutation min/med/max 277.9 / 280.5 / 284.2
+   opcode share 60 x perms / gas        17.43% / 17.62% / 17.76%
