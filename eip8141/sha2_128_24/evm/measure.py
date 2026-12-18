@@ -3,6 +3,7 @@
 Build (solc 0.8.28 --strict-assembly, evm-version prague; runtime code only, as in C-150 measure.py):
   noopt     yul/SlhDsaSha2_128_24Verifier.yul, optimizer off
   opt200    the same, --optimize (runs 200)
+  tuned_noopt, tuned_opt200   yul/SlhDsaSha2_128_24VerifierTuned.yul (C-155), the same two settings
 Writes runs/<variant>.runtime.hex and runs/builds.txt.
 
 Measure (C-150 method, without --extraeips: SHA2 uses no Keccak-f): `evm run` with the C-123 Prague genesis.
@@ -20,6 +21,8 @@ R = os.path.join(HERE, "runs")
 VARIANTS = {
     "noopt": ("SlhDsaSha2_128_24Verifier", []),
     "opt200": ("SlhDsaSha2_128_24Verifier", ["--optimize"]),
+    "tuned_noopt": ("SlhDsaSha2_128_24VerifierTuned", []),        # C-155, gen_sha2_tuned.py
+    "tuned_opt200": ("SlhDsaSha2_128_24VerifierTuned", ["--optimize"]),
 }
 CAP = int(os.environ.get("CAP", "30000000"))
 
