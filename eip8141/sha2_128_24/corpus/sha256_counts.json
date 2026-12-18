@@ -1,0 +1,61 @@
+{
+ "set": "SLH-DSA-SHA2-128-24",
+ "n": 4,
+ "sha256_calls": [
+  272,
+  281.0,
+  284
+ ],
+ "sha256_blocks": [
+  562,
+  580.0,
+  586
+ ],
+ "precompile_gas": [
+  29772,
+  30744.0,
+  31068
+ ],
+ "rows": [
+  {
+   "case": "k0_m0",
+   "sha256_calls": 281,
+   "calls_F": 111,
+   "calls_H": 166,
+   "calls_T": 2,
+   "calls_H_msg": 2,
+   "sha256_blocks": 580,
+   "precompile_gas": 30744
+  },
+  {
+   "case": "k0_m1",
+   "sha256_calls": 284,
+   "calls_F": 114,
+   "calls_H": 166,
+   "calls_T": 2,
+   "calls_H_msg": 2,
+   "sha256_blocks": 586,
+   "precompile_gas": 31068
+  },
+  {
+   "case": "k0_m2",
+   "sha256_calls": 281,
+   "calls_F": 111,
+   "calls_H": 166,
+   "calls_T": 2,
+   "calls_H_msg": 2,
+   "sha256_blocks": 580,
+   "precompile_gas": 30744
+  },
+  {
+   "case": "k0_m3",
+   "sha256_calls": 272,
+   "calls_F": 102,
+   "calls_H": 166,
+   "calls_T": 2,
+   "calls_H_msg": 2,
+   "sha256_blocks": 562,
+   "precompile_gas": 29772
+  }
+ ]
+}

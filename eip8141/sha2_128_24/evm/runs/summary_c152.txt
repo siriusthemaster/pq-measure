@@ -1,0 +1,29 @@
+== SLH-DSA-SHA2-128-24 (NIST SP 800-230 ipd), local go-ethereum evm run, Prague, SHA-256 precompile (0x02)
+cases: 62 (20 valid: 16 NIST ACVP, 4 pycryptodome 4.8.0; 42 invalid: 12 ACVP, 30 own)
+SHA-256 precompile calls per verify (trace count = C-152 reference count on every valid case and every full-length reject):
+  ACVP valid n=16: 260 / 275 / 290   pycryptodome n=4: 272 / 281 / 284   all n=20: 260 / 275 / 290
+
+| Build | Verify gas min / median / max | Under EIP-7825 cap | Rejects gas range | Gas per SHA-256 call (median) |
+| --- | --- | ---: | --- | ---: |
+| noopt: SHA-256 precompile, optimizer off | 133,946 / 138,506 / 142,781 | 20 of 20 | 27 to 145,371 | 502.7 |
+| opt200: SHA-256 precompile, --optimize runs 200 | 138,350 / 142,910 / 147,185 | 20 of 20 | 27 to 149,780 | 518.7 |
+
+Precompile charges inside a verify (computed: 60 + 12 x words per call, plus the 100 gas warm STATICCALL each):
+  F 102 bytes 108; H 118 bytes 108; T_k 182 bytes 132; T_len 1,174 bytes 504; H_msg inner (64-byte msg, empty ctx) 114 bytes 108; MGF1 68 bytes 96
+precompile charges per verify (computed from the reference call lengths): 28,488 / 30,108 / 31,728; plus 100 per STATICCALL: 54,488 / 57,608 / 60,728
+  noopt: share of verify gas 41.7 % (median); the rest, 79,458 / 80,898 / 82,053, is EVM code around the calls
+  opt200: share of verify gas 40.4 % (median); the rest, 83,862 / 85,302 / 86,457, is EVM code around the calls
+
+== Against SHAKE-128-24 (C-150 run files, medians over each set's own 20 valid signatures)
+  SHA2 noopt median 138,506: SHAKE base_noopt 17,579,612 (126.9 x), kf_noopt 389,191 (2.81 x), tuned_noopt 150,048 (1.08 x), tuned_opt200 132,687 (0.96 x)
+  SHA2 opt200 median 142,910: SHAKE base_noopt 17,579,612 (123.0 x), kf_noopt 389,191 (2.72 x), tuned_noopt 150,048 (1.05 x), tuned_opt200 132,687 (0.93 x)
+
+== Calldata (C-125 rules), per valid case on its own calldata, computed from measured bytes
+calldata bytes 3,921 / 3,953 / 3,953 (signature 3856, PK 32, ctx byte 1, msg 32 or 64)
+zero bytes in calldata 11 / 16 / 24, in the signature alone 10 / 15 / 23
+standard 4/16 62,496 / 63,050 / 63,116; EIP-7623 floor 10/40 156,240 / 157,625 / 157,790; EIP-7976 floor 64/byte 250,944 / 252,992 / 252,992; EIP-8141 proof frame 16/byte 62,736 / 63,248 / 63,248
+
+| Build | Total EIP-7623 incl. 21,000 | Binding under 7623 | Total EIP-7976 incl. 21,000 | Binding under 7976 |
+| --- | --- | --- | --- | --- |
+| noopt | 218,026 / 222,538 / 226,837 | standard + execution in all | 271,944 / 273,992 / 273,992 | floor in all 20 |
+| opt200 | 222,430 / 226,942 / 231,241 | standard + execution in all | 271,944 / 273,992 / 273,992 | floor in all 20 |
