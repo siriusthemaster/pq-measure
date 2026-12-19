@@ -42,7 +42,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T4: Run the leanSPHINCS estimate tests in CI
 
-- Status: open
+- Status: in progress (PR #14)
 - Why: README lists `node --test mainnet/scripts/leansphincs-estimates.test.mjs` (6 tests, passing locally), but `.github/workflows/ci.yml` never runs it, so a regression there would not fail a PR.
 - Do: add a CI step `node --test mainnet/scripts/leansphincs-estimates.test.mjs` to the existing `test` job. Keep `permissions: contents: read`.
 - Acceptance criteria:
