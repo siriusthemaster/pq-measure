@@ -35,9 +35,11 @@ export function buildVectors() {
     { name: "R1-reject-commitment", public: { ...r1c.public, commitment: "0x" + "00".repeat(32) }, witness: r1c.witness, expect: "commitment", why: "preimage does not open the published commitment" },
     { name: "R1-reject-other-ephemeral", public: { ...r1.public, ephemeralPublicKey: (out[1] as any).public.ephemeralPublicKey }, witness: r1.witness, expect: "address", why: "right seed, announcement of a different payment" },
     { name: "R1-reject-ephemeral-key", public: { ...r1.public, ephemeralPublicKey: "0x02" + "00".repeat(32) }, witness: r1.witness, expect: "ephemeral key", why: "P_e is not a point on secp256k1 (x = 0 has no point); the checker rejects it before any derivation" },
+    { name: "R1-reject-p-view-range", public: r1.public, witness: { ...r1.witness, pView: "0x" + "00".repeat(32) }, expect: "p_view range", why: "p_view = 0 is not a scalar in 1..n-1; the checker rejects it before any ECDH" },
     { name: "R3-reject-scanner", public: r3.public, witness: { master: hex(tv("scheme3 not the master")), keygenIndex: 0 }, expect: "meta-address", why: "tracking key and spending_sk are not a witness; only the master is" },
     { name: "R3-reject-index", public: r3.public, witness: { ...r3.witness, keygenIndex: 1 }, expect: "meta-address", why: "same master, other keygen index" },
     { name: "R3-reject-meta", public: { ...r3.public, metaAddressHash: "0x" + "00".repeat(32) }, witness: r3.witness, expect: "meta-address", why: "keys do not match the registered meta-address" },
+    { name: "R3-reject-ephemeral-key", public: { ...r3.public, ephemeralPubKey: "0x" + r3.public.ephemeralPubKey.slice(4) }, witness: r3.witness, expect: "ephemeral key", why: "ephemeralPubKey is truncated by its first byte, so it is not a 33-byte P_e followed by an ML-KEM-768 ciphertext; right master, no shared secret" },
   ];
   return { version: "pq-recover/v1", note: "Throwaway keys. Statement: SPEC.md sections 4 and 5. expect = ok or the first failing check.", vectors: [...out, ...rej] };
 }

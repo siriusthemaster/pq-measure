@@ -86,7 +86,7 @@ test("R3: fresh random payment to a master-derived meta-address round-trips", ()
 
 test("reject vectors fail at exactly the expected check", () => {
   const rej = V.vectors.filter((x: any) => x.expect !== "ok");
-  assert.equal(rej.length, 8);
+  assert.equal(rej.length, 10);
   for (const v of rej) {
     const r: any = v.public.schemeId === 1 ? checkR1(big(v.public), v.witness) : checkR3(big(v.public), v.witness);
     assert.deepEqual(r, { ok: false, reason: v.expect }, v.name);
