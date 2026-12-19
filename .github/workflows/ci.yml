@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: leanSPHINCS estimate tests
+        run: node --test mainnet/scripts/leansphincs-estimates.test.mjs
       - uses: foundry-rs/foundry-toolchain@v1
       # commitments/ tests import forge-std, which is not vendored in this repo
       - name: Install forge-std for commitments/
