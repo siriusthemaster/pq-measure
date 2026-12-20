@@ -1,0 +1,13 @@
+solc Version: 0.8.28+commit.7893614a.Darwin.appleclang
+SHAKE-128-24 tuned_noopt (SlhDsaShake128_24VerifierKFTuned.yul optimizer off): 1274 bytes, KECCAKF1600 sites 1, sha256 8d1d3495585af07bee5ba4e1226a14f0a8ab3a79c11ce6202d3f92aa6e61b582
+SHAKE-128-24 tuned_opt200 (SlhDsaShake128_24VerifierKFTuned.yul --optimize): 1440 bytes, KECCAKF1600 sites 6, sha256 2dcb23056f8d7d7b92933e3bc718d250c1c8e1f622dd8cf82a9f859d95850253
+SHAKE-128-24 unrolled_noopt (SlhDsaShake128_24VerifierKFUnrolled.yul optimizer off): 6537 bytes, KECCAKF1600 sites 54, sha256 77f8179acf332f4ac7a7b583a778ef3ab46dbaf7ad2bb3792bdaeeaacbb53230
+SHAKE-128-24 unrolled_opt200 (SlhDsaShake128_24VerifierKFUnrolled.yul --optimize): 5529 bytes, KECCAKF1600 sites 57, sha256 56129a93f190419ef55128725cc1048cf5be10320139a0b1f978d4133368c34f
+SHAKE-128s tuned_noopt (SlhDsaShake128sVerifierKFTuned.yul optimizer off): 1286 bytes, KECCAKF1600 sites 1, sha256 6e53aa426391be64230f840c79132b867780d54f054c6468374652be7f42a057
+SHAKE-128s tuned_opt200 (SlhDsaShake128sVerifierKFTuned.yul --optimize): 1474 bytes, KECCAKF1600 sites 6, sha256 74cef5dab302c12b41b8b97cd9c4d3f274810386e9744d8368753b326d1f0dc0
+SHAKE-128s unrolled_noopt (SlhDsaShake128sVerifierKFUnrolled.yul optimizer off): 11555 bytes, KECCAKF1600 sites 143, sha256 8d447805ad4bc328c4f1a8f9d28987ba9f7cc85ce39349d4e0b1d94e9c2168b7
+SHAKE-128s unrolled_opt200 (SlhDsaShake128sVerifierKFUnrolled.yul --optimize): 8398 bytes, KECCAKF1600 sites 146, sha256 1bdb2bfff0ba54b1b7300c6752e5af394f904ac315199630160b373c28cac580
+SHAKE-192s tuned_noopt (SlhDsaShake192sVerifierKFTuned.yul optimizer off): 1191 bytes, KECCAKF1600 sites 1, sha256 8de0e166106ef76fbf3020a682887990150a176d7cdad2d974eb6727112eab96
+SHAKE-192s tuned_opt200 (SlhDsaShake192sVerifierKFTuned.yul --optimize): 1472 bytes, KECCAKF1600 sites 6, sha256 aa15b2b80a4dfda3ab5ef70b9fe93cb1086ce9f1b18416d90e944d02d4276430
+SHAKE-192s unrolled_noopt (SlhDsaShake192sVerifierKFUnrolled.yul optimizer off): 9606 bytes, KECCAKF1600 sites 145, sha256 c4b6bc24b06fb3b55a7f30fc6a6f652ac86e96c3d107f0f3fac3fcefda83dfae
+SHAKE-192s unrolled_opt200 (SlhDsaShake192sVerifierKFUnrolled.yul --optimize): 8103 bytes, KECCAKF1600 sites 148, sha256 8a659e123a272a408a17a5e689bfc177a6d4af21b9dd0582409fa46a9525bcc9

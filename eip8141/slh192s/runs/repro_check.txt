@@ -1,0 +1,10 @@
+Repeat from a clean clone, 17 Dec 2026 (method section 2.3).
+Clone: git clone --branch claude/c-C-123-slhdsa-192s-baseline https://github.com/siriusthemaster/pq-measure at b4b70f6,
+then `bash run.sh` in eip8141/slh192s (the go-ethereum evm binary was copied from the first run's build of
+e75934e8 to save the build time; everything else, including forge-std, was fetched fresh).
+run.sh passed every step: corpora reproduced by OpenSSL 4.1.1 (re-signed, re-verified by OpenSSL and the model),
+generated sources match, SHA-512 KAT 302 of 302, SHAKE256 KAT 401 of 401, SHA2-192s prague == osaka,
+go-ethereum agrees with revm on all 96 valid boundaries. Wall time 7 min 11 s.
+Every gas number in runs/revm_*.txt, runs/geth_*.txt, runs/unit_costs.txt, runs/hash_counts.txt and runs/summary.txt
+is identical to the first run (the only new lines are the verifier_address_local lines, added to the test in between).
+The revm_*.txt files and runtime_hashes.txt committed now are the ones from this clean-clone run.

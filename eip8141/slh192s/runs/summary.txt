@@ -1,0 +1,27 @@
+== SHA2-192s
+valid n 32; verify gas min 11,379,440 median 11,451,170 max 11,505,110 spread 125,670
+reject exec gas (geth evm, 10 cases): 79 to 11,473,604
+input bytes [16304]; zero bytes per input 45 to 80
+calldata gas standard 259,904 to 260,324; EIP-7623 floor 649,760 to 650,810; EIP-7976 floor 1,043,456 (excl. 21,000)
+sha256_calls per verify min 2,552 median 2,792.0 max 2,972
+sha512_blocks_midstate per verify min 378 median 378.0 max 378
+keccak_perms per verify min 0 median 0.0 max 0
+exceeds EIP-7825 tx cap 16,777,216: 0 of 32; exceeds 60M block: 0 of 32
+== SHAKE-128s
+valid n 32; verify gas min 116,434,536 median 129,758,036 max 135,975,816 spread 19,541,280
+reject exec gas (geth evm, 10 cases): 79 to 134,199,335
+input bytes [7920]; zero bytes per input 22 to 44
+calldata gas standard 126,192 to 126,456; EIP-7623 floor 315,480 to 316,140; EIP-7976 floor 506,880 (excl. 21,000)
+sha256_calls per verify min 0 median 0.0 max 0
+sha512_blocks_midstate per verify min 0 median 0.0 max 0
+keccak_perms per verify min 1,964 median 2,189.0 max 2,294
+exceeds EIP-7825 tx cap 16,777,216: 32 of 32; exceeds 60M block: 32 of 32
+== SHAKE-192s
+valid n 32; verify gas min 174,916,882 median 184,714,737 max 192,731,032 spread 17,814,150
+reject exec gas (geth evm, 10 cases): 79 to 192,731,031
+input bytes [16304]; zero bytes per input 51 to 76
+calldata gas standard 259,952 to 260,252; EIP-7623 floor 649,880 to 650,630; EIP-7976 floor 1,043,456 (excl. 21,000)
+sha256_calls per verify min 0 median 0.0 max 0
+sha512_blocks_midstate per verify min 0 median 0.0 max 0
+keccak_perms per verify min 2,943 median 3,108.0 max 3,243
+exceeds EIP-7825 tx cap 16,777,216: 32 of 32; exceeds 60M block: 32 of 32

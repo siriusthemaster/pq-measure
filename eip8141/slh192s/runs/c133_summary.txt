@@ -1,0 +1,17 @@
+verifier 0x31d8f8aa8eccdbd03cf46133a37d5ecf0c04e875 (calls started 2026-12-17 22:48:08 UTC)
+client | valid ok (eth_call) | invalid reverted | meter verifier gas == local (42 cases) | estimateGas min / median / max (32 valid) | estimate - max(standard + local exec, floor)
+geth (Geth/v1.17.12-unstable-189a6185-20261217/linux-amd64/go1.27.5) | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 | (93663, 94660)
+reth (reth/v2.12.1-329a28b/x86_64-unknown-linux-gnu) | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 | (93663, 94660)
+besu (besu/v26.12-develop-a11401a/linux-x86_64/openjdk-java-25) | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 | (93663, 94660)
+nethermind (Nethermind/v2.4.0-preview+21bb37f3-f/linux-x64/dotnet11.0.0) | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 | (93663, 94660)
+erigon (erigon/3.10.0-dev-251ceb6c/linux-amd64/go1.27.5) | 32/32 | 10/10 | 42/42 | 11,748,127 / 11,820,467 / 11,874,782 | (93663, 94660)
+ethrex (ethrex/v33.0.0-hegota-devnet-0-0972f6abe56973b7289955389346fa4cb6d45eec/x86_64-unknown-linux-gnu/rustc-v1.102.0-nightly) | 32/32 | 10/10 | 42/42 | 11,654,464 / 11,726,234 / 11,780,122 | [0]
+nimbusel (Nimbus/v0.4.5-26a0bc8a/linux-amd64/Nim-2.2.14) | 32/32 | 10/10 | 0/42 | 11,654,464 / 11,726,234 / 11,780,122 | [0]
+
+receipts (devnet): case | tx | block | status | gasUsed | standard + local exec | floor | gasUsed - max(...)
+deploy | 0xa61eac6a3c4be3009a5f8a6e0e90e07a3b4bb176792f4b6c69d566270766e0f4 | 24976 | 1 | 23,978,861 | contract 0x31d8f8aa8eccdbd03cf46133a37d5ecf0c04e875
+valid-k2-m7 | 0x6471526ddaecd30cc39480edea232491faf7dad80538f5dbbec101fedadeb83c | 24983 | 1 | 11,654,464 | 11,654,464 | 1,058,456 | 0
+valid-k0-m6 | 0x3919920f2f584684bf9449c0504e81d57bf347dbaa5b790e12bc2c7db0e69bb6 | 24984 | 1 | 11,726,396 | 11,726,396 | 1,058,456 | 0
+valid-k2-m1 | 0x7fdbed305161f049055780a2381ac4d68f94a03423ddcfdd77e874d78df96f00 | 24985 | 1 | 11,780,122 | 11,780,122 | 1,058,456 | 0
+neg-sig-mid-bit | 0xefc234e04b76f8cd1d5055e1809f04d7c030f2c8b8a067cb1ab2c8061479ba7b | 24986 | 0 | 11,713,108 | 11,713,108 | 1,058,456 | 0
+neg-truncated | 0x89dc7fedf52e356acf583a73cabd3d37e03e73f1acabc0273df67c183f4e17d4 | 24987 | 0 | 1,058,392 | 275,267 | 1,058,392 | 0
