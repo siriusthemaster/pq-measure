@@ -52,7 +52,7 @@ Required checks for every task: `npm test`, `(cd commitments && forge test)` (ne
 
 ## T5: Document the pq-recover commands and vector format in README
 
-- Status: open
+- Status: in progress (PR #16)
 - Why: README names `src/`, `test/`, `vectors.json` and `SPEC.md` in one line but does not say how to run the checker tests, how to regenerate the vectors, or what `expect` means. A Lean implementer has to read the code to find out.
 - Do: add a short README section: `npm ci`, `npm test`, `npm run vectors`, the meaning of `expect` (`ok` or the first failing check), the list of verdict reason strings from `src/recover.ts`, and the note that malformed inputs return a verdict (PR #3).
 - Acceptance criteria:
