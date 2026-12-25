@@ -86,3 +86,16 @@ npx tsx scripts/gas-limit-3x.ts [currentLimit] > samples/gas-limit-3x.json
 
 Assumptions: per-transaction gas does not change with the block gas limit (EIP-8037 keeps CPSB = 1530, tuned for a 150M reference limit, and EIP-7825 caps execution gas per transaction at 2^24). EIP-8037 meters execution and state gas separately, each capped by the block limit, so a fresh stealth EOA payment (183,600 of its 204,600 is state gas) is counted against the state dimension. What changes at 3x is the share of a block and how many fit, not the gas of each step. The EIP-8141 per-verification cap (MAX_VERIFY_GAS, 100,000) is a separate constant and does not move with the block limit either.
 
+
+**scripts/pq-precompile-bench.ts** (C-218) compares the call paths for ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) precompiles against an EVM fallback, for an ERC-8441 stealth account bootstrap and a gasless sweep. It starts its own anvil on 127.0.0.1 (chain id label 705632405, port 8618 or PQ_BENCH_PORT) and sends nothing anywhere else.
+
+```
+node --import tsx measure/scripts/pq-precompile-bench.ts --out measure/samples/pq-precompile-vs-evm.json
+npx tsx --test test/pq-bench-model.test.ts
+```
+
+- Measured on the local anvil: the pinned SLH-DSA-SHA2-128s contract verifier (eip8141/geth-hegota runtime, sha256 checked) over valid noble-pq signatures, tampered inputs that must be rejected, and the call path into zero-cost stubs at 0x71 and 0x72.
+- Arithmetic (PAPER): calldata at the EIP-7976 floor and the standard rate, key storage state gas at 1,530 per byte (EIP-8037), frame constants from the C-001 devnet report.
+- Not measured yet, so null in the JSON: the real precompile verification gas (pass `--g-mldsa G` or `--g-slh G` to fill it in; the break-even field gives the value at which the precompile stops being cheaper) and any ML-DSA-65 EVM verifier (none is vendored).
+- Hegota rules are not in anvil. The input shape key || msg || signature is an assumption.
+- Output is byte for byte identical across runs (no timestamps, deterministic keys and signatures).

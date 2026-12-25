@@ -1,0 +1,306 @@
+{
+  "task": "C-218",
+  "author": "Sirius (@siriusthemaster)",
+  "labels": {
+    "measured_local": "gas read from eth_call through a metering wrapper on a local anvil, label LOCAL",
+    "paper": "calldata, state gas and frame constants are arithmetic on named rules, label PAPER",
+    "devnet_sourced": "deploy and user_op execution read from reports/claude-c/C-001.md, label devnet",
+    "null_value": "null means not measured yet"
+  },
+  "fixture": {
+    "anvil": "anvil Version: 1.10.1",
+    "node": "v22.23.2",
+    "noblePostQuantum": "0.5.4",
+    "chainIdLabel": 705632405,
+    "hegotaRules": "not available in anvil; EIP-7976 calldata floor, EIP-8037 state gas and EIP-8038 cold entry are applied as arithmetic, not executed",
+    "evmVerifier": {
+      "source": "eip8141/geth-hegota/SlhProofVerifier8141.runtime.hex",
+      "sha256": "4b73387f339cbef02706e73ebeafc22f2d2c3c664d19f82e5bf18f6414dbfa7c"
+    },
+    "precompileStubs": "zero-cost placeholders at 0x71 and 0x72; they measure call path only, not verification",
+    "inputFormat": "key || msg || signature (assumed; the Hooke precompile ABI is not in this repo)"
+  },
+  "corpus": {
+    "seeds": "sha512(\"ephemeral pq-measure C-218 {slh|mldsa} key0\"), messages sha256(\"ephemeral pq-measure C-218 message{i}\")",
+    "signing": "deterministic (extraEntropy false), every signature checked with noble-pq verify first",
+    "n": 4,
+    "sizes": {
+      "ML-DSA-65": {
+        "pk": 1952,
+        "sig": 3309
+      },
+      "SLH-DSA-SHA2-128s": {
+        "pk": 32,
+        "sig": 7856
+      }
+    },
+    "byteCounts": {
+      "ML-DSA-65": {
+        "pk": {
+          "bytes": 1952,
+          "zero": 4,
+          "nonzero": 1948
+        },
+        "msg": {
+          "bytes": 32,
+          "zero": 0,
+          "nonzero": 32
+        },
+        "sig": {
+          "bytes": 3309,
+          "zero": 42,
+          "nonzero": 3267
+        }
+      },
+      "SLH-DSA-SHA2-128s": {
+        "pk": {
+          "bytes": 32,
+          "zero": 0,
+          "nonzero": 32
+        },
+        "msg": {
+          "bytes": 32,
+          "zero": 0,
+          "nonzero": 32
+        },
+        "sig": {
+          "bytes": 7856,
+          "zero": 28,
+          "nonzero": 7828
+        }
+      }
+    }
+  },
+  "rules": {
+    "stdZero": 4,
+    "stdNonzero": 16,
+    "floorPerByte7976": 64,
+    "cpsb": 1530,
+    "newAccountStateGas": 183600,
+    "coldContractEntry": 3000,
+    "C001": {
+      "accountRuntimeBytes": 226,
+      "deployFrameExec": 15310,
+      "userOpExec": 12295
+    }
+  },
+  "calldataGas": {
+    "ML-DSA-65": {
+      "keyMsgSigBytes": 5293,
+      "std": 84136,
+      "floor7976": 338752
+    },
+    "SLH-DSA-SHA2-128s": {
+      "keyMsgSigBytes": 7920,
+      "std": 126384,
+      "floor7976": 506880
+    }
+  },
+  "measured": {
+    "evmFallbackSlhDsa128s": {
+      "wrapperGasCold": {
+        "n": 4,
+        "min": 804198,
+        "median": 833443,
+        "max": 848123
+      },
+      "wrapperGasWarm": {
+        "n": 4,
+        "min": 801698,
+        "median": 830943,
+        "max": 845623
+      },
+      "verifyExecDerived": {
+        "n": 4,
+        "min": 801567,
+        "median": 830812,
+        "max": 845492
+      },
+      "derivation": "wrapper gas (warm) minus the warm stub call path of the same input; the metered window excludes calldata and the transaction base",
+      "perSignatureWarm": [
+        835853,
+        801698,
+        845623,
+        826033
+      ],
+      "rejected": [
+        {
+          "case": "sig bit flip first byte",
+          "rejected": true,
+          "gas": 809126
+        },
+        {
+          "case": "sig bit flip last byte",
+          "rejected": true,
+          "gas": 838356
+        },
+        {
+          "case": "signature one byte short",
+          "rejected": true,
+          "gas": 2737
+        }
+      ]
+    },
+    "precompileCallPathStub": {
+      "ML-DSA-65 (0x71)": 131,
+      "SLH-DSA-SHA2-128s (0x72)": 131,
+      "mlDsaSecondMessage": 131
+    },
+    "evmFallbackMlDsa65": null
+  },
+  "precompileVerifyGasParameter": {
+    "ML-DSA-65": null,
+    "SLH-DSA-SHA2-128s": null
+  },
+  "paths": [
+    {
+      "scheme": "ML-DSA-65",
+      "path": "precompile",
+      "verifyExecGas": null,
+      "callPathGas": 131,
+      "bootstrap": {
+        "pkStateGas": 2986560,
+        "deployCalldataBytes": 1952,
+        "verifyCalldataBytes": 3341,
+        "calldataGasStd": 84136,
+        "calldataGasFloor7976": 338752,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 15310,
+        "pathIndependentState": 345780
+      },
+      "sweepPkInCode": {
+        "pkInCalldata": false,
+        "calldataBytes": 3341,
+        "calldataGasStd": 52952,
+        "calldataGasFloor7976": 213824,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 12295
+      },
+      "sweepPkInCalldata": {
+        "pkInCalldata": true,
+        "calldataBytes": 5293,
+        "calldataGasStd": 84136,
+        "calldataGasFloor7976": 338752,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 12295
+      }
+    },
+    {
+      "scheme": "ML-DSA-65",
+      "path": "evm_fallback",
+      "verifyExecGas": null,
+      "callPathGas": null,
+      "bootstrap": {
+        "pkStateGas": 2986560,
+        "deployCalldataBytes": 1952,
+        "verifyCalldataBytes": 3341,
+        "calldataGasStd": 84136,
+        "calldataGasFloor7976": 338752,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 15310,
+        "pathIndependentState": 345780
+      },
+      "sweepPkInCode": {
+        "pkInCalldata": false,
+        "calldataBytes": 3341,
+        "calldataGasStd": 52952,
+        "calldataGasFloor7976": 213824,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 12295
+      },
+      "sweepPkInCalldata": {
+        "pkInCalldata": true,
+        "calldataBytes": 5293,
+        "calldataGasStd": 84136,
+        "calldataGasFloor7976": 338752,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 12295
+      }
+    },
+    {
+      "scheme": "SLH-DSA-SHA2-128s",
+      "path": "precompile",
+      "verifyExecGas": null,
+      "callPathGas": 131,
+      "bootstrap": {
+        "pkStateGas": 48960,
+        "deployCalldataBytes": 32,
+        "verifyCalldataBytes": 7888,
+        "calldataGasStd": 126384,
+        "calldataGasFloor7976": 506880,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 15310,
+        "pathIndependentState": 345780
+      },
+      "sweepPkInCode": {
+        "pkInCalldata": false,
+        "calldataBytes": 7888,
+        "calldataGasStd": 125872,
+        "calldataGasFloor7976": 504832,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 12295
+      },
+      "sweepPkInCalldata": {
+        "pkInCalldata": true,
+        "calldataBytes": 7920,
+        "calldataGasStd": 126384,
+        "calldataGasFloor7976": 506880,
+        "verifyAndCall": null,
+        "pathDependentTotal": null,
+        "pathIndependentExec": 12295
+      }
+    },
+    {
+      "scheme": "SLH-DSA-SHA2-128s",
+      "path": "evm_fallback",
+      "verifyExecGas": 830812,
+      "callPathGas": 2631,
+      "bootstrap": {
+        "pkStateGas": 48960,
+        "deployCalldataBytes": 32,
+        "verifyCalldataBytes": 7888,
+        "calldataGasStd": 126384,
+        "calldataGasFloor7976": 506880,
+        "verifyAndCall": 833443,
+        "pathDependentTotal": 1389283,
+        "pathIndependentExec": 15310,
+        "pathIndependentState": 345780
+      },
+      "sweepPkInCode": {
+        "pkInCalldata": false,
+        "calldataBytes": 7888,
+        "calldataGasStd": 125872,
+        "calldataGasFloor7976": 504832,
+        "verifyAndCall": 833443,
+        "pathDependentTotal": 1338275,
+        "pathIndependentExec": 12295
+      },
+      "sweepPkInCalldata": {
+        "pkInCalldata": true,
+        "calldataBytes": 7920,
+        "calldataGasStd": 126384,
+        "calldataGasFloor7976": 506880,
+        "verifyAndCall": 833443,
+        "pathDependentTotal": 1340323,
+        "pathIndependentExec": 12295
+      }
+    }
+  ],
+  "breakEvenPrecompileVerifyGas": {
+    "ML-DSA-65": null,
+    "SLH-DSA-SHA2-128s": 833312
+  },
+  "notes": [
+    "pathDependentTotal = verify exec + call path + EIP-7976 calldata floor (+ pk state gas at bootstrap). It excludes the path independent frame work listed next to it and the transaction base.",
+    "Calldata gas is identical on both paths because both take the same key || msg || signature input. Only verify exec and call path differ.",
+    "A precompile total is null until a verification gas value is passed with --g-mldsa or --g-slh. The break-even field gives the largest value at which the precompile is not worse than the EVM fallback."
+  ]
+}
